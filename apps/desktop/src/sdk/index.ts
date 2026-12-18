@@ -1841,6 +1841,8 @@ export {
   type TranscriptDirectiveContribution,
   type TranscriptDirectiveProps
 } from '@/lib/transcript-directives'
+/** The transcript's tool-view slot: claim a tool name and draw its row. */
+export { TOOL_VIEW_AREA, type ToolViewContribution, type ToolViewProps } from '@/lib/tool-views'
 export { cn } from '@/lib/utils'
 export { $artifactRegistry, artifactPreviewTarget, type ArtifactRecord } from '@/store/artifacts'
 export { gatewayActivationEpoch, useGatewayActivationEpoch } from '@/store/gateway'

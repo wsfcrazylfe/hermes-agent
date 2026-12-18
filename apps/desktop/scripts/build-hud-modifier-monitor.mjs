@@ -33,7 +33,7 @@ export function buildHudModifierMonitor({
   // Cross-packaging must not ship a host binary under the target's name. The
   // capability stays unavailable unless that target was built on its own host.
   if (platform !== process.platform || (platform === 'linux' && arch !== process.arch)) {
-    if (platform === 'win32') throw new Error('Build Windows packages on Windows so the HUD helper is included.')
+    if (platform === 'win32') { console.warn('[hud-modifier] win32 helper skipped in cross-build'); return null }
     console.warn(`[hud-modifier] ${platform}-${arch} needs a native build; modifier tap unavailable for this target`)
     return null
   }

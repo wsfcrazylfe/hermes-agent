@@ -41,13 +41,16 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { DisclosureCaret } from '@/components/ui/disclosure-caret'
 import { FadeText } from '@/components/ui/fade-text'
 import { FileTypeIcon } from '@/components/ui/file-type-icon'
+import { ErrorBoundary } from '@/components/error-boundary'
 import { GlyphSpinner } from '@/components/ui/glyph-spinner'
 import { ToolIcon } from '@/components/ui/tool-icon'
+import { useContributions } from '@/contrib'
 import { useI18n } from '@/i18n'
 import { connectorCalls, mcpTargets } from '@/lib/connector-tools'
 import { PrettyLink, LinkifiedText as SharedLinkifiedText, urlSlugTitleLabel } from '@/lib/external-link'
 import { AlertCircle, CheckCircle2 } from '@/lib/icons'
 import { isVisibleWhenWorkFolded } from '@/lib/tool-render-class'
+import { TOOL_VIEW_AREA, type ToolViewContribution } from '@/lib/tool-views'
 import { toolResultRecord } from '@/lib/tool-result-metadata'
 import { type EnterAnimationRef, useEnterAnimation } from '@/lib/use-enter-animation'
 import { cn } from '@/lib/utils'
@@ -469,7 +472,44 @@ function useRowOutputPreview(
   return useToolOutputPreview(recordView ? { result: part.result } : part)
 }
 
+/**
+ * A plugin that claimed this tool's name (area `transcript.toolView`) draws
+ * the row itself. First claim wins; a throw inside the claim degrades to the
+ * built-in tool row, never a dead message.
+ */
 function ToolEntry({ part }: ToolEntryProps) {
+  const claims = useContributions(TOOL_VIEW_AREA)
+  const view = useSessionView()
+  const storedId = useStore(view.$storedId)
+  const runtimeId = useStore(view.$runtimeId)
+  const sessionId = storedId || runtimeId || null
+  const claim = claims.find(c => {
+    const data = c.data as ToolViewContribution | undefined
+
+    return data !== undefined && Array.isArray(data.tools) && data.tools.includes(part.toolName)
+  })
+
+  if (!claim) {
+    return <ToolEntryDefault part={part} />
+  }
+
+  const data = claim.data as ToolViewContribution
+
+  return (
+    <ErrorBoundary fallback={() => <ToolEntryDefault part={part} />}>
+      {data.render({
+        toolName: part.toolName,
+        args: part.args,
+        result: part.result,
+        isError: part.isError,
+        toolCallId: part.toolCallId,
+        sessionId
+      })}
+    </ErrorBoundary>
+  )
+}
+
+function ToolEntryDefault({ part }: ToolEntryProps) {
   const { t } = useI18n()
   const copy = t.assistant.tool
   const statusCopy = t.statusStack

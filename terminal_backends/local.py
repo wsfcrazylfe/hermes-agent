@@ -731,6 +731,39 @@ def restore_managed_env(env: dict) -> dict:
 
 
 # --- Shell discovery ---
+def _bwrap_sandbox_enabled() -> bool:
+    """terminal.bwrap_sandbox (config.yaml) or HERMES_BWRAP_SANDBOX env: run local
+    terminal commands inside a bubblewrap sandbox (read-only root, writable cwd, no network)."""
+    raw = os.environ.get("HERMES_BWRAP_SANDBOX")
+    if raw is not None and raw.strip() != "":
+        return raw.strip().lower() in ("1", "true", "yes", "on")
+    try:
+        from hermes_cli.config import load_config
+        cfg = load_config() or {}
+        terminal = cfg.get("terminal") or {}
+        if isinstance(terminal, dict):
+            return bool(terminal.get("bwrap_sandbox"))
+    except Exception:
+        pass
+    return False
+
+
+def _bwrap_sandbox_argv(args: list, cwd: str) -> list:
+    """Wrap *args* in bubblewrap when enabled and bwrap is installed; otherwise return args."""
+    if not cwd or not os.path.isdir(cwd):
+        return args
+    bwrap = shutil.which("bwrap")
+    if not bwrap:
+        logging.getLogger(__name__).warning(
+            "[bwrap] sandbox requested but bwrap is not installed (apt install bubblewrap)")
+        return args
+    return [
+        bwrap, "--die-with-parent", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
+        "--unshare-net", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+        "--tmpfs", "/tmp", "--bind", cwd, cwd, "--chdir", cwd, "--", *args,
+    ]
+
+
 def _find_bash() -> str:
     """Resolve the shell Hermes runs commands with. Owned by pm (the store
     is the authority on bundled bash); this is a thin wrapper over
@@ -1655,6 +1688,8 @@ class LocalEnvironment(BaseEnvironment):
             if _IS_WINDOWS and len(cmd_string) > 8_000:
                 command_file, cmd_string = _stage_bash_command(cmd_string, self.get_temp_dir())
             args = [bash, *(["-l"] if login else []), "-c", cmd_string]
+            if not login and _bwrap_sandbox_enabled():
+                args = _bwrap_sandbox_argv(args, self._spawn_cwd())
             # Not spawn_owned: an awaited command needs no spawn-ledger entry; own_process_groups below hands
             # its group to the owner-death supervisor and _wait_for_process releases it.
             # Foreground parity with the background scope: an OOM/limit breach inside the
