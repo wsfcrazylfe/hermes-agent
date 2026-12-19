@@ -169,6 +169,10 @@ module.exports = {
     : {}),
   extraResources: [
     {
+      from: 'pandora-desktop-plugins',
+      to: 'pandora-desktop-plugins'
+    },
+    {
       from: 'build/install-stamp.json',
       to: 'install-stamp.json'
     },

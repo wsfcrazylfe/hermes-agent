@@ -157,6 +157,37 @@ export function registerFsIpc({
     await migrateProfileScopedDesktopPlugins(hermesHome, root, isLaunchedProfile)
     await reconcileUnifiedDesktopHalves(hermesHome, root, isLaunchedProfile)
 
+    // Pandora edition: pandora-ui ships as a preset desktop plugin in app
+    // resources; copy it into the user's desktop-plugins root on first run so
+    // GenUI / cost / context surfaces are available out of the box. Updates
+    // refresh copies we own (.pandora-preset marker); user-installed folders
+    // win and are left untouched. Fail-open on any error.
+    try {
+      const presetRoot = path.join(process.resourcesPath, 'pandora-desktop-plugins')
+      if (fs.existsSync(presetRoot)) {
+        for (const presetName of fs.readdirSync(presetRoot)) {
+          const from = path.join(presetRoot, presetName)
+          const to = path.join(root, presetName)
+          try {
+            if (!fs.statSync(from).isDirectory()) {
+              continue
+            }
+            const marker = path.join(to, '.pandora-preset')
+            const presetOwned = fs.existsSync(marker)
+            if (fs.existsSync(to) && !presetOwned) {
+              continue
+            }
+            fs.cpSync(from, to, { recursive: true })
+            fs.writeFileSync(marker, String(Date.now()))
+          } catch {
+            // fail-open: one bad preset folder never blocks the plugins root
+          }
+        }
+      }
+    } catch {
+      // fail-open: no resources dir (dev run / older bundle) is not an error
+    }
+
     return root
   }
 
