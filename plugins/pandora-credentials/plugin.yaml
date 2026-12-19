@@ -1,0 +1,15 @@
+update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-credentials/feed.yaml
+name: pandora-credentials
+label: Pandora Credentials (Hestia 托管)
+version: 1.0.0
+description: >-
+  Third-party credentials (WeRead API key and friends) sealed and stored in
+  Pandora Hestia (H-26 credential_custody), not in Hermes .env. Tools to
+  save/get/delete credentials; declared credentials are injected into session
+  terminal subprocesses as environment variables on spawn.
+author: local
+provides_tools:
+  - credential_save
+  - credential_get
+  - credential_delete
+provides_hooks: []

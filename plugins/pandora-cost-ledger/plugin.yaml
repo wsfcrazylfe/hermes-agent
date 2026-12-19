@@ -1,0 +1,15 @@
+name: pandora-cost-ledger
+label: Cost ledger (per-request usage + pricing)
+version: 1.0.2
+description: >
+  Per-request cost ledger ported from dsh-cost-meter. Every provider API response
+  (post_api_request hook) is appended to $HERMES_HOME/ledger/ledger.jsonl with the
+  normalized token usage and the request's model/provider/base_url. The cost_ledger
+  tool aggregates the ledger over a time window (total tokens, cache read/write,
+  cost) and breaks it down by model, pricing each record with Hermes' own
+  usage_pricing estimate_usage_cost (models.dev pricing).
+author: pandora
+provides_tools:
+  - cost_ledger
+provides_hooks:
+  - post_api_request

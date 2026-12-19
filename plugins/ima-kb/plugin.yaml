@@ -1,0 +1,14 @@
+name: ima-kb
+label: ima knowledge base
+version: 1.0.0
+description: >
+  Read-only tools over ima.copilot's official OpenAPI knowledge base:
+  ima_kb_search (search_knowledge), ima_kb_read (get_media_info + text fetch),
+  ima_kb_list (get_knowledge_list). Credentials come from IMA_CLIENT_ID /
+  IMA_API_KEY / IMA_KNOWLEDGE_BASE_ID / IMA_BASE_URL in the Hermes environment.
+author: local
+provides_tools:
+  - ima_kb_search
+  - ima_kb_read
+  - ima_kb_list
+provides_hooks: []

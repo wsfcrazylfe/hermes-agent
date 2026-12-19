@@ -1,0 +1,14 @@
+update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-archive/feed.yaml
+name: pandora-archive
+label: Pandora session archive (Metis M-07)
+version: 1.0.0
+description: >
+  Pandora session archive tool over Pandora's Metis /rpc service (caller hermes,
+  M-07 archive): session_archive submits the conversation transcript to
+  Metis; the archive port writes the original text to Rhea (R-05), Mnemos
+  receives Mn-20 session archive memory write, and optional note sink
+  templates (decisions / people / methods / topics) trigger Z-19 note.sink.
+author: local
+provides_tools:
+  - session_archive
+provides_hooks: []

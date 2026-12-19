@@ -1,0 +1,13 @@
+update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-knowledge/feed.yaml
+name: pandora-knowledge
+version: 0.1.0
+description: Pandora Clio 知识系统薄插件（只读：知识检索、页面、知识库搜索与浏览）
+entry: __init__.py
+provides_tools:
+  - knowledge_search
+  - knowledge_page
+  - browse_knowledge
+  - kb_search
+  - kb_doc_list
+  - kb_doc_get
+  - source_register

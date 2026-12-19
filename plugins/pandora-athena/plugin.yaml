@@ -1,0 +1,5 @@
+update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-athena/feed.yaml
+name: pandora-athena
+version: 0.2.2
+description: Pandora Athena 技能系统薄插件：技能池只读、学习包拉取、经验候选上报
+entry: __init__.py

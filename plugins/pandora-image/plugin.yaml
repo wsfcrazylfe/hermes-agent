@@ -1,0 +1,15 @@
+name: pandora-image
+label: Pandora Image（国内生图五供应商）
+version: 1.0.0
+description: >-
+  Domestic image generation providers for Hermes, registered for later key
+  configuration: Alibaba DashScope Wan2.2 (通义万相), Zhipu CogView-4, Volcano
+  Engine Doubao Seedream (豆包), MiniMax image-01, and Tencent Hunyuan Image 2.0
+  (腾讯云 API 3.0 签名 v3, SecretId/SecretKey 双密钥). Each provider is gated on
+  its own credential env vars; without credentials it stays unavailable in the
+  picker. Keys are configured when needed
+  (DASHSCOPE_API_KEY / ZHIPU_API_KEY / VOLCENGINE_ARK_KEY / MINIMAX_API_KEY /
+  HUNYUAN_SECRET_ID / HUNYUAN_SECRET_KEY).
+author: local
+provides_tools: []
+provides_hooks: []

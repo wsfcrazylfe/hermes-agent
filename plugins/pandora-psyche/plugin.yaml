@@ -1,0 +1,16 @@
+update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-psyche/feed.yaml
+name: pandora-psyche
+label: Pandora persona (psyche)
+version: 1.0.0
+description: >
+  Persona and growth tools over Pandora's psyche /rpc service (owner configurable,
+  default primary): psyche_persona (X-06 eight traits, modulation, mood, bond tier,
+  level), psyche_growth (X-05 level/exp/attribute bars/streak), psyche_growth_export
+  (P-09 level/xp/bond/tier/eta/g) and psyche_state (P-10 state + reason chain).
+author: local
+provides_tools:
+  - psyche_persona
+  - psyche_growth
+  - psyche_growth_export
+  - psyche_state
+provides_hooks: []
