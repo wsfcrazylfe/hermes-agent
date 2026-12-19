@@ -1,5 +1,0 @@
-update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-theia/feed.yaml
-name: pandora-theia
-version: 0.1.0
-description: Pandora Theia 观测薄插件（只读：状态灯、系统状态、备份状态）
-entry: __init__.py

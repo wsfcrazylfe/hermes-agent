@@ -1,5 +1,0 @@
-update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-ergane/feed.yaml
-name: pandora-ergane
-version: 0.1.0
-description: Pandora Ergane 执行编排薄插件：臂能力表查询、执行臂派发、轨迹回放
-entry: __init__.py

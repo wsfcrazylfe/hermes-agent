@@ -1,5 +1,0 @@
-update_url: https://www.pandora.pub/pandora-plugins-dist/pandora-nemesis/feed.yaml
-name: pandora-nemesis
-version: 0.1.0
-description: Pandora Nemesis 凭据薄插件：凭据签发、校验、吊销（服务令牌 + caller 白名单）
-entry: __init__.py

@@ -1,5 +1,0 @@
-{
-  "name": "pandora-ui",
-  "api": "plugin_api.py",
-  "description": "Pandora console data endpoints: context/cost, timeline, session inspector, genui specs."
-}
