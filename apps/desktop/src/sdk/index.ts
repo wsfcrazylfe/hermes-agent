@@ -1834,6 +1834,10 @@ export { resolveSiblingWsUrl, type SiblingWsRoute } from '@/lib/sibling-ws-url'
  *  suffix. `relativeTime` is the bidirectional Intl form ("in 14 hr") — use it
  *  for a scheduled next-run, not for an age. */
 export { type AgoLabels, coarseElapsed, fmtDateTime, fmtDayTime, formatAgo, relativeTime } from '@/lib/time'
+/** The transcript's tool-view slot: claim a tool name and draw its row. */
+export { TOOL_VIEW_AREA, type ToolViewContribution, type ToolViewProps } from '@/lib/tool-views'
+/** The transcript's per-turn footer slot under an assistant response's tail row. */
+export { TURN_FOOTER_AREA, type TurnFooterContribution, type TurnFooterProps } from '@/lib/tool-views'
 /** The transcript as a contribution area: register a named `::directive{...}`
  *  and the model can render your component inline in assistant messages. */
 export {
@@ -1841,8 +1845,6 @@ export {
   type TranscriptDirectiveContribution,
   type TranscriptDirectiveProps
 } from '@/lib/transcript-directives'
-/** The transcript's tool-view slot: claim a tool name and draw its row. */
-export { TOOL_VIEW_AREA, type ToolViewContribution, type ToolViewProps } from '@/lib/tool-views'
 export { cn } from '@/lib/utils'
 export { $artifactRegistry, artifactPreviewTarget, type ArtifactRecord } from '@/store/artifacts'
 export { gatewayActivationEpoch, useGatewayActivationEpoch } from '@/store/gateway'

@@ -40,6 +40,7 @@ import { useResponseHover } from '@/components/assistant-ui/thread/response-hove
 import { ResponseLoadingIndicator, TurnActivityIndicator } from '@/components/assistant-ui/thread/status'
 import { threadMessageIndex } from '@/components/assistant-ui/thread/thread-message-index'
 import { MessageTimelineTimestamp } from '@/components/assistant-ui/thread/timeline-timestamp'
+import { TurnCostSlot } from '@/components/assistant-ui/thread/turn-cost-slot'
 import { FoldedMessageMark } from '@/components/assistant-ui/thread/turn-work-fold'
 import { useMessageReactions, useTapbackDoubleClick } from '@/components/assistant-ui/thread/use-message-reactions'
 import { AGENT_MESSAGE_RE } from '@/components/assistant-ui/thread/user-message'
@@ -262,6 +263,19 @@ const AssistantMessageBody: FC<AssistantMessageProps & { collapsedNotice?: null 
   // preview block, or this root.
   const hasVisibleText = useAuiState(s => contentHasVisibleText(s.message.content))
   const sessionId = useStore(useSessionView().$runtimeId)
+  // Which assistant response this is in the transcript (1-based) — the seam a
+  // turn-level plugin footer (e.g. per-turn cost) aligns its own records on.
+  const turnOrdinal = useAuiState(s => {
+    const messages = s.thread.messages
+    const idx = threadMessageIndex(messages, s.message.id)
+    let n = 0
+    for (let j = 0; j <= idx && j < messages.length; j++) {
+      if ((messages[j] as { role?: string }).role === 'assistant') {
+        n++
+      }
+    }
+    return n
+  })
   // A folder or site card never collapses the turn's terminal rows.
   const approval = useStore(useMemo(() => sessionCommandApprovalPending(sessionId), [sessionId]))
 
@@ -382,6 +396,8 @@ const AssistantMessageBody: FC<AssistantMessageProps & { collapsedNotice?: null 
           <SettledChangedFiles />
           <StreamingMarker />
           <FoldedMessageMark />
+          {/* Plugin per-turn footer (cost/usage line) — tail of a response group only. */}
+          {responseTail && <TurnCostSlot messageId={messageId} sessionId={sessionId} turnOrdinal={turnOrdinal} />}
         </>
       )}
     </MessagePrimitive.Root>

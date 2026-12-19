@@ -26,3 +26,25 @@ export interface ToolViewContribution {
   tools: readonly string[]
   render: (props: ToolViewProps) => ReactNode
 }
+
+/**
+ * The transcript's per-turn footer slot: a plugin draws a turn-level footer
+ * (e.g. that turn's token/cost line — the dsh "turn cost entry" seam) under the
+ * tail row of an assistant response. Only a response group's tail message mounts
+ * it, and only a claim renders anything.
+ */
+export const TURN_FOOTER_AREA = 'transcript.turnFooter'
+
+/** What the claim receives for one assistant response. */
+export interface TurnFooterProps {
+  /** The session whose transcript renders the turn (stored id, else runtime id). */
+  sessionId: string | null
+  /** Message id of the response tail the footer sits under. */
+  messageId: string
+  /** 1-based index of this assistant response within the transcript. */
+  turnOrdinal: number
+}
+
+export interface TurnFooterContribution {
+  render: (props: TurnFooterProps) => ReactNode
+}
