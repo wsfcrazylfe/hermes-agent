@@ -1,0 +1,21 @@
+name: local-desktop
+description: >-
+  local-desktop (built-in) — remote brain, local hands: captures the screen and injects
+  mouse/keyboard on the user's own desktop (Windows first, PowerShell + .NET/user32)
+  through an SSH channel, typically a reverse tunnel the desktop opened to the gateway.
+  Select with computer_use.backend: local-desktop and configure
+  computer_use.local_desktop.ssh_target (an ~/.ssh/config alias or user@host; key/alias
+  auth only, never passwords).
+version: 1.0.0
+author: Pandora
+manifest_version: 2
+requires_hermes: ">=0.22.0"
+config_keys:
+  - computer_use.local_desktop
+config_schema:
+  ssh_target: {type: str, default: "", description: "SSH alias or user@host for the desktop machine (key/alias auth only)"}
+  ssh_port: {type: int, default: 22, description: "SSH port when the target is not an ~/.ssh/config alias"}
+  ssh_key: {type: str, default: "", description: "Private key path (optional; prefer ssh-agent or ~/.ssh/config IdentityFile)"}
+  timeout: {type: float, default: 30.0, description: "Per-command SSH timeout in seconds"}
+  connect_timeout: {type: int, default: 10, description: "SSH ConnectTimeout in seconds"}
+  powershell: {type: str, default: "powershell.exe", description: "PowerShell executable on the desktop machine"}
