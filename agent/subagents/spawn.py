@@ -624,7 +624,7 @@ def delegate_task(
     max_iterations: Optional[int] = None, role: Optional[str] = None, background: Optional[bool] = None,
     output_schema: Optional[dict[str, Any]] = None, images: Optional[list[str]] = None, action: Optional[str] = None,
     subagent_id: Optional[str] = None, message: Optional[str] = None, parent_agent=None,
-    credentials_cfg: Optional[dict[str, Any]] = None,
+    credentials_cfg: Optional[dict[str, Any]] = None, option: Optional[str] = None,
 ) -> str:
     """Spawn child agents (single ``goal`` or ``tasks=[...]`` batch) or control running ones. ``action``
     list/steer/stop run synchronously and bypass the pause gate, depth limit and async dispatch. ``role`` is legacy
@@ -677,6 +677,11 @@ def delegate_task(
         )
     max_children = _get_max_concurrent_children()
     task_list, err = _normalize_task_list(goal, context, tasks, output_schema, top_role, max_children)
+    if not err and isinstance(option, str) and option.strip():
+        # Top-level `option` is the default for every task that does not set its own (same rule as
+        # `role`: per-task beats top-level). A per-task value always wins.
+        top_option = option.strip()
+        task_list = [{**t, "option": top_option} if t.get("option") is None else t for t in task_list]
     if not err:
         task_schemas, err = _coerce_task_schemas(task_list, output_schema)
     if not err:

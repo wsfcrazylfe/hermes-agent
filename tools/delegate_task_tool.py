@@ -110,6 +110,16 @@ def _build_dynamic_schema_overrides() -> dict:
     if extra_params:
         tasks = overrides_params["properties"]["tasks"]
         tasks["items"] = {**tasks["items"], "properties": {**tasks["items"]["properties"], **extra_params}}
+        # Also accept each provider-declared parameter at the top level as the default for every task
+        # that does not set its own (e.g. `option` beside `tasks`). A model that puts it there must not
+        # have it silently ignored: the call would run on the backend's default route instead.
+        for name, schema in extra_params.items():
+            if name not in overrides_params["properties"] and isinstance(schema, dict):
+                overrides_params["properties"][name] = {
+                    **schema,
+                    "description": f"Default for every task that does not set its own `{name}`. "
+                                   + str(schema.get("description") or ""),
+                }
     description = _build_top_level_description(independent_completions=independent_completions)
     return {
         "description": f"{description}\n{addendum}" if addendum else description,
@@ -274,7 +284,7 @@ registry.register(
     schema=DELEGATE_TASK_SCHEMA,
     handler=lambda args, **kw: delegate_task(
         goal=args.get("goal"), context=args.get("context"), tasks=_strip_model_hidden_task_fields(args.get("tasks")),
-        max_iterations=args.get("max_iterations"), role=args.get("role"),
+        max_iterations=args.get("max_iterations"), role=args.get("role"), option=args.get("option"),
         background=_model_background_value(args, kw.get("parent_agent")), output_schema=args.get("output_schema"),
         images=args.get("images"), action=args.get("action"), subagent_id=args.get("subagent_id"), message=args.get("message"),
         parent_agent=kw.get("parent_agent"),
