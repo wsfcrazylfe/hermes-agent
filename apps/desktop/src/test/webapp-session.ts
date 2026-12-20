@@ -1,4 +1,4 @@
-import { normalizeBasePath } from '@hermes/shared'
+import { normalizeBasePath } from '@pandora/shared'
 
 import { webappSessionKey } from '@/lib/browser-launch-session'
 

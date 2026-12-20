@@ -238,7 +238,7 @@ describe('refreshSessions cold-start load error', () => {
   // A Cloud primary parked on a refused Nous login: the read rejects with the typed refusal, which
   // is the one Sign in again prompt, so the list is empty, never the "Could not load chats" error.
   it('a refused Cloud sign-in is not a list load error', async () => {
-    const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@hermes/shared')
+    const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@pandora/shared')
     listSidebarSessions.mockImplementationOnce(async () =>
       unwrapCloudSignInIpc(cloudSignInIpcSentinel({ connectionId: 'owl', detail: 'x', reason: 'insufficient_scope' }))
     )

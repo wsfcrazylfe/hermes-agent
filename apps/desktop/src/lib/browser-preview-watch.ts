@@ -1,4 +1,4 @@
-import { fileUrlToNativePath, pathToFileUrl } from '@hermes/shared'
+import { fileUrlToNativePath, pathToFileUrl } from '@pandora/shared'
 
 import type {
   HermesApiRequest,

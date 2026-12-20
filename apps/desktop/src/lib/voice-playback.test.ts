@@ -4,7 +4,7 @@
 // and data-URL audio elements — and a settled session must never resume or
 // write stale state into a newer turn.
 
-import type * as SharedTypes from '@hermes/shared'
+import type * as SharedTypes from '@pandora/shared'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $voicePlayback } from '@/store/voice-playback'
@@ -32,7 +32,7 @@ const gateway = vi.hoisted(() => {
   }
 })
 
-vi.mock('@hermes/shared', async importOriginal => {
+vi.mock('@pandora/shared', async importOriginal => {
   const actual = await importOriginal<typeof SharedTypes>()
 
   return {

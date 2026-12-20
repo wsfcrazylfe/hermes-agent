@@ -3,7 +3,7 @@
  * <form>: its Open and Dismiss buttons must never act as Send for whatever draft is typed.
  */
 
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
@@ -13,7 +13,7 @@ import type { RosterRow } from './types'
 
 const { openRosterBot } = vi.hoisted(() => ({ openRosterBot: vi.fn(async () => true) }))
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => ({
+vi.mock('@pandora/plugin-sdk', async importOriginal => ({
   ...(await importOriginal<typeof HermesSdk>()),
   usePluginI18n: () => translateBotsIn('en')
 }))

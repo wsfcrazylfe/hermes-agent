@@ -63,7 +63,7 @@ function writeSyntheticRailPlugin(hermesHome: string, count: number): void {
 
   fs.writeFileSync(
     path.join(dir, 'plugin.js'),
-    `import { ROUTES_AREA, SIDEBAR_NAV_AREA } from '@hermes/plugin-sdk'
+    `import { ROUTES_AREA, SIDEBAR_NAV_AREA } from '@pandora/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
 export default {
   id: '${PLUGIN_ID}',

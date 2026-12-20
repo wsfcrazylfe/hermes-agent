@@ -1,4 +1,4 @@
-import { pathToFileUrl, randomUuid } from '@hermes/shared'
+import { pathToFileUrl, randomUuid } from '@pandora/shared'
 import { atom, computed } from 'nanostores'
 
 import { findGroup, findGroupOfPane } from '@/components/pane-shell/tree/model'

@@ -1,4 +1,4 @@
-import { normalizeBasePath, randomUuid } from '@hermes/shared'
+import { normalizeBasePath, randomUuid } from '@pandora/shared'
 
 /**
  * Storage backends for browser ambient cue deduplication.

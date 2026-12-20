@@ -1,4 +1,4 @@
-import { atom, Button } from '@hermes/plugin-sdk'
+import { atom, Button } from '@pandora/plugin-sdk'
 import { type ReactNode, useLayoutEffect, useRef } from 'react'
 
 import { canonicalApprovalPreview } from './canonical-group-approval'

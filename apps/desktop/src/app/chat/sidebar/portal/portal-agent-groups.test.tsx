@@ -1,4 +1,4 @@
-import type * as PluginSdk from '@hermes/plugin-sdk'
+import type * as PluginSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
@@ -47,7 +47,7 @@ const botMode = vi.hoisted(() => ({ loaded: true }))
 vi.mock('@/plugins/hermes-bots/i18n', async original =>
   (await import('@/test/bots-screen-mocks')).botsI18nMock(original)
 )
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof PluginSdk>()
 
   return { ...sdk, host: { ...sdk.host, requestProfile: async () => ({ profiles: [] }) } }

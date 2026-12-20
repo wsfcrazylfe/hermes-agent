@@ -1,4 +1,4 @@
-import type { ServerRequest } from '@hermes/shared'
+import type { ServerRequest } from '@pandora/shared'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setupBeatOutcome } from '@/components/assistant-ui/setup-beat/receipt'

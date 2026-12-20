@@ -1,4 +1,4 @@
-import { gatewayActivationEpoch, host, useGatewayActivationEpoch, useValue } from '@hermes/plugin-sdk'
+import { gatewayActivationEpoch, host, useGatewayActivationEpoch, useValue } from '@pandora/plugin-sdk'
 import { useEffect, useState } from 'react'
 
 import { peerRoute, peerTargetKey, type PeerTargetState, readPeerTargets } from './canonical-group-peers'

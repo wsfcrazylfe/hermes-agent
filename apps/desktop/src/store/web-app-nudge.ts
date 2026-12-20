@@ -8,7 +8,7 @@
  * is not one. Dismissing is this device's answer, so the key stays out of the shared preferences.
  */
 
-import { isHermesCloudUrl } from '@hermes/shared'
+import { isHermesCloudUrl } from '@pandora/shared'
 import { computed } from 'nanostores'
 
 import type { DesktopConnectionsRegistry, DesktopRegistryConnection, HermesConnection } from '@/global'

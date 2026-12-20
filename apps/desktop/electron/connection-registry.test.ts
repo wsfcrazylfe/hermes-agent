@@ -51,7 +51,7 @@ import { matchingConnectionId } from './connection-route-identity'
 // excludes apps/shared sources, but vitest resolves the workspace package fine
 // at runtime. Loaded once here, not in the test body, where a cold import under
 // CI load can outlast the 5s test timeout.
-const shared = (await import(String('@hermes/shared'))) as {
+const shared = (await import(String('@pandora/shared'))) as {
   backendScopeKey: typeof backendScopeKey
   backendScopePrefix: typeof backendScopePrefix
   LOCAL_CONNECTION_ID: string
@@ -719,7 +719,7 @@ test('uniqueLabel counts up (never "X 2 2") and clamps long candidates', () => {
 
 // --- backendScopeKey (composite pool keys) ---
 
-// The electron and @hermes/shared implementations MUST stay byte-identical —
+// The electron and @pandora/shared implementations MUST stay byte-identical —
 // the renderer keys its socket registry with the shared copy while the main
 // process keys the backend pool with this one. This contract test is the
 // enforcement (see the NOTE on backendScopeKey).

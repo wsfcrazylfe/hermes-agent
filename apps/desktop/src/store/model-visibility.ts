@@ -1,4 +1,4 @@
-import type { ModelOptionProvider } from '@hermes/shared'
+import type { ModelOptionProvider } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { CONTEXT_VARIANT_SUFFIX } from '@/lib/context-variant'

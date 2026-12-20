@@ -1,4 +1,4 @@
-import type { ModelOptionProvider, ModelOptionsResult, ModelPricing } from '@hermes/shared'
+import type { ModelOptionProvider, ModelOptionsResult, ModelPricing } from '@pandora/shared'
 import {
   DEFAULT_REASONING_EFFORT,
   planBlocks,
@@ -7,7 +7,7 @@ import {
   splitRecommended,
   usageBasis,
   usageChip
-} from '@hermes/shared'
+} from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
 import {

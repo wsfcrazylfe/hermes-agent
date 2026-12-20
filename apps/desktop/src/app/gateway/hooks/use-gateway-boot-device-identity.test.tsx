@@ -1,4 +1,4 @@
-import { userDeviceAgentKey } from '@hermes/shared'
+import { userDeviceAgentKey } from '@pandora/shared'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

@@ -19,7 +19,7 @@
  * composes no CLI handoff and delivers nothing itself.
  */
 
-import { queryClient } from '@hermes/plugin-sdk'
+import { queryClient } from '@pandora/plugin-sdk'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { RosterRow } from './types'
@@ -88,7 +88,7 @@ const { hostMock, live } = vi.hoisted(() => {
   }
 })
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { atom } = await import('nanostores')
   const { QueryClient } = await import('@tanstack/react-query')
 

@@ -43,7 +43,7 @@ const { hostMock, markUnreadMock, storageMock } = vi.hoisted(() => {
   }
 })
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { atom } = await import('nanostores')
 
   return {

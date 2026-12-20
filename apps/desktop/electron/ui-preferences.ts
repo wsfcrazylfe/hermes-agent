@@ -18,7 +18,7 @@ import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-// Relative, not `@hermes/shared`: esbuild bundles electron/ without tsconfig paths.
+// Relative, not `@pandora/shared`: esbuild bundles electron/ without tsconfig paths.
 import { rebaseWrite } from '../../shared/src/ui-preferences-merge'
 
 export const UI_PREFERENCES_FILE = 'ui-preferences.json'

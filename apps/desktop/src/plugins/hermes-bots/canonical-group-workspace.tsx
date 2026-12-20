@@ -1,5 +1,5 @@
-import * as sdk from '@hermes/plugin-sdk'
-import { atom, Button, host, LruCache, randomUuid, useValue } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { atom, Button, host, LruCache, randomUuid, useValue } from '@pandora/plugin-sdk'
 import { type ClipboardEvent, type DragEvent, useEffect, useRef, useState } from 'react'
 
 import { type CanonicalDriverStatus, CanonicalGroupCycle, CanonicalGroupNotices, CanonicalGroupTyping, canonicalMemberName, useCanonicalRoomLive, useSameValue } from './canonical-group-activity'

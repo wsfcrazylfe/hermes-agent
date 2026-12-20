@@ -1,4 +1,4 @@
-import { PORTAL_SHELL_RELEASE_ENABLED } from '@hermes/shared'
+import { PORTAL_SHELL_RELEASE_ENABLED } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { atom, computed } from 'nanostores'
 

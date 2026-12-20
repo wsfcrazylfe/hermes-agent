@@ -1,6 +1,6 @@
 import type { ThreadMessage } from '@assistant-ui/react'
-import type { ModelOptionsResult } from '@hermes/shared'
-import { SLASH_COMMAND_RE } from '@hermes/shared'
+import type { ModelOptionsResult } from '@pandora/shared'
+import { SLASH_COMMAND_RE } from '@pandora/shared'
 
 import type { QuickModelOption } from '@/app/chat/composer/types'
 import type { ClientSessionState } from '@/app/types'

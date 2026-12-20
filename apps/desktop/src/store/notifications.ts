@@ -1,4 +1,4 @@
-import { type GatewayFailureKind, gatewayFailureKind } from '@hermes/shared'
+import { type GatewayFailureKind, gatewayFailureKind } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { translateNow } from '@/i18n'

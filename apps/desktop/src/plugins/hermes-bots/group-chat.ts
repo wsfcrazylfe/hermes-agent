@@ -9,7 +9,7 @@
  * store, one writer.
  */
 
-import { atom, host, randomUuid } from '@hermes/plugin-sdk'
+import { atom, host, randomUuid } from '@pandora/plugin-sdk'
 
 import { $botMeta, $lastRoster, botRosterKey } from './data'
 import { durableGroupChatRoom } from './group-chat-record'

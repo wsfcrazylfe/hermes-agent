@@ -36,7 +36,7 @@
  * the RPC boundary.
  */
 
-import { randomUuid } from '@hermes/shared'
+import { randomUuid } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { $apiRequestScope } from '@/api/client'

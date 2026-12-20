@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { isGatewayReauthRequired } from '@hermes/shared'
+import { isGatewayReauthRequired } from '@pandora/shared'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { pluginSocket } from '@/api/plugins'

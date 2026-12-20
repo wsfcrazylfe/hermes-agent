@@ -7,7 +7,7 @@ import {
   LOCAL_CONNECTION_ID,
   probeGatewayLiveness,
   reconnectBackoffDelayMs
-} from '@hermes/shared'
+} from '@pandora/shared'
 import { useEffect, useRef, useState } from 'react'
 
 import { canonicalOwnerProfile } from '@/api/canonical-protocol'

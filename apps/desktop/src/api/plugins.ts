@@ -1,4 +1,4 @@
-import { isStableOpen, pluginSocketPathFor, reconnectBackoffDelayMs } from '@hermes/shared'
+import { isStableOpen, pluginSocketPathFor, reconnectBackoffDelayMs } from '@pandora/shared'
 import type { ReadableAtom } from 'nanostores'
 
 import type { HermesConnection } from '@/global'

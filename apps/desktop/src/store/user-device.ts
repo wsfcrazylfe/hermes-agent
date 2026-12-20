@@ -15,7 +15,7 @@ import {
   userDeviceDeclaration,
   type UserDeviceMode,
   type UserDeviceState
-} from '@hermes/shared'
+} from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { hostHas } from '@/lib/host-capabilities'

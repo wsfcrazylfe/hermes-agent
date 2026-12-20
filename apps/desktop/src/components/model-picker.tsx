@@ -1,4 +1,4 @@
-import type { ModelOptionProvider, ModelPricing, PlanUsage, PlanUsageGauge } from '@hermes/shared'
+import type { ModelOptionProvider, ModelPricing, PlanUsage, PlanUsageGauge } from '@pandora/shared'
 import {
   formatUsageMultiplier,
   gaugeTitle,
@@ -12,8 +12,8 @@ import {
   type UsageChip,
   usageChip,
   usageTone
-} from '@hermes/shared'
-import { fuzzyRank, modelSearchText } from '@hermes/shared'
+} from '@pandora/shared'
+import { fuzzyRank, modelSearchText } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
 import { type ReactElement, useMemo, useRef, useState } from 'react'

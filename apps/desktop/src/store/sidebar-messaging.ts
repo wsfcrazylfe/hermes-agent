@@ -1,4 +1,4 @@
-import { backendScopeKey } from '@hermes/shared'
+import { backendScopeKey } from '@pandora/shared'
 import { atom, computed } from 'nanostores'
 
 import { $apiRequestScope, type ProfileScope } from '@/api/client'

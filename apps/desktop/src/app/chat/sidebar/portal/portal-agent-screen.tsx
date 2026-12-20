@@ -1,4 +1,4 @@
-import { Codicon, host } from '@hermes/plugin-sdk'
+import { Codicon, host } from '@pandora/plugin-sdk'
 import { useStore } from '@nanostores/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 

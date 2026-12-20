@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cloudSignInIpcSentinel, unwrapCloudSignInIpc } from '@hermes/shared'
+import { cloudSignInIpcSentinel, unwrapCloudSignInIpc } from '@pandora/shared'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { setApiRequestConnection, setApiRequestProfile } from '@/api/client'

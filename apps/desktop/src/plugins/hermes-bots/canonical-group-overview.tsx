@@ -1,4 +1,4 @@
-import * as sdk from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
 import {
   $artifactRegistry,
   AgentOrb,
@@ -15,7 +15,7 @@ import {
   Tip,
   useChatItemsCopy,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useMemo, useState } from 'react'
 
 import { downloadCanonicalAttachment } from './canonical-attachment-download'

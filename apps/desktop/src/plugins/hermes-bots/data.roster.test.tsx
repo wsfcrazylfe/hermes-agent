@@ -20,7 +20,7 @@
  *    Mode until previously-painted rows were carried forward.
  */
 
-import { queryClient } from '@hermes/plugin-sdk'
+import { queryClient } from '@pandora/plugin-sdk'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
@@ -53,7 +53,7 @@ const { hostMock } = vi.hoisted(() => ({
   }
 }))
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { atom } = await import('nanostores')
   const { QueryClient: Client, useQuery } = await import('@tanstack/react-query')
 

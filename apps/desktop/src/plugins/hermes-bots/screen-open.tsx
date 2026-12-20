@@ -3,7 +3,7 @@
  * one tab per bot; a second open refocuses the existing tab.
  */
 
-import { Codicon, host } from '@hermes/plugin-sdk'
+import { Codicon, host } from '@pandora/plugin-sdk'
 
 import { ensureBotMetadata } from './canonical-chat'
 import { botSelectionKey, saveBotMeta } from './data'

@@ -5,7 +5,7 @@
  * itself works with packs either way, this list only feeds the validator.
  */
 
-import { isRecord } from '@hermes/shared/i18n'
+import { isRecord } from '@pandora/shared/i18n'
 
 import { agentSettingsCopy } from '@/app/agent-settings/copy'
 import { agentDirectoryCopy } from '@/app/agent-settings/directory-copy'

@@ -30,7 +30,7 @@ vi.mock('./canonical-chat', async () => ({
   PROFILE_SESSION_LIST_LIMIT: 200
 }))
 
-const { host } = await import('@hermes/plugin-sdk')
+const { host } = await import('@pandora/plugin-sdk')
 const { $openBotChat, $pendingBotOpen, $selectedBot, rosterWatermarks } = await import('./bot-state')
 const { openRosterBot, trackInboundActivity } = await import('./roster-actions')
 const { $selectedStoredSessionId, _resetSessionOwnerHintsForTests, setSessionOwnerHint } =

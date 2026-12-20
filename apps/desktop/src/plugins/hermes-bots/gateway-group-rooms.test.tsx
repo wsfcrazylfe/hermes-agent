@@ -8,7 +8,7 @@
  * Real SDK components and stores; only the gateway transport is mocked.
  */
 
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -21,7 +21,7 @@ const { connection, gateway, requestProfile } = vi.hoisted(() => ({
   requestProfile: vi.fn()
 }))
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof HermesSdk>()
   const state = atom('connecting')
   const connectionId = atom<null | string>('local')

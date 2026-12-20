@@ -1,4 +1,4 @@
-import { GatewayReauthRequiredError } from '@hermes/shared'
+import { GatewayReauthRequiredError } from '@pandora/shared'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {

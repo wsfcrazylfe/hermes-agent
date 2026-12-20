@@ -1,4 +1,4 @@
-import { host, useValue } from '@hermes/plugin-sdk'
+import { host, useValue } from '@pandora/plugin-sdk'
 import { useStore } from '@nanostores/react'
 import { useEffect, useRef, useState } from 'react'
 

@@ -1,4 +1,4 @@
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 /**
  * Bot Mode's pane layout contract, asserted by running the real `register()`
  * against a recording plugin context:
@@ -16,7 +16,7 @@ import type * as HermesSdk from '@hermes/plugin-sdk'
  *    always-registered fallback kept for older desktops. Cron jobs are
  *    bot-scoped, so the tile must not sit beside a group chat.
  */
-import type { PluginContext } from '@hermes/plugin-sdk'
+import type { PluginContext } from '@pandora/plugin-sdk'
 import { atom } from 'nanostores'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -39,7 +39,7 @@ const mocks = vi.hoisted(() => ({
   undismissPane: vi.fn()
 }))
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const original = await importOriginal<typeof HermesSdk>()
 
   return {
@@ -330,7 +330,7 @@ describe('returning to Sessions', () => {
 
 describe('a desktop without host.paneVisibility', () => {
   it('keeps the always-registered pane', async () => {
-    const { host } = await import('@hermes/plugin-sdk')
+    const { host } = await import('@pandora/plugin-sdk')
     const restore = host.paneVisibility
 
     // @ts-expect-error modelling an older SDK that lacks the export entirely

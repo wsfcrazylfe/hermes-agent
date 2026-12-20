@@ -2,7 +2,7 @@
 // The window's reporter through its real seams: the HashRouter route and session stores decide what
 // is in view, the composer's owner ladder and the gateway registry decide which connection owns it,
 // and real HermesGateway clients over in-memory sockets carry the frames.
-import { registryBackendScopeKey } from '@hermes/shared'
+import { registryBackendScopeKey } from '@pandora/shared'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { HermesGateway } from '@/api/client'

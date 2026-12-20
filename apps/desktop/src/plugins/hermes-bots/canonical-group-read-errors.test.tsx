@@ -1,4 +1,4 @@
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
@@ -8,7 +8,7 @@ import { CanonicalGroupWorkspace } from './canonical-group-workspace'
 import { translateBotsIn } from './i18n-test-helper'
 
 const { request, locale } = vi.hoisted(() => ({ request: vi.fn(), locale: { value: 'en' } }))
-vi.mock('@hermes/plugin-sdk', async importOriginal =>
+vi.mock('@pandora/plugin-sdk', async importOriginal =>
   localGatewaySdkMock(await importOriginal<typeof HermesSdk>(), request, () => translateBotsIn(locale.value)))
 afterEach(() => { cleanup(); request.mockReset(); localStorage.clear() })
 

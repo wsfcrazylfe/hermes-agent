@@ -1,4 +1,4 @@
-import { jsonRpcErrorFromFrame, JsonRpcGatewayError } from '@hermes/shared'
+import { jsonRpcErrorFromFrame, JsonRpcGatewayError } from '@pandora/shared'
 import { cleanup } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 

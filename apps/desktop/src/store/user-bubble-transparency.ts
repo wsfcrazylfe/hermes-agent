@@ -9,7 +9,7 @@
  * The bubble and the inline edit composer share that token, so both follow.
  */
 
-import { clampIntensity, TRANSLUCENCY_MAX, TRANSLUCENCY_MIN } from '@hermes/shared/translucency'
+import { clampIntensity, TRANSLUCENCY_MAX, TRANSLUCENCY_MIN } from '@pandora/shared/translucency'
 import { atom } from 'nanostores'
 
 import { persistString, storedString } from '@/lib/storage'

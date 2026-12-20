@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { GatewayTransportError, JsonRpcGatewayError } from '@hermes/shared'
+import { GatewayTransportError, JsonRpcGatewayError } from '@pandora/shared'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import type { HermesConnection } from '@/global'

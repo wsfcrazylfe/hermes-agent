@@ -1,4 +1,4 @@
-import { Button, Checkbox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, randomUuid, SearchField, useI18n, useValue } from '@hermes/plugin-sdk'
+import { Button, Checkbox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, randomUuid, SearchField, useI18n, useValue } from '@pandora/plugin-sdk'
 import { useEffect, useRef, useState } from 'react'
 
 import { type GroupMethods, groupSeatableProfiles } from './canonical-group-capabilities'

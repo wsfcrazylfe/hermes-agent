@@ -1,4 +1,4 @@
-import { PLUGIN_CATEGORIES } from '@hermes/shared'
+import { PLUGIN_CATEGORIES } from '@pandora/shared'
 import { useCallback, useLayoutEffect, useState } from 'react'
 
 import { PageBreadcrumb } from '@/app/redesign/page-breadcrumb'

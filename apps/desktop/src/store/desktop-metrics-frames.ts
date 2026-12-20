@@ -1,4 +1,4 @@
-import { JsonRpcGatewayError, randomUuid } from '@hermes/shared'
+import { JsonRpcGatewayError, randomUuid } from '@pandora/shared'
 
 import { rendererOsFamily } from '@/lib/platform'
 import { readJson, readKey, writeJson, writeKey } from '@/lib/storage'

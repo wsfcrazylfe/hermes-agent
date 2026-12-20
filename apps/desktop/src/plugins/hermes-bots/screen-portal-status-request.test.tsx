@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { RosterRow } from './types'
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { useStore } = await import('@nanostores/react')
   const { onGatewayEvent } = await import('../../contrib/events')
 
@@ -38,7 +38,7 @@ vi.mock('./data', async () => {
 vi.mock('./i18n', () => ({ useBots: () => ({ screen: {} }) }))
 vi.mock('./screen-open', () => ({ openBotScreen: vi.fn() }))
 
-import { host } from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
 
 import { emitGatewayEvent } from '../../contrib/events'
 

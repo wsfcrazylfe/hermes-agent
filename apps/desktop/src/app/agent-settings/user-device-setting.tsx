@@ -1,4 +1,4 @@
-import { agentUserDeviceMode, type UserDeviceState } from '@hermes/shared'
+import { agentUserDeviceMode, type UserDeviceState } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useEffect } from 'react'
 

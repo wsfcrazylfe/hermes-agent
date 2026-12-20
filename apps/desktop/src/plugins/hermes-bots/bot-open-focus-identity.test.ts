@@ -17,7 +17,7 @@
  * Ported from tests/bot-open-focus-identity.test.mjs.
  */
 
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { RosterRow } from './types'
@@ -28,7 +28,7 @@ const { ackStoredSessionId, openBotCanonicalChat, prepareBotSource } = vi.hoiste
   prepareBotSource: vi.fn(async () => undefined)
 }))
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof HermesSdk>()
 
   return { ...sdk, ackStoredSessionId }

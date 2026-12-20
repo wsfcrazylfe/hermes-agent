@@ -1,5 +1,5 @@
-import type { ProfilesCreateResult } from '@hermes/plugin-sdk'
-import * as sdk from '@hermes/plugin-sdk'
+import type { ProfilesCreateResult } from '@pandora/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
 import {
   Badge,
   Button,
@@ -30,7 +30,7 @@ import {
   Tip,
   useI18n,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 /**
  * The two creation dialogs: New Bot, and the group-chat creation flow the
  * roster's group button opens (plus the per-bot group membership dialog it

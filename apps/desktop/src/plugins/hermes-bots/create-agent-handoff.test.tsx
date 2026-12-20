@@ -7,7 +7,7 @@
  * Advanced keeping the dialog's width is a rendered-layout check: e2e/core/webapp-agent-dialog-width.
  */
 
-import type * as Sdk from '@hermes/plugin-sdk'
+import type * as Sdk from '@pandora/plugin-sdk'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Suspense } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -17,7 +17,7 @@ import { translateBots } from './i18n-test-helper'
 
 const mocks = await vi.hoisted(async () => (await import('./create-agent-test-utils')).createMocks())
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const mocked = (await import('./create-agent-test-utils')).sdkMock(await importOriginal(), mocks, () => translateBots)
   mocked.usePortalShell = () => true
 
@@ -115,7 +115,7 @@ describe('New agent handoff fallback', () => {
     const { useFreshSessionRequest } = await import('@/app/contrib/wiring-effects')
     const { $notifications, clearNotifications, notify } = await import('@/store/notifications')
     const { $freshSessionRequest } = await import('@/store/profile')
-    const actual = await vi.importActual<typeof Sdk>('@hermes/plugin-sdk')
+    const actual = await vi.importActual<typeof Sdk>('@pandora/plugin-sdk')
 
     mocks.notify.mockImplementation(notify)
     mocks.createCanonicalChat.mockRejectedValueOnce(new Error('canonical chat unavailable'))

@@ -5,7 +5,7 @@
 // Plus the dsh cost surfaces: per-turn cost line (transcript.turnFooter) and
 // a composer underside strip with today/month totals.
 // Data comes from this plugin's own backend namespace: /api/plugins/pandora-ui/*.
-import { ROUTES_AREA, SIDEBAR_NAV_AREA, TRANSCRIPT_DIRECTIVE_AREA, TOOL_VIEW_AREA, TURN_FOOTER_AREA, SandboxedFrame, host } from '@hermes/plugin-sdk'
+import { ROUTES_AREA, SIDEBAR_NAV_AREA, TRANSCRIPT_DIRECTIVE_AREA, TOOL_VIEW_AREA, TURN_FOOTER_AREA, SandboxedFrame, host } from '@pandora/plugin-sdk'
 import { createElement, useEffect, useState } from 'react'
 
 const h = (tag, props, ...children) => createElement(tag, props, ...children)

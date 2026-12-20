@@ -1,4 +1,4 @@
-import { type GatewayEvent, registryBackendScopeKey } from '@hermes/shared'
+import { type GatewayEvent, registryBackendScopeKey } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { normalizeProfileKey } from './profile'

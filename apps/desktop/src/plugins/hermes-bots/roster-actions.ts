@@ -8,7 +8,7 @@
  * them can own an action the others call without importing a sibling surface.
  */
 
-import { ackStoredSessionId, atom, haptic, host, markSessionUnreadFinished } from '@hermes/plugin-sdk'
+import { ackStoredSessionId, atom, haptic, host, markSessionUnreadFinished } from '@pandora/plugin-sdk'
 
 import {
   $openBotChat,

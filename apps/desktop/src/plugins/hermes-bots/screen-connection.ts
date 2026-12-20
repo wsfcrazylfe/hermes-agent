@@ -10,8 +10,8 @@
  * voice playback opens `/api/audio/speak-stream` beside `/api/ws`.
  */
 
-import { host, resolveSiblingWsUrl } from '@hermes/plugin-sdk'
-import type { DisplayLease, DisplayStatus, PluginProfileRoute, RpcEvent } from '@hermes/plugin-sdk'
+import { host, resolveSiblingWsUrl } from '@pandora/plugin-sdk'
+import type { DisplayLease, DisplayStatus, PluginProfileRoute, RpcEvent } from '@pandora/plugin-sdk'
 
 import { retainRouteSocket } from './route-lease'
 import { resolveBotConnectionRoute } from './routing'
@@ -23,7 +23,7 @@ export type {
   DisplayObserveResult,
   DisplayStatus,
   DisplayThumbnailResult as DisplayThumbnail
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 
 /** This window's identity for one attach: the minted id plus its lease-payload hash. */
 export interface ScreenViewer {

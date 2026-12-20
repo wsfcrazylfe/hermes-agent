@@ -1,4 +1,4 @@
-import type { ModelOptionsResult, PlanUsage } from '@hermes/shared'
+import type { ModelOptionsResult, PlanUsage } from '@pandora/shared'
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import type { WritableAtom } from 'nanostores'
 import { isValidElement, type ReactNode } from 'react'

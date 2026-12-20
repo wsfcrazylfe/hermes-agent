@@ -27,7 +27,7 @@ vi.mock('./canonical-chat', async () => ({
   PROFILE_SESSION_LIST_LIMIT: 200
 }))
 
-const { host } = await import('@hermes/plugin-sdk')
+const { host } = await import('@pandora/plugin-sdk')
 const { $openBotChat, $pendingBotOpen } = await import('./bot-state')
 const { $groupChats, $groupChatWorkspace } = await import('./group-chat')
 const { openGroupChat } = await import('./group-chat-view')

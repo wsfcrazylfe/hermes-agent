@@ -1,4 +1,4 @@
-import { LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import { getApiRequestConnection, hermesApi, sessionFileOwnerScope } from '@/api/client'
 import type {

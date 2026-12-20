@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import type { HermesSkin, SkinColors } from '@hermes/shared/skin'
+import type { HermesSkin, SkinColors } from '@pandora/shared/skin'
 import { load as loadYaml } from 'js-yaml'
 
 import { PROFILE_ID_ARG_RE } from '../../shared/src/profile-id'

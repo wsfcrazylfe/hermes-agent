@@ -1,4 +1,4 @@
-import { applyDocumentLocale, isRecord } from '@hermes/shared/i18n'
+import { applyDocumentLocale, isRecord } from '@pandora/shared/i18n'
 import {
   createContext,
   type ReactNode,

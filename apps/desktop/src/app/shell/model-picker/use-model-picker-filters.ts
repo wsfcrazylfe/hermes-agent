@@ -1,4 +1,4 @@
-import { type ModelOptionProvider, randomUuid } from '@hermes/shared'
+import { type ModelOptionProvider, randomUuid } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 

@@ -1,4 +1,4 @@
-import type { TranslationOverride } from '@hermes/shared/i18n'
+import type { TranslationOverride } from '@pandora/shared/i18n'
 
 import { RU_NOUN } from './ru_plural'
 import type { Translations } from './types'

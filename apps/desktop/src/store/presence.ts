@@ -14,7 +14,7 @@
  * but never count as input. Nothing here renders: the reporter lives in timers and listeners.
  */
 
-import type { ClientActivityParams } from '@hermes/shared'
+import type { ClientActivityParams } from '@pandora/shared'
 
 import type { PresenceSnapshot } from '../../electron/presence'
 

@@ -9,9 +9,9 @@
  * it once on mount so a bot the user never opened still shows real state.
  */
 
-import { Codicon, host, useValue } from '@hermes/plugin-sdk'
-import type { RpcEvent } from '@hermes/plugin-sdk'
-import type { PaletteContribution, ProfileGroupRoute } from '@hermes/plugin-sdk'
+import { Codicon, host, useValue } from '@pandora/plugin-sdk'
+import type { RpcEvent } from '@pandora/plugin-sdk'
+import type { PaletteContribution, ProfileGroupRoute } from '@pandora/plugin-sdk'
 import { useEffect, useMemo } from 'react'
 
 import { $lastRoster, botSelectionKey } from './data'

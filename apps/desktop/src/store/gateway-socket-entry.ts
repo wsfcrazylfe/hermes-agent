@@ -1,4 +1,4 @@
-import { isGatewayReauthRequired, resolveGatewayWsUrl } from '@hermes/shared'
+import { isGatewayReauthRequired, resolveGatewayWsUrl } from '@pandora/shared'
 
 import type { GatewayDialTarget } from '@/api/client'
 import type { HermesConnection } from '@/global'

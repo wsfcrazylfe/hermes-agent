@@ -6092,7 +6092,9 @@ function buildApplicationMenu() {
   const template: MenuItemConstructorOptions[] = []
 
   const checkForUpdatesItem = {
+    // The pandora variant publishes no feed — checking would only fail; hide it.
     label: 'Check for Updates…',
+    visible: !PRODUCT_IDENTITY.pandora,
     click: () => sendOpenUpdatesRequested()
   }
 

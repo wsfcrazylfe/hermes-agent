@@ -1,4 +1,4 @@
-import { host, queryClient } from '@hermes/plugin-sdk'
+import { host, queryClient } from '@pandora/plugin-sdk'
 import { QueryObserver } from '@tanstack/react-query'
 
 import { $botMeta, rosterQueryOptions } from './data'

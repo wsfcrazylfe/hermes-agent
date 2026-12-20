@@ -1,4 +1,4 @@
-import { GatewayReauthRequiredError, isGatewayReauthRequired } from '@hermes/shared'
+import { GatewayReauthRequiredError, isGatewayReauthRequired } from '@pandora/shared'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

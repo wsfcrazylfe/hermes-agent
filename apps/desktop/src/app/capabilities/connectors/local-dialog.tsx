@@ -1,4 +1,4 @@
-import { compactNumber } from '@hermes/shared'
+import { compactNumber } from '@pandora/shared'
 import { useLocation, useNavigate } from 'react-router'
 
 import type { ProfileScope } from '@/hermes'

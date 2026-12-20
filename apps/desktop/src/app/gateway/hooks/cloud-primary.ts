@@ -1,4 +1,4 @@
-import { isGatewayReauthRequired, LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { isGatewayReauthRequired, LOCAL_CONNECTION_ID } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 
 import type { DesktopConnectionsRegistry } from '@/global'

@@ -1,4 +1,4 @@
-import { LIVENESS_PROBE_TIMEOUT_MS, LIVENESS_REPROBE_DELAY_MS } from '@hermes/shared'
+import { LIVENESS_PROBE_TIMEOUT_MS, LIVENESS_REPROBE_DELAY_MS } from '@pandora/shared'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -564,7 +564,7 @@ describe('useGatewayBoot tab-wake recovery', () => {
   // user's own open, which tries exactly once.
   it("parks a Cloud primary's refused Nous login until the user's own open", async () => {
     vi.spyOn(Math, 'random').mockReturnValue(1)
-    const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@hermes/shared')
+    const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@pandora/shared')
     const { $notifications } = await import('@/store/notifications')
     const { listenForCloudSignIn } = await import('@/lib/cloud-signin')
     const stopListening = listenForCloudSignIn(() => undefined)

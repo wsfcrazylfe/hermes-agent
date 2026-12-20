@@ -5,7 +5,7 @@
  * them instead of the bot-list error, with no Refresh button.
  */
 
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen } from '@testing-library/react'
 import { atom } from 'nanostores'
@@ -15,7 +15,7 @@ import { translateBotsIn } from './i18n-test-helper'
 
 const { request, requestProfile, shell } = vi.hoisted(() => ({ request: vi.fn(), requestProfile: vi.fn(), shell: { portal: true } }))
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof HermesSdk>()
 
   return {

@@ -1,4 +1,4 @@
-import { flattenMessageKeys, isRecord } from '@hermes/shared/i18n'
+import { flattenMessageKeys, isRecord } from '@pandora/shared/i18n'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { settingsHomeCopy } from '@/app/settings/settings-home-copy'

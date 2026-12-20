@@ -1,4 +1,4 @@
-import { mergeUsage, randomUuid } from '@hermes/shared'
+import { mergeUsage, randomUuid } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useCallback, useEffect, useRef } from 'react'
 

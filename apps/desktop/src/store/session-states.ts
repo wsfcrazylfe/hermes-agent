@@ -16,7 +16,7 @@
  * itself here as the delegate so tile UI stays dependency-light.
  */
 
-import { backendScopeKey, LOCAL_CONNECTION_ID, registryBackendScopeKey } from '@hermes/shared'
+import { backendScopeKey, LOCAL_CONNECTION_ID, registryBackendScopeKey } from '@pandora/shared'
 import { atom, computed } from 'nanostores'
 
 import { ambientOwnerConnectionId, setSessionOwnerResolver } from '@/api/client'

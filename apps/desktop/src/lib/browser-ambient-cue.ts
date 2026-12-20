@@ -1,4 +1,4 @@
-import { randomUuid } from '@hermes/shared'
+import { randomUuid } from '@pandora/shared'
 
 import { SPEECH_CLAIM_TTL_MS } from '../../electron/event-dedupe'
 

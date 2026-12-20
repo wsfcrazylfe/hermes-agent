@@ -1,4 +1,4 @@
-import { JsonRpcGatewayError } from '@hermes/shared'
+import { JsonRpcGatewayError } from '@pandora/shared'
 import { describe, expect, it } from 'vitest'
 
 import { isSessionGoneForBackgroundPolling, isSessionNotFoundError } from './session-gone-latch'

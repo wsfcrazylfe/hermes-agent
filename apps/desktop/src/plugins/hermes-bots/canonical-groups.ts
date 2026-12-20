@@ -1,4 +1,4 @@
-import { host, randomUuid } from '@hermes/plugin-sdk'
+import { host, randomUuid } from '@pandora/plugin-sdk'
 
 import { canonicalApprovalPreview } from './canonical-group-approval'
 import type { CanonicalGroupMessages } from './canonical-group-locales'

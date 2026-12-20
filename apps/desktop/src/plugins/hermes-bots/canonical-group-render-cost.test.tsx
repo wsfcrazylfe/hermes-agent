@@ -35,7 +35,7 @@ vi.mock('./canonical-group-history', async importOriginal => {
 
     return real.CanonicalGroupHistory(props) } }
 })
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { pluginSdkMock, createGroupGateway } = await import('./group-test-utils')
   const gateway = createGroupGateway()
   const { en } = await import('@/i18n/en')

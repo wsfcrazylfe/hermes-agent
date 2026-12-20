@@ -4,7 +4,7 @@
  * render path doesn't drag the picker's network surface along with it.
  */
 
-import { atom, host } from '@hermes/plugin-sdk'
+import { atom, host } from '@pandora/plugin-sdk'
 
 import { getPluginCtx } from './shared'
 

@@ -1,4 +1,4 @@
-import type { GatewayEvent, ModelOptionsResult } from '@hermes/shared'
+import type { GatewayEvent, ModelOptionsResult } from '@pandora/shared'
 import { act, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

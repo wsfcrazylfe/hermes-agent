@@ -1,4 +1,4 @@
-import { jsonRpcErrorReason, JsonRpcGatewayError, type PluginCheckRow, type PluginsManageParams } from '@hermes/shared'
+import { jsonRpcErrorReason, JsonRpcGatewayError, type PluginCheckRow, type PluginsManageParams } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import {

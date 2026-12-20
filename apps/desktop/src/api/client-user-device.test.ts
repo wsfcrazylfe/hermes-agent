@@ -1,4 +1,4 @@
-import { userDeviceAgentKey } from '@hermes/shared'
+import { userDeviceAgentKey } from '@pandora/shared'
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

@@ -1,4 +1,4 @@
-import { LOCAL_CONNECTION_ID, type ModelOptionProvider } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID, type ModelOptionProvider } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { invalidateAllConnectors } from '@/app/capabilities/connectors/data/keys'

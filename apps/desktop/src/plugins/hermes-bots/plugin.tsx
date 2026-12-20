@@ -24,8 +24,8 @@ import {
   PALETTE_AREA,
   SIDEBAR_PROFILE_GROUP_HEADER_AREA,
   translateNow
-} from '@hermes/plugin-sdk'
-import type { ChatEmptyProps, PluginContext, ProfileGroupRoute } from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
+import type { ChatEmptyProps, PluginContext, ProfileGroupRoute } from '@pandora/plugin-sdk'
 
 import { startFaceClock, stopFaceClock } from './avatar'
 import {

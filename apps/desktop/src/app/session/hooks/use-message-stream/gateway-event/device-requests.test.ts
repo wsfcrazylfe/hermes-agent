@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { DEVICE_NOT_THIS, userDeviceAgentKey } from '@hermes/shared'
+import { DEVICE_NOT_THIS, userDeviceAgentKey } from '@pandora/shared'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createClientSessionState } from '@/lib/chat-runtime'

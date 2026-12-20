@@ -36,7 +36,7 @@ import {
   useQuery,
   useQueryClient,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { type ReactNode, useEffect, useState } from 'react'
 
 import {

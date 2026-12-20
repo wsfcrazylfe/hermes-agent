@@ -8,7 +8,7 @@ import {
   reconnectBackoffDelayMs,
   registryBackendScopeKey,
   type ServerRequest
-} from '@hermes/shared'
+} from '@pandora/shared'
 import { batch } from 'nanostores'
 
 import { canonicalOwnerProfile } from '@/api/canonical-protocol'

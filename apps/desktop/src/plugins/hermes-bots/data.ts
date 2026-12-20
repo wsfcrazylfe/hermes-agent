@@ -6,8 +6,8 @@
  * on routing.ts, for the owner descriptors it dispatches through.
  */
 
-import * as sdk from '@hermes/plugin-sdk'
-import { atom, host, queryClient, useQuery, useValue } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { atom, host, queryClient, useQuery, useValue } from '@pandora/plugin-sdk'
 import type { QueryFunctionContext } from '@tanstack/react-query'
 
 import { isBackfilledFacePng } from './avatar-image'

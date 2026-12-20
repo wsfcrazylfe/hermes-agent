@@ -8,9 +8,9 @@
  * with.
  */
 
-import * as sdk from '@hermes/plugin-sdk'
-import { host } from '@hermes/plugin-sdk'
-import type { SessionListRow } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
+import type { SessionListRow } from '@pandora/plugin-sdk'
 
 import { $botMeta, botMetaKey, botOwner, persistBotMetaSnapshot } from './data'
 import { botsText } from './i18n'

@@ -7,7 +7,7 @@
 // case-fold + slug test) without pulling desktop-profile's fs/path imports
 // into the pure spawn-arg builders that need it.
 
-// Relative, not `@hermes/shared/profile-id`: esbuild bundles electron/ without tsconfig paths.
+// Relative, not `@pandora/shared/profile-id`: esbuild bundles electron/ without tsconfig paths.
 import { PROFILE_ID_ARG_RE } from '../../shared/src/profile-id'
 
 /**

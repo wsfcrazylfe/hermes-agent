@@ -1,5 +1,5 @@
-import * as sdk from '@hermes/plugin-sdk'
-import { atom, host, useQuery, useValue } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { atom, host, useQuery, useValue } from '@pandora/plugin-sdk'
 import { useEffect, useMemo } from 'react'
 
 import type { CanonicalGroupMessages } from './canonical-group-locales'

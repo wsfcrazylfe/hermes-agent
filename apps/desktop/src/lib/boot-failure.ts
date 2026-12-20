@@ -1,4 +1,4 @@
-import { PORTAL_SHELL_RELEASE_ENABLED } from '@hermes/shared/portal-shell-flag'
+import { PORTAL_SHELL_RELEASE_ENABLED } from '@pandora/shared/portal-shell-flag'
 
 // Inlined: the notice shows when renderer assets may not load, so the wing cannot be a second request.
 import wingUrl from '../assets/catalog-wing-retro.svg?inline'

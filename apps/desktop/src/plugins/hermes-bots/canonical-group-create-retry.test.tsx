@@ -2,8 +2,8 @@
  * A retry after a lost `groups.create` reply is the same request: display data that changed in
  * between (a Bot's title, a mirrored room taking the generated name) never mints a second room.
  */
-import { host } from '@hermes/plugin-sdk'
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
@@ -20,7 +20,7 @@ import { setPluginCtx } from './shared'
 import type { RosterRow } from './types'
 
 const { request, notify } = vi.hoisted(() => ({ request: vi.fn(), notify: vi.fn() }))
-vi.mock('@hermes/plugin-sdk', async importOriginal => (await import('./canonical-group-contract-test-utils'))
+vi.mock('@pandora/plugin-sdk', async importOriginal => (await import('./canonical-group-contract-test-utils'))
   .localGatewaySdkMock(await importOriginal<typeof HermesSdk>(), request, () => translateBots, { notify }))
 
 const words = CANONICAL_GROUP_LOCALES.en

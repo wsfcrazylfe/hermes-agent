@@ -2,7 +2,7 @@ import '@/app/redesign/tokens/index.css'
 import '@/styles.css'
 import '@/app/redesign/portal-shell.css'
 
-import { host } from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
 import { createRoot } from 'react-dom/client'
 
 import { I18nProvider } from '@/i18n/context'

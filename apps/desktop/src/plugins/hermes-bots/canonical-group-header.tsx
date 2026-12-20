@@ -1,4 +1,4 @@
-import * as sdk from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
 import {
   Button,
   Codicon,
@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Tip
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useRef, useState } from 'react'
 
 import {

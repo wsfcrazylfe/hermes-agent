@@ -1,4 +1,4 @@
-import type { GatewayEvent } from '@hermes/shared'
+import type { GatewayEvent } from '@pandora/shared'
 // A reply its interrupter will continue (a host plugin stopped the turn to apply
 // a grant: session.interrupt with `resume`) ends with message.complete
 // {status: interrupted, paused: true}. Until the continuation's turn completes,

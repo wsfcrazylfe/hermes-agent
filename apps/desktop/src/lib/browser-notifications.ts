@@ -17,7 +17,7 @@
  * it, a plain-http LAN address does not.
  */
 
-import { LOCAL_CONNECTION_ID, randomUuid } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID, randomUuid } from '@pandora/shared'
 
 import { sessionWindowKey } from '@/lib/browser-window'
 import { browserLaunchProfileOrDefault } from '@/lib/platform'

@@ -1,4 +1,4 @@
-import { isGatewayReauthRequired, LOCAL_CONNECTION_ID, pluginSocketPathFor, pluginWsPath } from '@hermes/shared'
+import { isGatewayReauthRequired, LOCAL_CONNECTION_ID, pluginSocketPathFor, pluginWsPath } from '@pandora/shared'
 
 import type { HermesApiRequest } from '@/global'
 import { BrowserApiError, browserBootstrap, endpointUrl } from '@/lib/browser-transport'

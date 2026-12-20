@@ -1,4 +1,4 @@
-import { LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import { closeMachineTerminals } from '@/app/right-sidebar/terminal/terminals'
 import type { DesktopConnectionsRegistry } from '@/global'

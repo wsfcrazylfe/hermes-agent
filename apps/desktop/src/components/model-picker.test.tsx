@@ -1,5 +1,5 @@
-import type { ModelOptionProvider, ModelOptionsResult, ProviderUsage } from '@hermes/shared'
-import { fuzzyRank, modelSearchText } from '@hermes/shared'
+import type { ModelOptionProvider, ModelOptionsResult, ProviderUsage } from '@pandora/shared'
+import { fuzzyRank, modelSearchText } from '@pandora/shared'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactElement } from 'react'

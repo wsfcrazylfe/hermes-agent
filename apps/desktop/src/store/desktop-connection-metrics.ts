@@ -15,7 +15,7 @@
  * connection types are sent, never a label, host, URL, user or key path.
  */
 
-import type { SharedMetricsDesktopConnectionInventory, SharedMetricsDesktopConnectionsParams } from '@hermes/shared'
+import type { SharedMetricsDesktopConnectionInventory, SharedMetricsDesktopConnectionsParams } from '@pandora/shared'
 
 import type { DesktopConnectionKind, DesktopConnectionsRegistry } from '@/global'
 import { readJson, writeJson } from '@/lib/storage'

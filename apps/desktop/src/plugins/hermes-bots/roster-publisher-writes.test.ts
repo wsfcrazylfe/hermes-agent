@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type * as HermesSdk from '@hermes/plugin-sdk'
-import { host, queryClient } from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
+import { host, queryClient } from '@pandora/plugin-sdk'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { $botMeta, $lastRoster } from './data'
@@ -8,7 +8,7 @@ import type * as ProfileOps from './profile-ops'
 import { startRosterPublisher } from './roster-publisher'
 import { $botSections, moveBotsToSection } from './user-sections'
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof HermesSdk>()
 
   return {

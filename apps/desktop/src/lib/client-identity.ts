@@ -1,4 +1,4 @@
-import type { CanonicalClientIdentity } from '@hermes/shared'
+import type { CanonicalClientIdentity } from '@pandora/shared'
 
 import { isBrowserHostedDesktop } from '@/lib/platform'
 

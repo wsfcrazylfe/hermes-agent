@@ -1,4 +1,4 @@
-import { randomUuid } from '@hermes/plugin-sdk'
+import { randomUuid } from '@pandora/plugin-sdk'
 
 import type { CanonicalGroupBinding } from './canonical-groups'
 import { botsText } from './i18n'

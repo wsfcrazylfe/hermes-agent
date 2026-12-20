@@ -1,4 +1,4 @@
-import { compactNumber, gaugeTitle, type ModelOptionsResult } from '@hermes/shared'
+import { compactNumber, gaugeTitle, type ModelOptionsResult } from '@pandora/shared'
 import { useContext, useMemo } from 'react'
 
 import { Button } from '@/components/ui/button'

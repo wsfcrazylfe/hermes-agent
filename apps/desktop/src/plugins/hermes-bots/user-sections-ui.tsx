@@ -31,7 +31,7 @@ import {
   isSubmitEnter,
   useI18n,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { type DragEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 import { useBots } from './i18n'

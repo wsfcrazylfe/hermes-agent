@@ -1,4 +1,4 @@
-import { hyphenatedSlashName, lookupSlashName } from '@hermes/shared/slash'
+import { hyphenatedSlashName, lookupSlashName } from '@pandora/shared/slash'
 
 import { translateNow } from '@/i18n/runtime'
 import { peekCachedSlashCompletion } from '@/lib/slash-completion-cache'

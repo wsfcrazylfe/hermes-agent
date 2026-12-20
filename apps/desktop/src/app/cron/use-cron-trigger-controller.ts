@@ -1,4 +1,4 @@
-import { createCronTriggerController, type CronTriggerController } from '@hermes/shared'
+import { createCronTriggerController, type CronTriggerController } from '@pandora/shared'
 import { useEffect, useRef, useState } from 'react'
 
 /** The Run-now controller for a surface's lifetime, and which jobs it is triggering right now. The

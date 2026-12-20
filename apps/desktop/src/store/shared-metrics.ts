@@ -1,4 +1,4 @@
-import type { SharedMetricsConsentResult } from '@hermes/shared'
+import type { SharedMetricsConsentResult } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { captureDesktopMetricsGate, recordOnboarding } from './desktop-metrics'

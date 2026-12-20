@@ -18,7 +18,7 @@
  * Plugin dialog, which still requires the user's explicit confirmation.
  */
 
-import { type ConnectionState, PLUGIN_CATALOG_NAME_RE } from '@hermes/shared'
+import { type ConnectionState, PLUGIN_CATALOG_NAME_RE } from '@pandora/shared'
 import type { ReadableAtom } from 'nanostores'
 
 import { isMissingRpcMethod } from '@/lib/gateway-rpc'

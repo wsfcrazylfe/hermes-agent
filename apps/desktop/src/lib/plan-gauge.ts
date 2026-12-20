@@ -1,4 +1,4 @@
-import type { PlanUsage } from '@hermes/shared'
+import type { PlanUsage } from '@pandora/shared'
 
 import type { UsageStats } from '@/types/hermes'
 

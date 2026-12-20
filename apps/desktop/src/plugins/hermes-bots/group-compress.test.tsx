@@ -14,7 +14,7 @@ import { translateBots } from './i18n-test-helper'
 const { host } = vi.hoisted(() => ({ host: {} as Record<string, unknown> }))
 const state = { gateway: null as null | ScriptedGateway }
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { pluginSdkMock } = await import('./group-test-utils')
   const base = await pluginSdkMock(host)
   const Passthrough = ({ children }: { children?: ReactNode }) => <>{children}</>

@@ -1,4 +1,4 @@
-import { externalUrlTarget, LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { externalUrlTarget, LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import type { HermesApiRequest } from '@/global'
 import { createBrowserAmbientCue } from '@/lib/browser-ambient-cue'

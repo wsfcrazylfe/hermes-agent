@@ -1,4 +1,4 @@
-import { gaugeTitle, type ModelOptionsResult } from '@hermes/shared'
+import { gaugeTitle, type ModelOptionsResult } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useMemo, useSyncExternalStore } from 'react'
 import { useNavigate } from 'react-router'

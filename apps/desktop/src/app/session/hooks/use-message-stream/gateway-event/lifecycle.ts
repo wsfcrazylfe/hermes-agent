@@ -4,8 +4,8 @@ import {
   type ProjectsChangedPayload,
   registryBackendScopeKey,
   type SessionsChangedPayload
-} from '@hermes/shared'
-import type { HermesSkin } from '@hermes/shared/skin'
+} from '@pandora/shared'
+import type { HermesSkin } from '@pandora/shared/skin'
 
 import { invalidateContextBreakdown } from '@/app/shell/hooks/use-context-breakdown'
 import { eventSourceMatchesOwner, gatewayEventSource } from '@/lib/replay-gap-owner'

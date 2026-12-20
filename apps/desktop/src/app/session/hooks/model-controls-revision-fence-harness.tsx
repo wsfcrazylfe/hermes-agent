@@ -1,6 +1,6 @@
 // Shared live-session harness for the model-pick revision-fence tests: receipt and
 // revision fencing, rollback fencing, and preset ownership across overlapping picks.
-import type { GatewayEvent, ModelOptionsResult } from '@hermes/shared'
+import type { GatewayEvent, ModelOptionsResult } from '@pandora/shared'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { useRef } from 'react'

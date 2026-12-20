@@ -1,4 +1,4 @@
-// Relative, not `@hermes/shared`: esbuild bundles electron/ without tsconfig paths.
+// Relative, not `@pandora/shared`: esbuild bundles electron/ without tsconfig paths.
 import { pluginSocketPathFor, pluginWsPath } from '../../shared/src/plugin-ws-path'
 
 import type { mintLocalGatewayTicket } from './local-gateway';

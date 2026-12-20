@@ -1,4 +1,4 @@
-import type { SessionWorktree } from '@hermes/shared'
+import type { SessionWorktree } from '@pandora/shared'
 import { atom } from 'nanostores'
 
 import { getApiRequestConnection } from '@/api/client'

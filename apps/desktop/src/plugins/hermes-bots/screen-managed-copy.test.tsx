@@ -15,7 +15,7 @@ import { translateBotsIn } from './i18n-test-helper'
 import type { DisplayStatus } from './screen-connection'
 import type { RosterRow } from './types'
 
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { useStore } = await import('@nanostores/react')
   // The SDK mock is hoisted before static imports initialize.
   const { atom } = await import('nanostores')
@@ -46,7 +46,7 @@ vi.mock('./routing', () => {
 })
 vi.mock('./data', () => ({ botSelectionKey: (bot: RosterRow) => bot.name }))
 
-import { host } from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
 
 import { BotScreenPane } from './screen-pane'
 import { $screenState } from './screen-state'

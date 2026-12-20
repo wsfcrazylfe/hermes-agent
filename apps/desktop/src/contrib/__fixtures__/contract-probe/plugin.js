@@ -4,7 +4,7 @@
  * contributions carry a recognizable label instead), so a test can ask "does a plugin's
  * contribution reach the screen, and behind which control?" for every shell and interface mode.
  *
- * Plain ESM with `jsx()` calls, importing only `@hermes/plugin-sdk` and `react/jsx-runtime`: the
+ * Plain ESM with `jsx()` calls, importing only `@pandora/plugin-sdk` and `react/jsx-runtime`: the
  * exact form the runtime loader accepts from `<hermes home>/desktop-plugins/contract-probe/plugin.js`,
  * so the same file loads in vitest (bundled import), in the browser harness and in Electron.
  *
@@ -35,7 +35,7 @@ import {
   usePluginI18n,
   useValue,
   WorkspacePageHeaderControl
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 

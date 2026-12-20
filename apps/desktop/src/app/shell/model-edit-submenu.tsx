@@ -1,4 +1,4 @@
-import { REASONING_EFFORTS, type ReasoningEffort } from '@hermes/shared'
+import { REASONING_EFFORTS, type ReasoningEffort } from '@pandora/shared'
 
 import {
   DropdownMenuItem,

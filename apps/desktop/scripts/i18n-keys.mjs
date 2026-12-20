@@ -44,15 +44,15 @@ async function loadI18nModule(source, entry) {
   const shared = join(source, 'apps/shared')
   const { exports: sharedExports } = JSON.parse(readFileSync(join(shared, 'package.json'), 'utf8'))
   const alias = {
-    // Every `@hermes/shared/<x>` subpath the package exports: the redesign's copy modules reach
+    // Every `@pandora/shared/<x>` subpath the package exports: the redesign's copy modules reach
     // deeper into the app than en.ts does.
     ...Object.fromEntries(
       Object.entries(sharedExports)
         .filter(([subpath]) => subpath !== '.')
-        .map(([subpath, file]) => [`@hermes/shared/${subpath.slice(2)}`, join(shared, file)])
+        .map(([subpath, file]) => [`@pandora/shared/${subpath.slice(2)}`, join(shared, file)])
     ),
-    '@hermes/shared/translucency': join(shared, 'src/translucency.ts'),
-    '@hermes/shared': join(shared, 'src/index.ts'),
+    '@pandora/shared/translucency': join(shared, 'src/translucency.ts'),
+    '@pandora/shared': join(shared, 'src/index.ts'),
     '@': join(app, 'src')
   }
 

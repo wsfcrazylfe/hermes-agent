@@ -1,4 +1,4 @@
-import { LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import { $firstRunRemoteSetupOpen } from '@/components/shell-modal-hosts'
 import { useI18n } from '@/i18n'

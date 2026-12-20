@@ -1,4 +1,4 @@
-import { backendScopePrefix, LOCAL_CONNECTION_ID, registryBackendScopeKey } from '@hermes/shared'
+import { backendScopePrefix, LOCAL_CONNECTION_ID, registryBackendScopeKey } from '@pandora/shared'
 
 import { $sessions, lineageAliases } from './session'
 import { isSessionOwnerRoute } from './session-request-router'

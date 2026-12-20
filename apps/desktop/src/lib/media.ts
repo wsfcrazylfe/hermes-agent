@@ -1,4 +1,4 @@
-import { fileUrlToNativePath, LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { fileUrlToNativePath, LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import {
   ambientOwnerConnectionId,

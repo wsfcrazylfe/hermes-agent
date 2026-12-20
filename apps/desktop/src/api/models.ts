@@ -1,4 +1,4 @@
-import type { ModelOptionsResult } from '@hermes/shared'
+import type { ModelOptionsResult } from '@pandora/shared'
 
 import type {
   AnalyticsResponse,

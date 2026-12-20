@@ -1,5 +1,5 @@
-import * as sdk from '@hermes/plugin-sdk'
-import { Codicon, Tip, type ToolRecord } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { Codicon, Tip, type ToolRecord } from '@pandora/plugin-sdk'
 import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 import { type CanonicalGroupAttachment, CanonicalGroupAttachments, fetchCanonicalGroupAttachment } from './canonical-group-attachments'

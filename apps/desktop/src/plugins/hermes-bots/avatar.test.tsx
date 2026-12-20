@@ -40,10 +40,10 @@ const { blobatarSvgMock, createSdkMock } = vi.hoisted(() => {
   return { blobatarSvgMock, createSdkMock }
 })
 
-vi.mock('@hermes/plugin-sdk', () => createSdkMock(true))
+vi.mock('@pandora/plugin-sdk', () => createSdkMock(true))
 
 afterAll(() => {
-  vi.doUnmock('@hermes/plugin-sdk')
+  vi.doUnmock('@pandora/plugin-sdk')
 })
 
 vi.mock('./shared', () => ({ getPluginCtx: () => null, ID: 'hermes-bots' }))
@@ -176,7 +176,7 @@ describe('rendering a blob face', () => {
 describe('an SDK that predates blobatarSvg', () => {
   it('renders the legacy deterministic shape instead of nothing', async () => {
     vi.resetModules()
-    vi.doMock('@hermes/plugin-sdk', () => createSdkMock(false))
+    vi.doMock('@pandora/plugin-sdk', () => createSdkMock(false))
 
     try {
       const { BotFace, defaultShapeFor } = await import('./avatar')
@@ -184,7 +184,7 @@ describe('an SDK that predates blobatarSvg', () => {
 
       expect(container.querySelector('svg[data-hb-math]')?.getAttribute('data-hb-shape')).toBe(defaultShapeFor('agent'))
     } finally {
-      vi.doMock('@hermes/plugin-sdk', () => createSdkMock(true))
+      vi.doMock('@pandora/plugin-sdk', () => createSdkMock(true))
       vi.resetModules()
     }
   })

@@ -2,7 +2,7 @@
 // paints the next artwork of the theme's set behind the shell, until the person chooses one in "Make
 // it yours" (Onboarding 18695:18059), which it then paints for good. The art itself is CSS
 // (portal-artwork.css); this module only decides which one and mirrors it onto <html>.
-import { randomUuid } from '@hermes/shared'
+import { randomUuid } from '@pandora/shared'
 import { atom, computed } from 'nanostores'
 
 import { persistentAtom } from '@/lib/persisted'

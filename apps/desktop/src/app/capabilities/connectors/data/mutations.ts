@@ -1,4 +1,4 @@
-import type { ConnectorAccountsResult, ConnectorPolicyGetResult } from '@hermes/shared'
+import type { ConnectorAccountsResult, ConnectorPolicyGetResult } from '@pandora/shared'
 import { useCallback, useRef, useState } from 'react'
 
 import type { ProfileScope } from '@/hermes'

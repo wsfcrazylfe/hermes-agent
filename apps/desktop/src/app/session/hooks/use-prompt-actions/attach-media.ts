@@ -1,4 +1,4 @@
-import type { AttachedMediaResult } from '@hermes/shared'
+import type { AttachedMediaResult } from '@pandora/shared'
 
 import { pathLabel } from '@/lib/chat-runtime'
 import type { ComposerAttachment } from '@/store/composer'

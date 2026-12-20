@@ -175,7 +175,7 @@ it('the user’s Reconnect during the ladder’s own redial joins it, and redoes
 // A cached descriptor, then the ticket mint meets the refused Nous login (Desktop main's structured
 // IPC rejection): the user's open still ends in the one Sign in again prompt, never a generic toast.
 it('a refusal at the ticket mint, after a cached descriptor, is the one sign-in prompt', async () => {
-  const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@hermes/shared')
+  const { cloudSignInIpcSentinel, unwrapCloudSignInIpc } = await import('@pandora/shared')
   const { $notifications } = await import('@/store/notifications')
   const { listenForCloudSignIn } = await import('@/lib/cloud-signin')
   const stop = listenForCloudSignIn(() => undefined)

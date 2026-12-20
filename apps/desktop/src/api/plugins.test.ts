@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { RECONNECT_STABLE_OPEN_MS } from '@hermes/shared'
+import { RECONNECT_STABLE_OPEN_MS } from '@pandora/shared'
 import { atom } from 'nanostores'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 

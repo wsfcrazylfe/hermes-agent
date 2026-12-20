@@ -1,4 +1,4 @@
-import { BROWSER_NATIVE_DIAL, buildHermesWebSocketUrl, cloudSignInIpcFacts, normalizeBasePath } from '@hermes/shared'
+import { BROWSER_NATIVE_DIAL, buildHermesWebSocketUrl, cloudSignInIpcFacts, normalizeBasePath } from '@pandora/shared'
 
 import { cloudMachinesCopy } from '@/app/settings/cloud-machines-copy'
 import type { HermesApiRequest } from '@/global'
@@ -113,7 +113,7 @@ const typedIpcRefusals = new WeakMap<object, CloudSignInRequiredError>()
 
 /**
  * The one reader of a refused Nous login, for both shells: the typed error itself (the Webapp's
- * relay refusal), or Desktop main's structured IPC rejection (`@hermes/shared` cloud-signin-ipc).
+ * relay refusal), or Desktop main's structured IPC rejection (`@pandora/shared` cloud-signin-ipc).
  * Never text: a remote's error message or body that mentions the marker stays an ordinary error.
  */
 export function cloudSignInRefusalOf(error: unknown): CloudSignInRequiredError | null {

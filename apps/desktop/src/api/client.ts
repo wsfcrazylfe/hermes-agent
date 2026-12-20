@@ -12,7 +12,7 @@ import {
   type ServerRequest,
   type ServerRequestHandler,
   type UserDeviceDeclaration
-} from '@hermes/shared'
+} from '@pandora/shared'
 import { atom, map, type MapStore } from 'nanostores'
 
 import type { HermesApiRequest, HermesConnection } from '@/global'

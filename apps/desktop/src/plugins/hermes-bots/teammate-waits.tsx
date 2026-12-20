@@ -21,7 +21,7 @@ import {
   useComposerSession,
   useQuery,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 
 import { avatarColor, botAppearance, BotBadge } from './avatar'
 import { $botMeta, botRosterKey, useRoster } from './data'

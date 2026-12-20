@@ -1,5 +1,5 @@
-import { host } from '@hermes/plugin-sdk'
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
@@ -17,7 +17,7 @@ import { translateBots } from './i18n-test-helper'
 import type { RosterRow } from './types'
 
 const { request } = vi.hoisted(() => ({ request: vi.fn() }))
-vi.mock('@hermes/plugin-sdk', async importOriginal => (await import('./canonical-group-contract-test-utils'))
+vi.mock('@pandora/plugin-sdk', async importOriginal => (await import('./canonical-group-contract-test-utils'))
   .localGatewaySdkMock(await importOriginal<typeof HermesSdk>(), request, () => translateBots))
 vi.mock('./group-chat-parts', async importOriginal => ({ ...await importOriginal<typeof GroupChatParts>(), GroupImageControls: () => null }))
 

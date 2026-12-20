@@ -21,8 +21,8 @@ import {
   onBrowserZoomSettled,
   Tip,
   useValue
-} from '@hermes/plugin-sdk'
-import type { RpcEvent } from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
+import type { RpcEvent } from '@pandora/plugin-sdk'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useBots } from './i18n'

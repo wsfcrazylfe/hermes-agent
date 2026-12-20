@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { JsonRpcRequestChannel, type JsonRpcTransport } from '@hermes/shared/json-rpc-channel'
+import { JsonRpcRequestChannel, type JsonRpcTransport } from '@pandora/shared/json-rpc-channel'
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

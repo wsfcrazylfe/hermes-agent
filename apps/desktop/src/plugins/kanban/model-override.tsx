@@ -23,7 +23,7 @@ import {
   type ModelMenuController,
   reasoningEffortLabel,
   usePortalShell
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useState } from 'react'
 
 import { useKanban } from './ui'

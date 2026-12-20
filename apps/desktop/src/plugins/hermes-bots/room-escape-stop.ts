@@ -1,4 +1,4 @@
-import { haptic, isEditableTarget, isImeComposing, OVERLAY_SURFACE_SELECTOR } from '@hermes/plugin-sdk'
+import { haptic, isEditableTarget, isImeComposing, OVERLAY_SURFACE_SELECTOR } from '@pandora/plugin-sdk'
 import { type RefObject, useEffect, useRef } from 'react'
 
 interface RoomEscapeStop {

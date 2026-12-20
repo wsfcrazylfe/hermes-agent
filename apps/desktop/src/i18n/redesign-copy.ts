@@ -11,7 +11,7 @@
  * `npm run i18n:keys` exports the keys for `hermes plugins validate` (`./redesign-copy-keys`).
  */
 
-import { type FlatMessages, formatPositional, isRecord, unflattenMessages } from '@hermes/shared/i18n'
+import { type FlatMessages, formatPositional, isRecord, unflattenMessages } from '@pandora/shared/i18n'
 
 import { isBundledLocale } from './catalog'
 import { $appLocaleVersion, registeredTranslations } from './registry'

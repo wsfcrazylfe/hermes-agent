@@ -1,4 +1,4 @@
-import { randomUuid } from '@hermes/shared'
+import { randomUuid } from '@pandora/shared'
 import { computed, map } from 'nanostores'
 
 import { ambientOwnerConnectionId } from '@/api/client'

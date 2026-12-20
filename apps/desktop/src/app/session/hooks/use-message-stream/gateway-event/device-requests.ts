@@ -4,7 +4,7 @@ import {
   requestUserDeviceAgent,
   type UserDeviceAgent,
   type UserDeviceAnswer
-} from '@hermes/shared'
+} from '@pandora/shared'
 
 import type { ScopedServerRequest } from '@/store/gateway'
 import { forgetServerRequest, hasOpenServerRequest, rememberServerRequest } from '@/store/server-requests'

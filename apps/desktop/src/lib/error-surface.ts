@@ -1,4 +1,4 @@
-import { externalUrlTarget } from '@hermes/shared'
+import { externalUrlTarget } from '@pandora/shared'
 
 import { providerDisplayName } from './model-status-label'
 

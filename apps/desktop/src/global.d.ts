@@ -1,6 +1,6 @@
-import type { GatewayWsUrlResult } from '@hermes/shared'
-import type { HermesSkin } from '@hermes/shared/skin'
-import type { TranslucencyState } from '@hermes/shared/translucency'
+import type { GatewayWsUrlResult } from '@pandora/shared'
+import type { HermesSkin } from '@pandora/shared/skin'
+import type { TranslucencyState } from '@pandora/shared/translucency'
 
 import type { ChallengeOutcome } from '../electron/challenge-window'
 import type { CloudMachinesBridge } from '../electron/cloud-machines-types'

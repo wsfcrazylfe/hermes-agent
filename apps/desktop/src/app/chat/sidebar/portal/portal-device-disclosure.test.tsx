@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type * as PluginSdk from '@hermes/plugin-sdk'
+import type * as PluginSdk from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
@@ -21,7 +21,7 @@ import { PortalAgentGroups } from './portal-agent-groups'
 import { PORTAL_DISCLOSURE_MOTION } from './portal-sidebar-motion'
 import { FakeAnimations } from './test-fake-animations'
 
-vi.mock('@hermes/plugin-sdk', async importOriginal => {
+vi.mock('@pandora/plugin-sdk', async importOriginal => {
   const sdk = await importOriginal<typeof PluginSdk>()
 
   return { ...sdk, host: { ...sdk.host, requestProfile: async () => ({ profiles: [] }) } }

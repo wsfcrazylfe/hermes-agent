@@ -1,4 +1,4 @@
-import { useValue } from '@hermes/plugin-sdk'
+import { useValue } from '@pandora/plugin-sdk'
 
 import { avatarColor, botAppearance, BotBadge } from './avatar'
 import { isBackfilledFacePng } from './avatar-image'

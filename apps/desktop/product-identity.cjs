@@ -83,10 +83,14 @@ const pandoraAppId = variant === 'pandora' ? 'com.pandora.client.windows' : null
 const identity = {
   store,
   light,
+  pandora: variant === 'pandora',
   displayName,
   appId: pandoraAppId ?? `com.nousresearch.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
-  channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
+  // Store, commit and pandora builds never publish a feed: the pandora variant
+  // is a rebranded remote client — publishing to the upstream Hermes feed
+  // would leak this build's identity there and could never be served to it.
+  channel: store || buildCommit || variant === 'pandora' ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,

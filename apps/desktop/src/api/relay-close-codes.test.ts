@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { isRelayGatewayCloseCode, WS_CLOSE_GATEWAY_LOST, WS_CLOSE_GATEWAY_UNAVAILABLE } from '@hermes/shared'
+import { isRelayGatewayCloseCode, WS_CLOSE_GATEWAY_LOST, WS_CLOSE_GATEWAY_UNAVAILABLE } from '@pandora/shared'
 import { describe, expect, it } from 'vitest'
 
 import { type FixtureSocket, listen, publicUrl, readyFrame, shut, transportOpened } from '../test/ws-gateway-fixture'

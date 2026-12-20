@@ -1,5 +1,5 @@
-import { LOCAL_CONNECTION_ID, skillInvocationText } from '@hermes/shared'
-import { mergeUsage, parseCommandDispatch, parseSlashCommand, randomUuid } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID, skillInvocationText } from '@pandora/shared'
+import { mergeUsage, parseCommandDispatch, parseSlashCommand, randomUuid } from '@pandora/shared'
 import { type MutableRefObject, useCallback, useRef } from 'react'
 
 import { prepareDefaultNewSession, prepareNewSessionFor } from '@/app/session/new-session-route'

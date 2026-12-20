@@ -3,7 +3,7 @@
  * clean Style (icon + color swatches), Upload, and Generate tabs with >=14px typography.
  */
 
-import * as sdk from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
 import {
   Button,
   cn,
@@ -17,7 +17,7 @@ import {
   Textarea,
   Tip,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useState } from 'react'
 
 import { AVATAR_PICKER_SHAPES, avatarColor, BotFace } from './avatar'

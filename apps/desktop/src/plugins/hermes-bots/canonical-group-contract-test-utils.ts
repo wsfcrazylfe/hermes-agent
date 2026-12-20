@@ -9,8 +9,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import type * as HermesSdk from '@hermes/plugin-sdk'
-import { jsonRpcErrorFromFrame } from '@hermes/shared'
+import type * as HermesSdk from '@pandora/plugin-sdk'
+import { jsonRpcErrorFromFrame } from '@pandora/shared'
 import { afterEach } from 'vitest'
 
 import type { CanonicalRoom } from './canonical-groups'
@@ -257,7 +257,7 @@ export function captureGroupRequests(request: ProfileRequest) {
   }
 }
 
-/** `@hermes/plugin-sdk` for a dialog or gate on the `local` connection's default profile, with its
+/** `@pandora/plugin-sdk` for a dialog or gate on the `local` connection's default profile, with its
  *  group requests going to `request` (contract-checked), Bot Mode words from `translate()` (read at
  *  render, since the plugin's bundle imports this module) and `host` overrides. */
 export async function localGatewaySdkMock(sdk: typeof HermesSdk, request: ProfileRequest, translate: () => unknown,

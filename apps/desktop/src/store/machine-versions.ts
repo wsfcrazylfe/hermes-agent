@@ -8,7 +8,7 @@
  * does not answer after a bounded number of tries reads `unknown`, never "up to date".
  */
 
-import { isHermesCloudUrl } from '@hermes/shared'
+import { isHermesCloudUrl } from '@pandora/shared'
 import { computed, map, type ReadableAtom } from 'nanostores'
 
 import { checkHermesUpdate } from '@/api/system'

@@ -16,8 +16,8 @@
  * authoring/activating a skin from a prompt, or `/skin` elsewhere) repaints.
  */
 
-import { LOCAL_CONNECTION_ID } from '@hermes/shared'
-import type { HermesSkin } from '@hermes/shared/skin'
+import { LOCAL_CONNECTION_ID } from '@pandora/shared'
+import type { HermesSkin } from '@pandora/shared/skin'
 import { atom } from 'nanostores'
 
 import { readJson, writeJson } from '@/lib/storage'

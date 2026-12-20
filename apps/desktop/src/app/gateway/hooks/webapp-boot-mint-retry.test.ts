@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { GatewayReauthRequiredError } from '@hermes/shared'
+import { GatewayReauthRequiredError } from '@pandora/shared'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { webappSignInRequired } from '@/lib/browser-launch-session'

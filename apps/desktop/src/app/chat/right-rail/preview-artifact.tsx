@@ -1,4 +1,4 @@
-import { pathToFileUrl } from '@hermes/shared'
+import { pathToFileUrl } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import DOMPurify from 'dompurify'
 import { useEffect, useMemo, useState } from 'react'

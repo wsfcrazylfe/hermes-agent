@@ -1,4 +1,4 @@
-import { LOCAL_CONNECTION_ID, randomUuid } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID, randomUuid } from '@pandora/shared'
 
 import type { HermesApiRequest } from '@/global'
 import { dismissNotification } from '@/store/notifications'

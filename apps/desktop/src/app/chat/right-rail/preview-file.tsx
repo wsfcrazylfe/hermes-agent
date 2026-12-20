@@ -1,4 +1,4 @@
-import { fileUrlToNativePath } from '@hermes/shared'
+import { fileUrlToNativePath } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import type * as React from 'react'
 import type {

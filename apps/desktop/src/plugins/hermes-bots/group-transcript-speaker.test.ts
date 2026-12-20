@@ -10,7 +10,7 @@
 
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@hermes/plugin-sdk', () => ({ host: { state: {} } }))
+vi.mock('@pandora/plugin-sdk', () => ({ host: { state: {} } }))
 
 import { displayName } from './labels'
 import { groupTranscriptSpeaker, groupTranscriptSpeakerMeta } from './routing'

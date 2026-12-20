@@ -8,7 +8,7 @@ export default defineConfig(
     jsPlugins: ['./oxlint-plugins/desktop-rules.mjs'],
     overrides: [
       {
-        // THE PLUGIN FENCE: plugins speak @hermes/plugin-sdk (+ react), never `@/…`
+        // THE PLUGIN FENCE: plugins speak @pandora/plugin-sdk (+ react), never `@/…`
         // internals — enforced on bundled plugins so the SDK surface stays sufficient.
         files: ['src/plugins/**/*.{ts,tsx}'],
         rules: {
@@ -17,8 +17,8 @@ export default defineConfig(
             {
               patterns: [
                 {
-                  group: ['@/**', '../**', '@hermes/shared', '@hermes/shared/**'],
-                  message: 'Plugins import only @hermes/plugin-sdk (and react). Missing something? Add it to the SDK.'
+                  group: ['@/**', '../**', '@pandora/shared', '@pandora/shared/**'],
+                  message: 'Plugins import only @pandora/plugin-sdk (and react). Missing something? Add it to the SDK.'
                 }
               ]
             }
@@ -26,7 +26,7 @@ export default defineConfig(
         }
       },
       {
-        // Plugin tests wire real host stores into their @hermes/plugin-sdk mocks.
+        // Plugin tests wire real host stores into their @pandora/plugin-sdk mocks.
         files: ['src/plugins/**/*.test.{ts,tsx}', 'src/plugins/**/*test-utils*.{ts,tsx}'],
         rules: {
           'no-restricted-imports': 'off'
@@ -68,7 +68,7 @@ export default defineConfig(
             'error',
             {
               property: 'randomUUID',
-              message: 'Use randomUuid from @hermes/shared (plugins: @hermes/plugin-sdk); it works on insecure origins.'
+              message: 'Use randomUuid from @pandora/shared (plugins: @pandora/plugin-sdk); it works on insecure origins.'
             }
           ],
           'hermes-desktop/no-atom-mirrored-ref': 'error',

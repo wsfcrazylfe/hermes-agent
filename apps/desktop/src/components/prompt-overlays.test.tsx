@@ -1,4 +1,4 @@
-import { JsonRpcRequestChannel } from '@hermes/shared'
+import { JsonRpcRequestChannel } from '@pandora/shared'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

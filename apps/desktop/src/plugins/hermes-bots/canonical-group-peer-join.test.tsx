@@ -1,4 +1,4 @@
-import { host } from '@hermes/plugin-sdk'
+import { host } from '@pandora/plugin-sdk'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { atom } from 'nanostores'
 import type { ComponentProps } from 'react'
@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type * as DataModule from './data'
 
 const { request, union, notify, language } = vi.hoisted(() => ({ language: { value: 'en' }, request: vi.fn(), notify: vi.fn(), union: { profiles: [] as unknown[] } }))
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { atom: createAtom } = await import('nanostores')
   const { useStore } = await import('@nanostores/react')
   const { pluginSdkMock, createGroupGateway } = await import('./group-test-utils')

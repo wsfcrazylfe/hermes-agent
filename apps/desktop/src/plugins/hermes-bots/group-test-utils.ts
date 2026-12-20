@@ -20,7 +20,7 @@
  * `host` surface instead.
  */
 
-import type { PluginContext } from '@hermes/plugin-sdk'
+import type { PluginContext } from '@pandora/plugin-sdk'
 import { vi } from 'vitest'
 
 import type { DurableGroupChat } from './types'
@@ -149,7 +149,7 @@ export interface ScriptedGateway {
   calls: PromptCall[]
   /** Times the socket refcount fell to zero — each one reaps a runtime session. */
   disposals: () => number
-  /** The mock `host` the `@hermes/plugin-sdk` mock should expose. */
+  /** The mock `host` the `@pandora/plugin-sdk` mock should expose. */
   host: Record<string, unknown>
   /** Every RPC, for methods the typed recorders above don't cover. */
   rpc: RpcCall[]
@@ -483,7 +483,7 @@ export function createGroupGateway(options: GatewayOptions = {}): ScriptedGatewa
   }
 }
 
-/** The `@hermes/plugin-sdk` surface the group modules actually reach for.
+/** The `@pandora/plugin-sdk` surface the group modules actually reach for.
  *  `atom` must be the real nanostores one — the room store IS its atoms — and
  *  it has to come from the CURRENT module generation, so this is built inside
  *  the `vi.mock` factory rather than hoisted alongside it. */
@@ -491,7 +491,7 @@ export async function pluginSdkMock(host: Record<string, unknown>) {
   const nanostores = await import('nanostores')
   const { Textarea } = await import('@/components/ui/textarea')
   const { cn } = await import('@/lib/utils')
-  const { randomUuid } = await import('@hermes/shared')
+  const { randomUuid } = await import('@pandora/shared')
   const { LruCache } = await import('@/lib/lru-cache')
 
   // The gateway Group Chat row's right-click menu (#143571) renders the real one.

@@ -1,4 +1,4 @@
-import { type ComposerFeature, type ComposerInsertMode, OVERLAY_SURFACE_SELECTOR, useActiveComposerClaim, useSurfaceDictation } from '@hermes/plugin-sdk'
+import { type ComposerFeature, type ComposerInsertMode, OVERLAY_SURFACE_SELECTOR, useActiveComposerClaim, useSurfaceDictation } from '@pandora/plugin-sdk'
 import { type Dispatch, type RefObject, type SetStateAction, useEffect, useRef } from 'react'
 
 import { focusComposerEnd } from './group-chat-parts'

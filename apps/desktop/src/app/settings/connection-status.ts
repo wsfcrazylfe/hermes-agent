@@ -1,4 +1,4 @@
-import type { ConnectionState } from '@hermes/shared'
+import type { ConnectionState } from '@pandora/shared'
 
 import type { DesktopAgentRoster, DesktopRegistryConnection } from '@/global'
 import { type MachineRowFacts, machineState, type MachineState } from '@/store/machine-status'

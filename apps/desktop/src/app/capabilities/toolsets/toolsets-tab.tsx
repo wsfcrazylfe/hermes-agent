@@ -1,4 +1,4 @@
-import { compactNumber } from '@hermes/shared'
+import { compactNumber } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useCallback, useMemo, useState } from 'react'
 

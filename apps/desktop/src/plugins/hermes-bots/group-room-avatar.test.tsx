@@ -1,4 +1,4 @@
-import type * as HermesSdk from '@hermes/plugin-sdk'
+import type * as HermesSdk from '@pandora/plugin-sdk'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
@@ -10,7 +10,7 @@ import { $botMeta, $lastRoster } from './data'
 import { RoomBotAvatar } from './group-room-avatar'
 
 const request = vi.hoisted(() => vi.fn())
-vi.mock('@hermes/plugin-sdk', async importOriginal =>
+vi.mock('@pandora/plugin-sdk', async importOriginal =>
   localGatewaySdkMock(await importOriginal<typeof HermesSdk>(), request, () => (key: string) =>
     CANONICAL_GROUP_LOCALES.en[key.replace('canonical.', '') as keyof typeof CANONICAL_GROUP_LOCALES.en] ?? key))
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { pathToFileUrl } from '@hermes/shared'
+import { pathToFileUrl } from '@pandora/shared'
 import DOMPurify from 'dompurify'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

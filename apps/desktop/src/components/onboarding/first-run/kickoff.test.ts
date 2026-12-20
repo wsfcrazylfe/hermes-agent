@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { OnboardingStartResult } from '@hermes/shared'
+import type { OnboardingStartResult } from '@pandora/shared'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { BACKEND_BOOT_WAIT_TIMEOUT_MS } from '@/lib/with-timeout'

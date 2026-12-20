@@ -6,8 +6,8 @@
  * Render-only. The editor UI that picks these lives in `avatar-picker.tsx`.
  */
 
-import * as sdk from '@hermes/plugin-sdk'
-import { profileColor } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { profileColor } from '@pandora/plugin-sdk'
 
 import { isBackfilledFacePng } from './avatar-image'
 import type { AvatarAppearance, AvatarShape, BotMeta, FaceMood } from './types'

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { isRecord } from '@hermes/shared/i18n'
+import { isRecord } from '@pandora/shared/i18n'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 

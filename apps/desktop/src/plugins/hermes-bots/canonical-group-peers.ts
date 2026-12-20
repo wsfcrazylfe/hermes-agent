@@ -1,4 +1,4 @@
-import { atom, host, randomUuid, useGatewayActivationEpoch } from '@hermes/plugin-sdk'
+import { atom, host, randomUuid, useGatewayActivationEpoch } from '@pandora/plugin-sdk'
 import { useEffect, useState } from 'react'
 
 import type { CanonicalGroupMessages } from './canonical-group-locales'

@@ -1,6 +1,6 @@
 import './gateway-connecting-overlay.css'
 
-import type { ConnectionState } from '@hermes/shared'
+import type { ConnectionState } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 

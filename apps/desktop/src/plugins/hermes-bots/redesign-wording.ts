@@ -7,7 +7,7 @@
  * in the same shell.
  */
 
-import type { PluginLocaleBundles } from '@hermes/plugin-sdk'
+import type { PluginLocaleBundles } from '@pandora/plugin-sdk'
 
 import { russianNoun } from './group-chat-locales'
 import type { BotsMessages } from './i18n-messages'

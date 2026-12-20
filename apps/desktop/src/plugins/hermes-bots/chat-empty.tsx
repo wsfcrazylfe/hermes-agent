@@ -7,8 +7,8 @@
  * says whose it is.
  */
 
-import * as sdk from '@hermes/plugin-sdk'
-import { host, useValue, Wordmark } from '@hermes/plugin-sdk'
+import * as sdk from '@pandora/plugin-sdk'
+import { host, useValue, Wordmark } from '@pandora/plugin-sdk'
 
 import { avatarColor, botAppearance, BotBadge } from './avatar'
 import { isBackfilledFacePng } from './avatar-image'

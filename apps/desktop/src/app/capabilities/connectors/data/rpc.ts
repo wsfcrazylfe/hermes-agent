@@ -5,8 +5,8 @@ import type {
   ConnectorErrorReason,
   RpcMethods,
   ToolsChange
-} from '@hermes/shared'
-import { JsonRpcGatewayError } from '@hermes/shared'
+} from '@pandora/shared'
+import { JsonRpcGatewayError } from '@pandora/shared'
 
 import { getApiRequestConnection, type ProfileScope } from '@/hermes'
 import { requestGatewayForAgent } from '@/store/gateway'

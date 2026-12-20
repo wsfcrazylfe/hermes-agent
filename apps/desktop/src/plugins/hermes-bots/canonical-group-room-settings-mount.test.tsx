@@ -9,7 +9,7 @@ const { request, toggleOverviewPane, portalMode } = vi.hoisted(() => ({
   request: vi.fn(),
   toggleOverviewPane: vi.fn()
 }))
-vi.mock('@hermes/plugin-sdk', async () => {
+vi.mock('@pandora/plugin-sdk', async () => {
   const { pluginSdkMock, createGroupGateway } = await import('./group-test-utils')
   const gateway = createGroupGateway()
   const { en } = await import('@/i18n/en')

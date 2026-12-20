@@ -36,7 +36,7 @@ import {
   useI18n,
   useQuery,
   useValue
-} from '@hermes/plugin-sdk'
+} from '@pandora/plugin-sdk'
 import { useState } from 'react'
 
 import { avatarColor, botAppearance, BotBadge } from './avatar'
