@@ -4,7 +4,7 @@
  * Pure, electron-free helpers for the desktop's multi-connection registry —
  * the v2 successor to the single global `mode` + `remote` block in
  * connection.json. The registry is a named list of agent SOURCES (local
- * runtime, remote gateways, Hermes Cloud instances, SSH hosts) that are all
+ * runtime, remote gateways, SSH hosts) that are all
  * registered at once; routing/pooling changes that consume the registry land
  * separately, so this module is deliberately storage-shaped, not
  * transport-shaped.
@@ -28,14 +28,7 @@
  */
 
 // Relative, not `@pandora/shared`: esbuild bundles electron/ without tsconfig paths.
-import { HERMES_CLOUD_MANAGED, isHermesCloudUrl } from '../../shared/src/hermes-cloud'
 
-import {
-  cloudMachineLink,
-  type CloudMachineLink,
-  disconnectedCloudMachinesField,
-  normalizeDisconnectedCloudMachines
-} from './cloud-machines-types'
 import {
   hostLabelFromBaseUrl,
   modeIsRemoteLike,
@@ -51,31 +44,26 @@ export const REGISTRY_VERSION = 2
 
 export const LOCAL_CONNECTION_ID = 'local'
 
-/** Connection kinds. 'cloud' is remote-shaped (see modeIsRemoteLike) but keeps
- * its provenance so the UI can render the right card and updates can skip
- * platform-managed instances. */
-export type ConnectionKind = 'cloud' | 'local' | 'remote' | 'ssh'
+/** Connection kinds. 'local' is the app's own runtime; the rest are remote
+ * sources. */
+export type ConnectionKind = 'local' | 'remote' | 'ssh'
 
 export interface RegistryConnection {
   id: string
   kind: ConnectionKind
   /** Required, unique (case-insensitive) display name — the "device name". */
   label: string
-  /** remote/cloud: normalized base URL. */
+  /** remote: normalized base URL. */
   url?: string
-  /** remote/cloud: 'token' | 'oauth'. */
+  /** remote: 'token' | 'oauth'. */
   authMode?: 'oauth' | 'token'
   /** remote: encrypted token envelope (opaque here; main.ts encrypts/decrypts). */
   token?: unknown
-  /** remote/cloud: extra gateway headers (Cloudflare Access etc.). Secret
+  /** remote: extra gateway headers (Cloudflare Access etc.). Secret
    * envelopes, same shape as `token`; names pre-filtered through
    * normalizeRemoteHeaders. Optional and additive — v2 registries written
    * before this field keep loading unchanged. */
   headers?: Record<string, unknown>
-  /** cloud: portal org slug/id the instance was discovered under. */
-  org?: string
-  /** Cloud instance name, separate from the user-editable label. */
-  name?: string
   /** ssh fields (normalizeSshConfig shapes). */
   host?: string
   user?: string
@@ -89,11 +77,6 @@ export interface RegistryConnection {
    * fingerprint, so one shared `token` made every reconnect reap the other
    * profile's live serve (#142454). `token` stays the legacy fallback. */
   ownerTokens?: Record<string, unknown>
-  /** Hermes Cloud machine sync (the gateway's, hermes_cli/gateway_connections.py): the account
-   *  (`${sub}:${org}`) and portal machine id this row stands for. Routing hints only; a
-   *  bearer's audience still comes from that account's listing (cloud-gateway-machines.ts). */
-  cloudAccountId?: string
-  cloudMachineId?: string
   /** True for a row the gateway's machine sync saved itself (removed with its account); a
    *  row the user saved by hand and the sync adopted keeps this unset. */
   autoDiscovered?: boolean
@@ -328,7 +311,7 @@ export interface ResolvedConnectionDescriptor {
   mode?: 'local' | 'remote'
   org?: unknown
   remoteHost?: string
-  remoteKind?: 'cloud' | 'ssh' | 'url'
+  remoteKind?: 'ssh' | 'url'
   ssh?: ResolvedConnectionSshDescriptor
   token?: unknown
 }
@@ -401,7 +384,7 @@ export function resolvedConnectionId(
     return matchingConnectionId(registry, { kind: 'ssh', ...ssh }, 'unique') ?? null
   }
 
-  const kind = descriptor.remoteKind === 'cloud' ? 'cloud' : descriptor.remoteKind === 'url' ? 'remote' : null
+  const kind = descriptor.remoteKind === 'url' ? 'remote' : null
 
   if (!kind) {
     return null
@@ -550,7 +533,7 @@ export interface SharedRegistryProfileScope {
   sharedRemote: true
 }
 
-/** Reuse the live URL/cloud primary without losing the caller's REST profile scope. */
+/** Reuse the live URL primary without losing the caller's REST profile scope. */
 export async function reuseMatchingPrimaryRemoteBackend<T extends ResolvedConnectionDescriptor>({
   connectionId,
   ensurePrimary,
@@ -801,9 +784,9 @@ export function profileMetadataFromApiProfiles(profiles: unknown[]): Record<stri
 /** The kind the roster treats a source as: a row with the machine link is a Hermes Cloud machine
  *  (deferred while asleep, seeded as connect-on-demand), whatever kind it was saved with. */
 export function rosterSourceKind(
-  connection: Pick<RegistryConnection, 'cloudAccountId' | 'cloudMachineId' | 'kind'>
+  connection: Pick<RegistryConnection, 'kind'>
 ): ConnectionKind {
-  return cloudMachineLink(connection) ? 'cloud' : connection.kind
+  return connection.kind
 }
 
 export function rememberSshEnumeration(
@@ -824,14 +807,14 @@ export function rememberSshEnumeration(
   }
 
   // An undialed ssh box, or a sleeping Hermes Cloud machine never enumerated yet.
-  if ((kind === 'ssh' || kind === 'cloud') && enumeration.error === 'connect-on-demand') {
+  if (kind === 'ssh' && enumeration.error === 'connect-on-demand') {
     return { profiles: ['default'], error: 'connect-on-demand' }
   }
 
   // A Hermes Cloud machine is the account's, listed by the portal: it never leaves the roster. One
   // that could not be enumerated yet (its pass refused to this Nous login, a failed read) keeps its
   // default agent with the reason, so the user's click is what retries and meets the sign-in prompt.
-  if (kind === 'cloud') {
+  if (kind === 'remote') {
     return { profiles: ['default'], error: enumeration.error }
   }
 
@@ -976,8 +959,8 @@ export function buildAgentRoster(
 }
 
 /** Deterministic route priority for same-backend rows: local is definitionally
- * this box; ssh beats HTTP remotes; cloud last. */
-const CANONICAL_KIND_PRIORITY: Record<ConnectionKind, number> = { cloud: 3, local: 0, remote: 2, ssh: 1 }
+ * this box; ssh beats HTTP remotes. */
+const CANONICAL_KIND_PRIORITY: Record<ConnectionKind, number> = { local: 0, remote: 2, ssh: 1 }
 
 /**
  * Which connection represents a collapsed same-backend roster row: the ACTIVE
@@ -1005,8 +988,8 @@ function pickCanonicalConnection<T extends { connection: RegistryConnection; ord
 
 export interface UpdateEligibility {
   eligible: boolean
-  /** Present when not eligible: 'cloud-managed' (platform updates it). */
-  reason?: typeof HERMES_CLOUD_MANAGED
+  /** Present when not eligible: the update is skipped for this connection. */
+  reason?: string
 }
 
 /**
@@ -1016,9 +999,6 @@ export interface UpdateEligibility {
  * are all eligible (reachability and busy checks happen at dispatch time).
  */
 export function updateEligibility(connection: RegistryConnection): UpdateEligibility {
-  if (connection.kind === 'cloud' || cloudMachineLink(connection) !== null || isHermesCloudUrl(connection.url)) {
-    return { eligible: false, reason: HERMES_CLOUD_MANAGED }
-  }
 
   return { eligible: true }
 }
@@ -1100,12 +1080,11 @@ export interface ConnectionInput {
 /**
  * Auth mode a stored remote-shaped entry actually uses. A Hermes Cloud gateway
  * signs in through its OAuth session and never keeps a pasted token (the save
- * path drops one), so a cloud entry on token auth with no token has no
- * credential at all and Test can only fail (#89529). Read it as oauth; a cloud
- * entry that does carry a token keeps its mode.
+ * path drops one), so a remote entry on token auth with no token has no
+ * credential at all and Test can only fail (#89529). Read it as oauth.
  */
 function storedAuthMode(kind: ConnectionKind, authMode: unknown, token: unknown): 'oauth' | 'token' {
-  return kind === 'cloud' && !token ? 'oauth' : normAuthMode(authMode)
+  return !token ? 'oauth' : normAuthMode(authMode)
 }
 
 export function normalizeConnectionInput(input: ConnectionInput, registry: ConnectionRegistry): RegistryConnection {
@@ -1188,17 +1167,17 @@ export function normalizeConnectionInput(input: ConnectionInput, registry: Conne
     return entry
   }
 
-  if (kind === 'remote' || kind === 'cloud') {
+  if (kind === 'remote') {
     // normalizeRemoteBaseUrl throws its own user-facing message on bad input.
     const url = normalizeRemoteBaseUrl(input.url)
 
-    // Duplicate prevention: remote/cloud entries collide on the normalized URL
-    // (trimmed, trailing slashes stripped, lowercased) regardless of kind — a
-    // cloud entry and a remote entry pointing at the same gateway are dupes.
+    // Duplicate prevention: remote entries collide on the normalized URL
+    // (trimmed, trailing slashes stripped, lowercased) regardless of the
+    // entry's label.
     const urlKey = (value: string) => value.trim().replace(/\/+$/, '').toLowerCase()
 
     const urlDupe = registry.connections.find(
-      c => (c.kind === 'remote' || c.kind === 'cloud') && c.id !== id && urlKey(c.url || '') === urlKey(url)
+      c => c.kind === 'remote' && c.id !== id && urlKey(c.url || '') === urlKey(url)
     )
 
     if (urlDupe) {
@@ -1211,7 +1190,7 @@ export function normalizeConnectionInput(input: ConnectionInput, registry: Conne
 
     // A token is only meaningful for token-auth remotes. Dropping it here is
     // what clears the stale envelope when an entry is switched token→oauth
-    // (or is a cloud entry, which authenticates via the portal session) —
+    //
     // otherwise dead secret material rides along on the edited entry.
     if (input.token !== undefined && kind === 'remote' && authMode === 'token') {
       entry.token = input.token
@@ -1231,13 +1210,13 @@ export function normalizeConnectionInput(input: ConnectionInput, registry: Conne
 
     const name = String(input.name || '').trim()
 
-    if (kind === 'cloud' && name) {
+    if (kind === 'remote' && name) {
       entry.name = name
     }
 
     const org = String(input.org || '').trim()
 
-    if (kind === 'cloud' && org) {
+    if (kind === 'remote' && org) {
       entry.org = org
     }
 
@@ -1249,9 +1228,7 @@ export function normalizeConnectionInput(input: ConnectionInput, registry: Conne
 
 /**
  * Merge a (possibly partial) edit payload over the stored entry so fields the
- * editor doesn't carry survive a save. Renaming a migrated cloud entry must
- * not drop its `org` (downstream update-fanout uses it to skip
- * platform-managed instances), and renaming an ssh entry must not drop
+ * editor doesn't carry survive a save. Renaming an ssh entry must not drop
  * `remoteHermesPath`/`remoteProfile`. Only fields the payload explicitly
  * carries (non-undefined) override; `token` is deliberately NOT merged here —
  * the caller owns secret handling.
@@ -1274,7 +1251,7 @@ export function mergeConnectionInput(input: ConnectionInput, existing?: null | R
   inherit('org')
 
   if (
-    input.kind === 'cloud' &&
+    input.kind === 'remote' &&
     (input.url === undefined || normalizeRemoteBaseUrl(input.url) === normalizeRemoteBaseUrl(existing.url))
   ) {
     inherit('name')
@@ -1360,23 +1337,6 @@ function localEntry(label = 'This device'): RegistryConnection {
  * corrupt file degrades to a minimal local-only registry rather than
  * throwing at boot.
  */
-/** The machine-sync fields a remote/cloud row carries (absent when malformed). */
-export function cloudMachineFields(
-  entry: Record<string, unknown>
-): Pick<RegistryConnection, 'autoDiscovered' | 'cloudAccountId' | 'cloudMachineId'> {
-  const link = cloudMachineLink(entry)
-
-  if (!link) {
-    return {}
-  }
-
-  return {
-    cloudAccountId: link.accountId,
-    cloudMachineId: link.machineId,
-    ...(entry.autoDiscovered === true ? { autoDiscovered: true } : {})
-  }
-}
-
 export function normalizeRegistry(raw: unknown): ConnectionRegistry {
   const parsed = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
   const rawConnections = Array.isArray(parsed.connections) ? parsed.connections : []
@@ -1433,7 +1393,7 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
       const entry = item as Record<string, unknown>
       const kind = entry.kind
 
-      if (kind !== 'local' && kind !== 'remote' && kind !== 'cloud' && kind !== 'ssh') {
+      if (kind !== 'local' && kind !== 'remote' && kind !== 'ssh') {
         quarantine('entry-unrecognized-kind', item)
 
         continue
@@ -1465,7 +1425,7 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
 
       const clean: RegistryConnection = { id, kind, label }
 
-      if (kind === 'remote' || kind === 'cloud') {
+      if (kind === 'remote') {
         const url = String(entry.url || '').trim()
 
         if (!url) {
@@ -1489,17 +1449,17 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
 
         const name = String(entry.name || '').trim()
 
-        if (kind === 'cloud' && name) {
+        if (kind === 'remote' && name) {
           clean.name = name
         }
 
         const org = String(entry.org || '').trim()
 
-        if (kind === 'cloud' && org) {
+        if (kind === 'remote' && org) {
           clean.org = org
         }
 
-        Object.assign(clean, cloudMachineFields(entry))
+
       } else if (kind === 'ssh') {
         const ssh = normalizeSshConfig({ ...entry, mode: 'ssh' })
 
@@ -1512,7 +1472,7 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
         const { mode: _mode, ...sshFields } = ssh
         // normalizeSshConfig describes only the dial, so the tokens
         // persistSshConnectionToken() adopted must be carried explicitly (as the
-        // remote/cloud branch does). Losing them on a cold read fails the
+        // remote branch does). Losing them on a cold read fails the
         // remote-lifecycle reuse gate and reaps a healthy backend (#103795).
         Object.assign(clean, sshFields, sshStoredTokens(entry))
       }
@@ -1565,7 +1525,7 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
   const connections: RegistryConnection[] = [localEntry()]
   const byFingerprint = new Map<string, RegistryConnection>()
 
-  const addRemoteLike = (block: Record<string, any>, kind: 'cloud' | 'remote'): null | RegistryConnection => {
+  const addRemoteLike = (block: Record<string, any>, kind: 'remote'): null | RegistryConnection => {
     const url = String(block?.url || '').trim()
 
     if (!url) {
@@ -1580,7 +1540,7 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
     }
 
     const label = uniqueLabel(
-      hostLabelFromBaseUrl(url) || (kind === 'cloud' ? 'Hermes Cloud' : 'Remote gateway'),
+      hostLabelFromBaseUrl(url) || 'Remote gateway',
       connections.map(c => c.label)
     )
 
@@ -1607,13 +1567,13 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
 
     const name = String(block.name || '').trim()
 
-    if (kind === 'cloud' && name) {
+    if (kind === 'remote' && name) {
       entry.name = name
     }
 
     const org = String(block.org || '').trim()
 
-    if (kind === 'cloud' && org) {
+    if (kind === 'remote' && org) {
       entry.org = org
     }
 
@@ -1665,7 +1625,7 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
   const globalMode = config.mode
 
   if (modeIsRemoteLike(globalMode)) {
-    const entry = addRemoteLike(config.remote || {}, globalMode === 'cloud' ? 'cloud' : 'remote')
+    const entry = addRemoteLike(config.remote || {}, 'remote')
 
     if (entry) {
       primary = entry.id
@@ -1687,7 +1647,7 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
     }
 
     if (modeIsRemoteLike(block.mode)) {
-      addRemoteLike(block, block.mode === 'cloud' ? 'cloud' : 'remote')
+      addRemoteLike(block, 'remote')
     } else if (block.mode === 'ssh') {
       addSsh(block)
     } else if (block.mode === 'local' && block.savedSsh) {
@@ -1734,7 +1694,6 @@ export function removeConnection(registry: ConnectionRegistry, id: string): Conn
   }
 
   const primary = registry.primary === id ? LOCAL_CONNECTION_ID : registry.primary
-  const link = cloudMachineLink(target)
 
   const disconnectedCloudMachines = link
     ? normalizeDisconnectedCloudMachines([...(registry.disconnectedCloudMachines || []), link])
@@ -1773,11 +1732,10 @@ export function setLastUsedConnection(registry: ConnectionRegistry, id: string):
  * Apply must publish the same primary identity to connections.json in the
  * same transaction or the live remote descriptor has no connectionId.
  *
- * Remote-shaped entries are matched by normalized URL across remote/cloud so
+ * Remote-shaped entries are matched by normalized URL so
  * changing provenance never duplicates a gateway. Existing identity and
- * user-chosen label win; a Cloud name upgrades only the default host label. Switching to
- * local keeps registered remotes available while moving primary/last-used
- * back to This device.
+ * user-chosen label win. Switching to local keeps registered remotes
+ * available while moving primary/last-used back to This device.
  */
 export function reconcileAppliedGlobalConnection(
   registry: ConnectionRegistry,
@@ -1799,7 +1757,7 @@ export function reconcileAppliedGlobalConnection(
   const url = normalizeRemoteBaseUrl(block.url)
 
   const existing = registry.connections.find(connection => {
-    if (connection.kind !== 'remote' && connection.kind !== 'cloud') {
+    if (connection.kind !== 'remote') {
       return false
     }
 
@@ -1810,10 +1768,10 @@ export function reconcileAppliedGlobalConnection(
     }
   })
 
-  const kind: ConnectionKind = mode === 'cloud' ? 'cloud' : 'remote'
+  const kind: ConnectionKind = 'remote'
 
-  const hostLabel = hostLabelFromBaseUrl(url) || (kind === 'cloud' ? 'Hermes Cloud' : 'Remote gateway')
-  const name = kind === 'cloud' ? String(block.name ?? existing?.name ?? '').trim() : ''
+  const hostLabel = hostLabelFromBaseUrl(url) || 'Remote gateway'
+  const name = String(block.name ?? existing?.name ?? '').trim()
 
   const label =
     existing && (!name || existing.label !== hostLabel)
@@ -1971,7 +1929,7 @@ export function reconcileRegistryDrift(
   }
 
   const alreadyRegistered = registry.connections.some(connection => {
-    if (connection.kind !== 'remote' && connection.kind !== 'cloud') {
+    if (connection.kind !== 'remote') {
       return false
     }
 

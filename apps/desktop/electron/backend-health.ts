@@ -1,6 +1,5 @@
 // Relative, not `@pandora/shared`: esbuild bundles electron/ without tsconfig paths.
 import { BACKEND_BOOT_WAIT_TIMEOUT_MS } from '../../shared/src/desktop-wait-budgets'
-import { isHermesCloudUrl } from '../../shared/src/hermes-cloud'
 
 import { shellMessages } from './shell-wording'
 
@@ -170,7 +169,6 @@ export function makeNousCloudBackendDownError(baseUrl: string, error: unknown): 
  * the server is down and the recovery path is Portal/Discord/wait.
  */
 export function isNousCloudAgentUrl(baseUrl: string): boolean {
-  return isHermesCloudUrl(baseUrl)
 }
 
 export function isMissingHealthEndpointError(error: unknown): boolean {

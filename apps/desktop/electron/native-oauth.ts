@@ -28,7 +28,6 @@
 
 import { createHash, randomBytes } from 'node:crypto'
 
-import type { CloudMachineLink } from './cloud-machines-types'
 import { type AdvertisedAuthProvider, oauthGuardMayHardFail } from './native-auth-decisions'
 import { CLOUD_AGENT_TOKEN_PROVIDER, PORTAL_TOKEN_PROVIDER } from './portal-oauth'
 
@@ -49,7 +48,7 @@ export interface NativeTokenSet {
   provider: string
   userId: string
   /** Absent on older machine passes; a Desktop Portal login is independent of the gateway. */
-  machinePassSource?: CloudMachineLink | 'portal'
+  machinePassSource?: 'portal'
 }
 
 /** base64url without `=` padding (RFC 7636 §4). */

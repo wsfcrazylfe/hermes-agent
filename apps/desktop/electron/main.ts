@@ -1,7 +1,6 @@
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
 
 import { createGlobalRemoteSessionRoute, probeRemoteAuthMode } from './global-remote-session-route'
-import { createHermesCloudRuntime, lateCloudTokenRoute, registerHermesCloudIpc } from './hermes-cloud-runtime'
 import type { GatewayEndpoint } from './local-gateway'
 import { configurePythonGatewayTicketClient, createLocalGatewayDials, createStaleGatewayRestarter, ensureLocalGateway, localGatewayDial, nativeGatewayHttpHeaders, registerRemoteGatewayTickets, restartLocalGatewayBehind, runGatewayEnsure, runGatewayOwnerRestart } from './local-gateway'
 import { closeGatewayTicketBridges, createGatewayTicketResolver } from './local-gateway-python'
@@ -140,9 +139,6 @@ import { registerChallengeWindowIpc } from './challenge-window-ipc'
 import { readClipboardImagePng } from './clipboard-image'
 import { registerClipboardTextIpc } from './clipboard-ipc'
 import { closeStopFailureMessage, finishWindowsCloseStop, type RuntimeLock } from './close-stop-kill'
-import { isCloudLoginRequired, needsNewSignIn, withCloudSignInSentinel } from './cloud-auth-errors'
-import { shouldAttemptCloudBootCascade } from './cloud-boot-cascade'
-import { routeCloudSignInToMainWindow } from './cloud-signin-window'
 import { installCommandScreenshot } from './command-screenshot'
 import { composerImageTimestamp } from './composer-image-name'
 import { writeComposerPaste } from './composer-paste'
@@ -195,7 +191,6 @@ import {
   backendScopeKey,
   backendScopePrefix,
   buildAgentRoster,
-  cloudMachineFields,
   connectionDialFieldsChanged,
   connectionIdForPendingLogin,
   LOCAL_CONNECTION_ID,
@@ -5795,36 +5790,9 @@ async function buildReadinessHealthProbe(baseUrl, authMode, token) {
   return { probeHealth: fetchPublicJson, probeIsCredentialed: false }
 }
 
-// Boot-time readiness for a remote connection object. For a Hermes Cloud agent
-// whose bearer the gateway rejected, `waitForHermes` ends in the terminal
-// reauth error even though the portal session that can mint a fresh one is
-// still live. Run one silent per-agent sign-in (a token exchange whose
-// audience comes only from a portal-confirmed binding — hermesCloud.agentAuth.signIn)
-// and retry once; anything that is not that exact case surfaces unchanged.
+// Boot-time readiness for a remote connection object.
 async function waitForRemoteHermes(remote) {
-  try {
-    await waitForHermes(remote.baseUrl, remote.token, undefined, remote.authMode, remote.headers)
-  } catch (error) {
-    if (!shouldAttemptCloudBootCascade(remote, error)) {
-      throw error
-    }
-
-    if (!hermesCloud.portalSession.hasLivePortalSession()) {
-      throw error
-    }
-
-    rememberLog('[cloud] boot: agent bearer rejected but portal session is live, running silent sign-in')
-
-    try {
-      await hermesCloud.agentAuth.signIn(remote.baseUrl)
-    } catch (cascadeError) {
-      rememberLog(`[cloud] boot: silent sign-in did not complete: ${errorMessage(cascadeError)}`)
-
-      throw error
-    }
-
-    await waitForHermes(remote.baseUrl, remote.token, undefined, remote.authMode, remote.headers)
-  }
+  await waitForHermes(remote.baseUrl, remote.token, undefined, remote.authMode, remote.headers)
 }
 
 async function waitForHermes(
@@ -6995,9 +6963,7 @@ function fetchJsonViaOauthSession(url, options: any = {}) {
 
   return requestWithSessionCookieRecovery(url, options, {
     attempt,
-    // Hermes Cloud agents authenticate with exchanged bearers only; a cookie
-    // re-login there would open the portal's login page in an app window.
-    cookieLoginAllowed: !isHermesCloudAgentRequestUrl(url),
+    cookieLoginAllowed: true,
     log: rememberLog,
     // A refused request is never a user gesture: try the hidden auto-SSO, and
     // on failure leave the 401 to the app's own "Sign in" surface instead of
@@ -7098,39 +7064,8 @@ const nativeAccessTokenCoordinator: ReturnType<typeof createNativeAccessTokenCoo
             { timeoutMs: 10_000 }
           )
         ),
-      ...lateCloudTokenRoute(() => hermesCloud.tokenRoute),
-      isSavedCloudConnection: baseUrl => isSavedCloudConnectionUrl(baseUrl)
     })
   )
-
-// Whether a request URL targets a Hermes Cloud agent dashboard: the Cloud
-// host suffix, a portal-confirmed registry binding, or a saved Cloud-mode
-// connection. Errs toward "Cloud" — the only consequence is that no embedded
-// cookie login is attempted for it.
-function isHermesCloudAgentRequestUrl(url: string): boolean {
-  if (isNousCloudAgentUrl(url)) {
-    return true
-  }
-
-  try {
-    // A dashboard URL may carry a path prefix, so test every base from the
-    // full path down to the origin, not the origin alone.
-    const parsed = new URL(url)
-    const segments = parsed.pathname.split('/').filter(Boolean)
-
-    for (let depth = segments.length; depth >= 0; depth--) {
-      const base = `${parsed.origin}${depth ? `/${segments.slice(0, depth).join('/')}` : ''}`
-
-      if (hermesCloud.agentRegistry.agentIdFor(base) !== null || isSavedCloudConnectionUrl(base)) {
-        return true
-      }
-    }
-
-    return false
-  } catch {
-    return false
-  }
-}
 
 // Whether a saved connection (legacy connection.json — global or per-profile —
 // or the v2 registry) points at this URL in Hermes Cloud mode. Only gates the
@@ -7149,19 +7084,14 @@ function isSavedCloudConnectionUrl(baseUrl) {
   try {
     const config: any = readDesktopConnectionConfig()
 
-    if (config.mode === 'cloud' && sameUrl(config.remote?.url)) {
-      return true
-    }
-
-    if (Object.values(config.profiles || {}).some((p: any) => p?.mode === 'cloud' && sameUrl(p.url))) {
-      return true
-    }
+    // Legacy cloud-mode connection.json entries are gone with the Cloud
+    // surface; nothing can point at this URL in Cloud mode anymore.
   } catch {
     // Fall through to the registry.
   }
 
   try {
-    return readDesktopConnectionsRegistry().connections.some(c => c.kind === 'cloud' && sameUrl(c.url))
+    return false
   } catch {
     return false
   }
@@ -7286,13 +7216,10 @@ async function readGatewayFileDataUrl(connection: GatewayFileConnection, request
 
 // Mint a single-use WS ticket for a gated gateway: native bearer first (one
 // forced rotation / re-exchange after a structured 401), OAuth cookie second.
-// Transient ticket POST failures keep their bounded retry; auth rejections,
-// binding changes and Hermes Cloud 429s never retry
-// (oauth-rest-request.mintGatewayWsTicketWithRetries). Hermes Cloud agents
-// never take a cookie-session recovery: their only credential is the bearer
-// exchanged from the desktop's portal session.
+// Transient ticket POST failures keep their bounded retry; auth rejections
+// never retry (oauth-rest-request.mintGatewayWsTicketWithRetries).
 async function mintGatewayWsTicket(baseUrl: string, headers: Record<string, string> = {}, wake = false): Promise<string> {
-  return mintGatewayWsTicketWithRetries(baseUrl, { ensureNativeAccessToken, fetchJson, fetchJsonViaOauthSession, isCloudAgentUrl: url => isHermesCloudAgentRequestUrl(url) || hermesCloud.tokenRoute.isCloudAgentUrl(url) }, headers, {}, wake)
+  return mintGatewayWsTicketWithRetries(baseUrl, { ensureNativeAccessToken, fetchJson, fetchJsonViaOauthSession, isCloudAgentUrl: () => false }, headers, {}, wake)
 }
 
 // Build a fresh WS URL for the *current* connection. Critical for reconnects:
@@ -7347,28 +7274,6 @@ async function freshGatewayWsUrl(profile, webContentsId) {
 // list (null) or to name it (passive); a Cloud row's own dial starts it (startLocalGateway), even on a remote primary.
 const localGatewayDescriptor = (passive = false) => ensureRegistryBackend(LOCAL_CONNECTION_ID, 'default', '', { authHost: true, passive })
 const localGatewayCall = async (requestPath, request) => fetchJsonForBackend(await localGatewayDescriptor(), requestPath, request)
-const hermesCloud = createHermesCloudRuntime({
-  userDataDir: () => app.getPath('userData'),
-  portalBaseUrl: resolvePortalBaseUrl,
-  normalizeUrl: normalizeRemoteBaseUrl,
-  nativeTokens: {
-    load: _loadNativeTokens,
-    store: _storeNativeTokens,
-    clear: _clearNativeTokens,
-    urls: () => _nativeTokenCache.urls(),
-    coordinatedStore: (baseUrl, tokens) => nativeAccessTokenCoordinator.storeTokens(baseUrl, tokens),
-    coordinatedClear: baseUrl => nativeAccessTokenCoordinator.clearTokens(baseUrl)
-  },
-  postJson: (url, body, opts) => postJsonNoAuth(url, body, opts),
-  fetchJson: (url, token, options) => fetchJson(url, token, options),
-  openExternal: url => shell.openExternal(url),
-  localGateway: () =>
-    shouldDeferLocalEnumeration(localRouteForRoster(), backendPool.keys(), LOCAL_CONNECTION_ID) ? null : localGatewayCall,
-  localGatewayDescriptor: () => localGatewayDescriptor(true).catch(() => null),
-  startLocalGateway: () => localGatewayCall,
-  readRegistry: readDesktopConnectionsRegistry,
-  log: rememberLog
-})
 
 // Earlier builds signed in to the portal inside the shared OAuth cookie
 // partition. Those portal cookies would let an embedded gateway login
@@ -8059,11 +7964,6 @@ async function saveRegistryConnection(input: any = {}) {
   const merged = mergeConnectionInput({ ...input, token, headers }, existing)
   const entry = normalizeConnectionInput(merged, registry)
 
-  // The gateway's machine-sync ids ride an edit that keeps the machine's address.
-  if (existing && existing.url === entry.url) {
-    Object.assign(entry, cloudMachineFields(existing))
-  }
-
   // Token-auth remotes must actually have a token to be dialable. OAuth and
   // cloud entries authenticate via cookies/native tokens instead.
   if (entry.kind === 'remote' && entry.authMode !== 'oauth' && !decryptDesktopSecret(entry.token)) {
@@ -8228,7 +8128,7 @@ async function sanitizeDesktopConnectionConfig(config = readDesktopConnectionCon
     remoteUrl,
     // The persisted Hermes Cloud org (slug/id) for a cloud connection, or '' for
     // remote/local. Lets Settings → Gateway reopen into the same org.
-    cloudOrg: mode === 'cloud' ? String(block.org || '') : '',
+    cloudOrg: '',
     remoteTokenPreview: tokenPreview(remoteToken),
     remoteTokenSet: Boolean(remoteToken),
     // Whether the OS keyring can encrypt a token; drives the plain-text opt-in
@@ -8268,28 +8168,16 @@ function coerceDesktopConnectionConfig(input: any = {}, existing = readDesktopCo
   // saved block was cloud and the new mode is not cloud, start from an empty
   // block. (remote↔local toggles still preserve a real remote URL as before.)
   const existingMode = key ? existing.profiles?.[key]?.mode : existing.mode
-  const leavingCloud = existingMode === 'cloud' && mode !== 'cloud'
   const leavingSsh = rawExistingBlock.mode === 'ssh' && mode !== 'ssh' && mode !== 'local'
-  const existingBlock = leavingCloud || leavingSsh ? {} : rawExistingBlock
+  const existingBlock = leavingSsh ? {} : rawExistingBlock
   const remoteUrl = String(input.remoteUrl ?? existingBlock.url ?? '').trim()
   // authMode: explicit input wins; otherwise inherit the saved value, default 'token'.
   const authMode = resolveAuthMode(input.remoteAuthMode, existingBlock.authMode)
   // Cloud org: only meaningful for 'cloud' mode. Explicit input wins; otherwise
   // inherit the saved org. A plain 'remote' connection never carries an org
   // (switching cloud→remote drops it), so it stays unset unless mode is cloud.
-  const cloudOrg = mode === 'cloud' ? String(input.cloudOrg ?? existingBlock.org ?? '').trim() : ''
 
-  // A saved name belongs to this exact gateway, not another instance in the same org.
-  const cloudName =
-    mode === 'cloud'
-      ? String(
-          input.cloudName ??
-            (existingBlock.url && normalizeRemoteBaseUrl(remoteUrl) === normalizeRemoteBaseUrl(existingBlock.url)
-              ? existingBlock.name
-              : '') ??
-            ''
-        ).trim()
-      : ''
+  const cloudName = ''
 
   const incomingToken = typeof input.remoteToken === 'string' ? input.remoteToken.trim() : ''
 
@@ -13980,8 +13868,7 @@ const localRouteForRoster = () =>
 
 const rosterSourceDeferred = async connection =>
   ({
-    local: () => shouldDeferLocalEnumeration(localRouteForRoster(), backendPool.keys(), connection.id),
-    cloud: () => hermesCloud.machines.shouldDeferRoster(connection)
+    local: () => shouldDeferLocalEnumeration(localRouteForRoster(), backendPool.keys(), connection.id)
   })[rosterSourceKind(connection)]?.() ?? false
 
 async function enumerateRegistryAgentSources(registry = readDesktopConnectionsRegistry()) {
@@ -14153,7 +14040,7 @@ const registryGatewayWsUrlHandler = createRegistryGatewayWsUrlHandler({
 
 ipcMain.handle('hermes:gateway:ws-url-for', async (_event, payload) => {
   return asUserWake(payload?.wake === true, () => gatewayWsUrlIpcResult(async () => {
-    await refuseAutomaticDialWhileAsleep(payload, readDesktopConnectionsRegistry().connections, row => hermesCloud.machines.shouldDeferRoster(row))
+    await refuseAutomaticDialWhileAsleep(payload, readDesktopConnectionsRegistry().connections)
     const connection = await ensureRegistryBackend(payload?.connectionId, payload?.profile)
 
     if (connection.gatewayEndpoint) {
@@ -14454,14 +14341,6 @@ ipcMain.handle('hermes:connection-config:oauth-logout', async (_event, rawUrl) =
   return { ok: true, connected }
 })
 
-// --- Hermes Cloud ---
-// One system-browser sign-in (client `hermes-desktop`) powers discovery and the
-// silent per-agent token exchange. See the Hermes Cloud helpers above.
-registerHermesCloudIpc(ipcMain, hermesCloud, {
-  portalBaseUrl: resolvePortalBaseUrl,
-  clearLegacyPortalCookies,
-  ensureAgentToken: baseUrl => nativeAccessTokenCoordinator.ensure(baseUrl)
-})
 ipcMain.handle('hermes:connection-config:save', async (_event, payload) => {
   assertCanMutateManagedPrimaryRouting()
   const previousConfig = readDesktopConnectionConfig()
