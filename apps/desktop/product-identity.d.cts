@@ -1,6 +1,8 @@
 interface ProductIdentity {
   /** True when this artifact is Hermes Light (remote-only client). */
   light: boolean
+  /** True for the rebranded Pandora remote client (no Hermes identity anywhere). */
+  pandora: boolean
   /** True for a Store-submission build (Windows Store packaging identity). */
   store: boolean
   /** Display name. e.g. "Hermes Light" */
