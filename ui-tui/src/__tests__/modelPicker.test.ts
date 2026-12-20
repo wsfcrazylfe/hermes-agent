@@ -1,7 +1,7 @@
 import { PassThrough } from 'stream'
 
 import { renderSync } from '@hermes/ink'
-import type { ModelOptionProvider } from '@hermes/shared/gateway-events'
+import type { ModelOptionProvider } from '@pandora/shared/gateway-events'
 import React from 'react'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 

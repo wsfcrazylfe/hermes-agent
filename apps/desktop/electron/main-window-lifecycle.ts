@@ -46,6 +46,8 @@ interface SecondInstanceDeps<T extends MainWindowLike> {
   /** The Applications move prompt's answer; null while it still waits. */
   launchGuard: MacApplicationsGuardResult | null
   deepLinkSchemes: readonly string[]
+  /** URL for the --close-preview escape hatch; defaults to the Hermes scheme. */
+  closePreviewUrl?: string
   handleDeepLink: (url: string) => void
   createWindow: () => unknown
   focusWindow: (window: T) => unknown
@@ -62,7 +64,7 @@ export function handleSecondInstance<T extends MainWindowLike>(
   // SSH-started sessions). Checked before deep links so a carried `hermes://`
   // URL still routes normally when no flag is present.
   if (hasClosePreviewFlag(argv)) {
-    deps.handleDeepLink('hermes://close-preview')
+    deps.handleDeepLink(deps.closePreviewUrl ?? 'hermes://close-preview')
   }
 
   const url = extractDeepLink(argv, deps.deepLinkSchemes)

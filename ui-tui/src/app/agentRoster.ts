@@ -1,5 +1,5 @@
-import type { SubagentListResponse } from '@hermes/shared/gateway-types'
 import { useStore } from '@nanostores/react'
+import type { SubagentListResponse } from '@pandora/shared/gateway-types'
 import { atom } from 'nanostores'
 import { useMemo } from 'react'
 

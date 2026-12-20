@@ -1,5 +1,5 @@
 import { Box, Text, useInput, useStdout } from '@hermes/ink'
-import type { ModelOptionProvider, ModelOptionsResult } from '@hermes/shared/gateway-events'
+import type { ModelOptionProvider, ModelOptionsResult } from '@pandora/shared/gateway-events'
 import {
   formatUsageMultiplier,
   planBlocks,
@@ -7,9 +7,9 @@ import {
   sectionAt,
   usageBasis,
   usageChip
-} from '@hermes/shared/plan-usage'
-import { REASONING_EFFORTS } from '@hermes/shared/reasoning-effort'
-import { TUI_SESSION_MODEL_FLAG } from '@hermes/shared/slash-input'
+} from '@pandora/shared/plan-usage'
+import { REASONING_EFFORTS } from '@pandora/shared/reasoning-effort'
+import { TUI_SESSION_MODEL_FLAG } from '@pandora/shared/slash-input'
 import { useEffect, useMemo, useState } from 'react'
 
 import type { GatewayClient } from '../gatewayClient.js'

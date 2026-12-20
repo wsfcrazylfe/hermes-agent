@@ -2,7 +2,7 @@ import { PassThrough } from 'stream'
 
 import type * as HermesInk from '@hermes/ink'
 import { renderSync } from '@hermes/ink'
-import { stripAnsi } from '@hermes/shared/ansi'
+import { stripAnsi } from '@pandora/shared/ansi'
 import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -23,7 +23,7 @@ vi.mock('@hermes/ink', async importOriginal => {
   }
 })
 
-import type { SubscriptionStateResponse } from '@hermes/shared/gateway-types'
+import type { SubscriptionStateResponse } from '@pandora/shared/gateway-types'
 
 import type { SubscriptionOverlayState } from '../app/interfaces.js'
 import { SubscriptionOverlay } from '../components/subscriptionOverlay.js'

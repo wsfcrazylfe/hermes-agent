@@ -1,6 +1,6 @@
 import { Box, useStdout } from '@hermes/ink'
-import type { ImageRenderResult } from '@hermes/shared/gateway-events'
 import { useStore } from '@nanostores/react'
+import type { ImageRenderResult } from '@pandora/shared/gateway-events'
 import { memo, useEffect, useState } from 'react'
 
 import { useGateway } from '../app/gatewayContext.js'

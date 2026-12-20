@@ -260,7 +260,9 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
     store: 'microsoft-store',
     // Linux bundles ship only an AppImage; the app falls back to external when it runs as anything else.
     bundled: { win32: 'app-installer', darwin: 'electron-updater', linux: 'electron-updater' }[platform] || 'external',
-    light: platform === 'darwin' ? 'electron-updater' : 'external'
+    light: platform === 'darwin' ? 'electron-updater' : 'external',
+    // Pandora is remote-only and publishes no feed on any platform.
+    pandora: 'external'
   }[variant]
   if (!updateMechanism) throw new Error(`Unknown desktop variant: ${variant}`)
   if (channelBuild && (updateMechanism === 'external' || platform === 'linux')) throw new Error('Channel builds require a supported native update owner')
@@ -270,7 +272,10 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
   }
   return {
     ...base,
-    payload: variant === "store" ? "bundled" : variant || "bootstrap",
+    payload: variant === "store" ? "bundled" : variant === "pandora" ? "light" : variant || "bootstrap",
+    // The stamp keeps the rebranded variant so bundle-electron-main can bake
+    // Pandora's identity instead of reading the light payload as Hermes Light.
+    ...(variant === "pandora" ? { pandora: true } : {}),
     distribution: "desktop-app",
 
     updateMechanism: commitBuild ? 'external' : updateMechanism,

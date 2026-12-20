@@ -1,4 +1,4 @@
-import { JsonRpcGatewayError } from '@hermes/shared/json-rpc-channel'
+import { JsonRpcGatewayError } from '@pandora/shared/json-rpc-channel'
 import { describe, expect, it } from 'vitest'
 
 import { describeRpcError, isVersionSkewError } from '../app/userMessages.js'

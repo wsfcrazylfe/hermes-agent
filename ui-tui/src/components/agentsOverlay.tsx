@@ -1,6 +1,6 @@
 import { Box, NoSelect, ScrollBox, type ScrollBoxHandle, Text, useInput, useStdout } from '@hermes/ink'
-import type { DelegationPauseResponse, DelegationStatusResponse, SubagentInterruptResponse } from '@hermes/shared/gateway-types'
 import { useStore } from '@nanostores/react'
+import type { DelegationPauseResponse, DelegationStatusResponse, SubagentInterruptResponse } from '@pandora/shared/gateway-types'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useAgentRoster } from '../app/agentRoster.js'

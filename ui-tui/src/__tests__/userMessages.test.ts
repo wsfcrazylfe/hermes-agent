@@ -1,5 +1,5 @@
-import { type GatewayFailureKind, GatewayTransportError } from '@hermes/shared/gateway-failure'
-import { JsonRpcGatewayError } from '@hermes/shared/json-rpc-channel'
+import { type GatewayFailureKind, GatewayTransportError } from '@pandora/shared/gateway-failure'
+import { JsonRpcGatewayError } from '@pandora/shared/json-rpc-channel'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import {

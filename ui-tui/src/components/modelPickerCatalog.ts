@@ -1,8 +1,8 @@
-import { fuzzyRank } from '@hermes/shared/fuzzy'
-import type { ModelOptionProvider, ModelOptionsResult } from '@hermes/shared/gateway-events'
-import type { AnyGatewayEvent } from '@hermes/shared/gateway-types'
-import { modelSearchText } from '@hermes/shared/model-search-text'
-import { providerDisplayNames } from '@hermes/shared/provider-names'
+import { fuzzyRank } from '@pandora/shared/fuzzy'
+import type { ModelOptionProvider, ModelOptionsResult } from '@pandora/shared/gateway-events'
+import type { AnyGatewayEvent } from '@pandora/shared/gateway-types'
+import { modelSearchText } from '@pandora/shared/model-search-text'
+import { providerDisplayNames } from '@pandora/shared/provider-names'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import type { GatewayClient } from '../gatewayClient.js'

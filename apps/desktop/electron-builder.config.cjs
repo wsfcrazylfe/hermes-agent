@@ -17,6 +17,7 @@ const { createMacSigner } = require('./scripts/mac-sign.mjs')
 
 const {
   light,
+  pandora,
   store,
   storeMsix,
   displayName,
@@ -111,7 +112,7 @@ module.exports = {
   protocols: [
     {
       name: `${displayName} Protocol`,
-      schemes: ['hermes']
+      schemes: [pandora ? 'pandora' : 'hermes']
     }
   ],
   // A store build is archived, never served to a feed — prefix its artifact
@@ -138,7 +139,8 @@ module.exports = {
     // Electron bootstrap reads package.productName before main.ts. Keep the
     // shipped stable default, but isolate nonstable userData from first access.
     // A stable-branded channel has no token and keeps stable's userData.
-    ...((channelRequest && token) || appNamePascal !== artifactNamePascal ? { productName: displayName } : {}),
+    ...((channelRequest && token) || pandora || appNamePascal !== artifactNamePascal ? { productName: displayName } : {}),
+    ...(pandora ? { description: 'Native desktop shell for Pandora.', author: { name: 'Pandora' } } : {}),
     desktopName: appId
   },
   directories: {
@@ -252,7 +254,7 @@ module.exports = {
     // paste onto the stock removable-drive icon). It lives in packaging/ with
     // the background so the `files` whitelist keeps it out of the app bundle.
     icon: 'packaging/dmg-volume.icns',
-    title: 'Hermes Agent Installer',
+    title: pandora ? 'Pandora Installer' : 'Hermes Agent Installer',
     // A prebuilt .tiff on purpose, not a PNG plus a @2x sibling: dmg-builder's
     // PNG path runs `tiffutil -cathidpicheck`, which on macOS 26 rewrites both
     // frames to 72 dpi and silently drops the 2x representation. A .tiff is
@@ -300,8 +302,8 @@ module.exports = {
     identityName: store ? mustStoreMsix(storeMsixWhenStore).identityName : msixAppIdWithOrg,
     applicationId: appNamePascal,
     displayName,
-    publisher: store ? mustStoreMsix(storeMsixWhenStore).publisher : OUT_OF_STORE_PUBLISHER,
-    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : 'Nous Research',
+    publisher: store ? mustStoreMsix(storeMsixWhenStore).publisher : pandora ? 'CN=Pandora' : OUT_OF_STORE_PUBLISHER,
+    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : pandora ? 'Pandora' : 'Nous Research',
     // The native quad is the build time (scripts/msix-shared.mjs::nativeQuad),
     // baked into the manifest template, so the builder's own build-number
     // override would stamp a second, conflicting version.
@@ -331,10 +333,13 @@ module.exports = {
   },
   linux: {
     category: 'Development',
-    maintainer: 'Nous Research <support@nousresearch.com>',
-    synopsis: light
-      ? 'Remote-only desktop client for Hermes Agent.'
-      : 'Native desktop shell for Hermes Agent.',
+    maintainer: pandora ? 'Pandora <support@pandora.pub>' : 'Nous Research <support@nousresearch.com>',
+    ...(pandora ? { vendor: 'Pandora', desktop: { entry: { Name: displayName } } } : {}),
+    synopsis: pandora
+      ? 'Remote-only desktop client for Pandora.'
+      : light
+        ? 'Remote-only desktop client for Hermes Agent.'
+        : 'Native desktop shell for Hermes Agent.',
     target: ['AppImage'],
     // The packaged AppImage updater reads the app-update.yml generated from this.
     // Cloudflare R2 rejects multipart Range requests with HTTP 400, which otherwise

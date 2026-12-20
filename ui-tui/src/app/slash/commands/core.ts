@@ -9,7 +9,7 @@ import type {
   SessionTitleResponse,
   SessionUndoResponse,
   SlashExecResponse
-} from '@hermes/shared/gateway-types'
+} from '@pandora/shared/gateway-types'
 
 import { DASHBOARD_TUI_MODE, NO_CONFIRM_DESTRUCTIVE } from '../../../config/env.js'
 import { dailyFortune, randomFortune } from '../../../content/fortunes.js'

@@ -1,6 +1,6 @@
-import type { SlashExecResponse } from '@hermes/shared/gateway-types'
-import { lookupSlashName, parseCommandDispatch, parseSlashCommand } from '@hermes/shared/slash'
-import { scoreSlashMenuItem } from '@hermes/shared/slash-score'
+import type { SlashExecResponse } from '@pandora/shared/gateway-types'
+import { lookupSlashName, parseCommandDispatch, parseSlashCommand } from '@pandora/shared/slash'
+import { scoreSlashMenuItem } from '@pandora/shared/slash-score'
 
 import type { GatewayClient } from '../gatewayClient.js'
 import { rpcErrorMessage } from '../lib/rpc.js'

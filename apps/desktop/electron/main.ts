@@ -1417,6 +1417,7 @@ const BOOT_FAKE_STEP_MS = (() => {
 })()
 
 const APP_NAME: string = IDENTITY_APP_NAME || process.env.HERMES_DESKTOP_APP_NAME || 'Hermes'
+const APP_COPYRIGHT = PRODUCT_IDENTITY.pandora ? 'Copyright © 2026 Pandora' : 'Copyright © 2026 Nous Research'
 const HUD_WINDOW_TITLE = `${APP_NAME} HUD`
 
 // Native chrome follows the band the renderer draws, from the shell choice in the shared UI
@@ -1778,7 +1779,7 @@ if (IS_WINDOWS) {
 app.setAboutPanelOptions({
   applicationName: APP_NAME,
   applicationVersion: nativeAboutVersion(appVersionInfo(INSTALL_STAMP, '', app.getVersion())),
-  copyright: 'Copyright © 2026 Nous Research'
+  copyright: APP_COPYRIGHT
 })
 
 // Custom scheme for streaming audio/video into the renderer. Local paths read
@@ -16163,7 +16164,7 @@ function showAboutPanelFresh(): void {
     app.setAboutPanelOptions({
       applicationName: APP_NAME,
       applicationVersion: skew.outOfSync ? `${display} — app build out of date, update the desktop app` : display,
-      copyright: 'Copyright © 2026 Nous Research'
+      copyright: APP_COPYRIGHT
     })
     app.showAboutPanel()
   })
@@ -16553,9 +16554,10 @@ ipcMain.handle('hermes:vscode-theme:search', async (_event, query) =>
 // running app. Three delivery paths: macOS 'open-url',
 // Win/Linux running-app 'second-instance' (argv), Win/Linux cold-start argv.
 // ---------------------------------------------------------------------------
-const HERMES_PROTOCOL = DEV_SERVER ? 'hermes-dev' : 'hermes'
+const APP_PROTOCOL = PRODUCT_IDENTITY.pandora ? 'pandora' : 'hermes'
+const HERMES_PROTOCOL = DEV_SERVER ? `${APP_PROTOCOL}-dev` : APP_PROTOCOL
 /** Schemes accepted when parsing inbound URLs (dev accepts both). */
-const DEEPLINK_SCHEMES = DEV_SERVER ? ['hermes-dev', 'hermes'] : ['hermes']
+const DEEPLINK_SCHEMES = DEV_SERVER ? [`${APP_PROTOCOL}-dev`, APP_PROTOCOL] : [APP_PROTOCOL]
 let _pendingDeepLink: { kind: string; name: string; params: Record<string, string> } | null = null
 let _rendererReadyForDeepLink = false
 // Set by sendOpenUpdatesRequested() when the renderer cannot hear it yet.
@@ -16723,6 +16725,7 @@ if (!isPrimaryInstance) {
       mainWindow,
       launchGuard: macGuardResult,
       deepLinkSchemes: DEEPLINK_SCHEMES,
+      closePreviewUrl: `${APP_PROTOCOL}://close-preview`,
       handleDeepLink,
       createWindow,
       focusWindow: activateWindow,

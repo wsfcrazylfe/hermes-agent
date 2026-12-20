@@ -219,8 +219,8 @@ export interface PrimaryOrSecondaryLock {
   secondaryBundleHandoff: boolean
 }
 
-// Both URL schemes main.ts accepts (dev adds `hermes-dev`); a launch carrying either is a delivery.
-const LAUNCH_DEEP_LINK_SCHEMES = ['hermes', 'hermes-dev'] as const
+// Both URL schemes main.ts accepts (dev adds `<scheme>-dev`); a launch carrying either is a delivery.
+const LAUNCH_DEEP_LINK_SCHEMES = ['hermes', 'hermes-dev', 'pandora', 'pandora-dev'] as const
 
 /** A launch whose argv carries something the running app must receive (deep link or summon flag). */
 function carriesLaunchDelivery(argv: readonly string[]): boolean {

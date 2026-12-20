@@ -37,7 +37,10 @@ if (!['', 'light', 'bundled', 'store', 'pandora'].includes(variant)) {
 // userData + single-instance lock with the out-of-store install), different
 // MSIX package identity. The Store re-signs on submission.
 const store = variant === 'store'
-const light = variant === 'light'
+const pandora = variant === 'pandora'
+// Pandora is a rebranded remote-only client: it runs the Light shape (no
+// runtime, no feed, external update owner) under its own OS identity.
+const light = variant === 'light' || pandora
 const name = variants[store ? 'bundled' : (variant || '')]
 
 // The electron-updater feed channel this build PUBLISHES to. A canary
@@ -64,7 +67,8 @@ const displayName = buildCommit
 
 const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
 const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'hermes-light' : 'hermes'}${kebabSuffix}`
+const cliBase = pandora ? 'pandora' : light ? 'hermes-light' : 'hermes'
+const cliName = `${cliBase}${kebabSuffix}`
 // A canary builds the Store package too (the canary runs every stable lane), but only stable
 // releases ever submit one: canary publication never reaches the Store job.
 if (store && buildCommit) {
@@ -77,25 +81,27 @@ if (store && buildCommit) {
 // Pandora Windows client, com.pandora.client.windows): the OS must never see
 // the upstream Hermes brand — appId drives AppUserModelId (taskbar grouping,
 // notification identity), the PE version resource and the userData family.
-const pandoraAppId = variant === 'pandora' ? 'com.pandora.client.windows' : null
+const pandoraAppId = pandora ? 'com.pandora.client.windows' : null
 
 /** @type {ProductIdentity} */
 const identity = {
   store,
   light,
-  pandora: variant === 'pandora',
+  pandora,
   displayName,
   appId: pandoraAppId ?? `com.nousresearch.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   // Store, commit and pandora builds never publish a feed: the pandora variant
   // is a rebranded remote client — publishing to the upstream Hermes feed
   // would leak this build's identity there and could never be served to it.
-  channel: store || buildCommit || variant === 'pandora' ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
+  channel: store || buildCommit || pandora ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  // Pandora's MSIX identity matches its own Windows package
+  // (Pandora.Desktop), never the upstream NousResearch.* family.
+  msixAppIdWithOrg: pandora ? `Pandora.Desktop${pascalSuffix}` : `NousResearch.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

@@ -25,7 +25,8 @@ export const PRODUCT_IDENTITY: Readonly<ProductIdentity> =
 
 /** Pin before the first userData lookup and single-instance lock. Electron's
  * later display-name changes must not redirect an installed build's state.
- * Stable keeps its historical userData and runtime naming behavior.
+ * Stable keeps its historical userData and runtime naming behavior; Pandora
+ * pins its own state even though its artifact and app names are both Pandora.
  */
 export function applyDesktopIdentity(
   app: {
@@ -35,7 +36,7 @@ export function applyDesktopIdentity(
   },
   identity: Readonly<ProductIdentity> = PRODUCT_IDENTITY
 ): string | null {
-  if (!identity.token && identity.appNamePascal === identity.artifactNamePascal) {
+  if (!identity.token && !identity.pandora && identity.appNamePascal === identity.artifactNamePascal) {
     return null
   }
 

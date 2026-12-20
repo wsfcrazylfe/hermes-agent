@@ -1,4 +1,4 @@
-import type { ReloadMcpResult } from '@hermes/shared/gateway-events'
+import type { ReloadMcpResult } from '@pandora/shared/gateway-events'
 import type {
   BrowserManageResponse,
   CommandsCatalogResponse,
@@ -12,7 +12,7 @@ import type {
   SpawnTreeListResponse,
   SpawnTreeLoadResponse,
   ToolsConfigureResponse
-} from '@hermes/shared/gateway-types'
+} from '@pandora/shared/gateway-types'
 
 import { t } from '../../../i18n/runtime.js'
 import { appendTranscriptMessage } from '../../../lib/messages.js'

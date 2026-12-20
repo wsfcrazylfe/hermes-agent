@@ -40,6 +40,7 @@ import { existsSync } from 'node:fs'
 
 import { rcedit } from 'rcedit'
 
+import productIdentity from '../product-identity.cjs'
 import { isMain } from './utils.mjs'
 
 // A real-time file scanner (AV/EDR) holds a short exclusive handle on a freshly
@@ -85,12 +86,20 @@ async function stampExeIdentity(
 
   const options = {
     icon,
-    'version-string': {
-      ProductName: 'Hermes',
-      FileDescription: 'Hermes',
-      CompanyName: 'Nous Research',
-      LegalCopyright: 'Copyright (c) 2026 Nous Research'
-    }
+    'version-string': productIdentity.pandora
+      ? {
+          ProductName: productIdentity.displayName,
+          FileDescription: productIdentity.displayName,
+          CompanyName: 'Pandora',
+          LegalCopyright: 'Copyright © 2026 Pandora. Open-source components retain their licenses.',
+          LegalTrademarks: productIdentity.displayName
+        }
+      : {
+          ProductName: 'Hermes',
+          FileDescription: 'Hermes',
+          CompanyName: 'Nous Research',
+          LegalCopyright: 'Copyright (c) 2026 Nous Research'
+        }
   }
 
   for (let attempt = 0; ; attempt += 1) {
@@ -107,7 +116,8 @@ async function stampExeIdentity(
     }
   }
 
-  console.log('[set-exe-identity] done — Hermes icon + identity stamped')
+  const productName = productIdentity.pandora ? productIdentity.displayName : 'Hermes'
+  console.log(`[set-exe-identity] done — ${productName} icon + identity stamped`)
 }
 
 export { RCEDIT_COMMIT_RETRY_DELAYS_MS, stampExeIdentity }

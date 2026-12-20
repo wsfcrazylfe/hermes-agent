@@ -1,7 +1,7 @@
 import { PassThrough } from 'stream'
 
 import { Box, Link, renderSync, Text } from '@hermes/ink'
-import { stripAnsi } from '@hermes/shared/ansi'
+import { stripAnsi } from '@pandora/shared/ansi'
 import chalk from 'chalk'
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'

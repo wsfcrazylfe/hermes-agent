@@ -1,6 +1,6 @@
 import type { MouseTrackingMode } from '@hermes/ink'
-import type { ReloadMcpResult } from '@hermes/shared/gateway-events'
-import type { ConfigFullResponse, ConfigMtimeResponse } from '@hermes/shared/gateway-types'
+import type { ReloadMcpResult } from '@pandora/shared/gateway-events'
+import type { ConfigFullResponse, ConfigMtimeResponse } from '@pandora/shared/gateway-types'
 import { useEffect, useRef } from 'react'
 
 import { resolveDetailsMode, resolveSections } from '../domain/details.js'

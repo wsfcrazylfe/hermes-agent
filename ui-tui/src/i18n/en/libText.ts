@@ -2,11 +2,11 @@
 // Owned namespace: `libText`.
 // Function leaves take positional args; packs use `{0}`, `{1}` (argument order documented per leaf).
 
-import { gatewayTextEn } from '@hermes/shared/gateway-text'
+import { gatewayTextEn } from '@pandora/shared/gateway-text'
 
 export const libTextEn = {
   libText: {
-    // @hermes/shared/gateway-client (given Ink's `t`) — transport-drop reasons that reject in-flight RPCs.
+    // @pandora/shared/gateway-client (given Ink's `t`) — transport-drop reasons that reject in-flight RPCs.
     gateway: {
       ...gatewayTextEn.libText.gateway,
       /** {0} = child process error message */

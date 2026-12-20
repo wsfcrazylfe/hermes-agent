@@ -36,8 +36,8 @@ const {
 const variant = process.argv[2] || "bundled"
 const arch = process.argv[3] || "x64"
 
-if (!["bundled", "light", "store"].includes(variant)) {
-  console.error(`variant must be 'bundled', 'light', or 'store', got '${variant}'`)
+if (!["bundled", "light", "store", "pandora"].includes(variant)) {
+  console.error(`variant must be 'bundled', 'light', 'store', or 'pandora', got '${variant}'`)
   process.exit(1)
 }
 
@@ -93,7 +93,7 @@ const manifest = substituteManifestMacros(template, (m) => {
     case "identityName": return resolvePackageIdentityName(options.identityName, appInfoName, "MSIX")
     case "executable": return executable
     case "displayName": return displayName
-    case "description": return pkg.description || config.productName
+    case "description": return config.extraMetadata?.description || pkg.description || config.productName
     case "backgroundColor": return options.backgroundColor || "#464646"
     case "logo": return "assets\\StoreLogo.png"
     case "square150x150Logo": return "assets\\Square150x150Logo.png"

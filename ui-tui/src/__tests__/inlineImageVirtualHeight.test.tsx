@@ -1,7 +1,7 @@
 import { PassThrough } from 'stream'
 
 import { Box, renderSync, ScrollBox, type ScrollBoxHandle, Text } from '@hermes/ink'
-import type { ImageRenderResult } from '@hermes/shared/gateway-events'
+import type { ImageRenderResult } from '@pandora/shared/gateway-events'
 import React, { useLayoutEffect, useRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

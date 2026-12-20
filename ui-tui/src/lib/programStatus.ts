@@ -1,7 +1,7 @@
 // OSC 7501 Program Status Protocol (https://www.superlogical.com/rex/docs/build/program-status):
 // the TUI's twin of hermes_cli/terminal_notify.py::program_status_sequence. Terminals that track it
 // show which Hermes tab is working, waiting on the user, finished or failed.
-import type { ConnectionOperationTarget } from '@hermes/shared/gateway-events'
+import type { ConnectionOperationTarget } from '@pandora/shared/gateway-events'
 import { atom } from 'nanostores'
 
 import type { OverlayState } from '../app/interfaces.js'

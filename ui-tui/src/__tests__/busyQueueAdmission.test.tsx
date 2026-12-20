@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 
 import { renderSync, Text } from '@hermes/ink'
-import { canonicalEvent, canonicalResult } from '@hermes/shared/gateway-canonical'
 import { useStore } from '@nanostores/react'
+import { canonicalEvent, canonicalResult } from '@pandora/shared/gateway-canonical'
 import React from 'react'
 import { expect, it, vi } from 'vitest'
 
