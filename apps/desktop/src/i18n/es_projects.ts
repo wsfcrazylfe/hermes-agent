@@ -46,9 +46,9 @@ export const esProjects: NonNullable<TranslationOverrides['sidebar']>['projects'
   undoHide: 'Deshacer',
   createFailed: 'No se pudo crear el proyecto',
   staleBackend:
-    'Actualiza el backend de Hermes para crear proyectos: tu backend es más antiguo que esta aplicación de escritorio (Configuración → Actualizaciones → Backend).',
+    'Actualiza el backend de Pandora para crear proyectos: tu backend es más antiguo que esta aplicación de escritorio (Configuración → Actualizaciones → Backend).',
   deleteConfirm:
-    'Esto elimina el proyecto guardado de Hermes. Los archivos, los repositorios de git y los árboles de trabajo permanecen intactos.',
+    'Esto elimina el proyecto guardado de Pandora. Los archivos, los repositorios de git y los árboles de trabajo permanecen intactos.',
   startWork: 'Nuevo worktree',
   newWorktreeTitle: 'Nuevo worktree',
   newWorktreeDesc: 'Asigna un nombre a la rama de este worktree.',
@@ -58,7 +58,7 @@ export const esProjects: NonNullable<TranslationOverrides['sidebar']>['projects'
   baseBranchNone: 'No se encontraron ramas',
   startWorkFailed: 'No se pudo crear el worktree',
   worktreeStaleBackend:
-    'Actualiza el backend de Hermes para crear worktrees por esta conexión remota: es anterior a la API de git worktree.',
+    'Actualiza el backend de Pandora para crear worktrees por esta conexión remota: es anterior a la API de git worktree.',
   lowDiskTitle: 'No hay espacio en disco suficiente para un worktree nuevo',
   lowDiskBody: (free, need) =>
     `Un worktree nuevo necesita ${need} libres en este disco y solo quedan ${free}. Libera espacio con \`hermes worktree prune --emergency\`, o define \`worktree_min_free_gb: 0\` en config.yaml para desactivar esta comprobación.`,

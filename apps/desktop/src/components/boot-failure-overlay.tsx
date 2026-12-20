@@ -113,14 +113,14 @@ function resolveRecoveryActions(input: RecoveryActionsInput): { actions: Recover
     const portalAction: RecoveryAction = {
       key: 'portal',
       label: copy.cloudDownCheckPortal,
-      onClick: () => openExternalLink('https://portal.nousresearch.com'),
+      onClick: () => openExternalLink('https://portal.www.pandora.pub'),
       icon: <ExternalLink />
     }
 
     const discordAction: RecoveryAction = {
       key: 'discord',
       label: copy.cloudDownDiscord,
-      onClick: () => openExternalLink('https://discord.gg/NousResearch'),
+      onClick: () => openExternalLink('https://discord.gg/Pandora'),
       variant: 'ghost'
     }
 

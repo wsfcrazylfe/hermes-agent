@@ -317,7 +317,7 @@ async function openActiveGateway(): Promise<HermesGateway> {
   }
 
   if (!gateway) {
-    throw new Error('Hermes gateway is not connected')
+    throw new Error('Pandora gateway is not connected')
   }
 
   return gateway
@@ -415,7 +415,7 @@ async function activeProjectsContext(profile = projectProfile()): Promise<Active
   const gateway = await openActiveGateway()
 
   if (!stillOnWritableProjectOwner({ connectionId, gateway, profile })) {
-    throw new Error('Active Hermes profile changed while connecting')
+    throw new Error('Active Pandora profile changed while connecting')
   }
 
   return { connectionId, gateway, profile, stampLocal }
@@ -965,7 +965,7 @@ export async function moveSessionToProject(
       // A null id is the window's own route, which the REST helper resolves when it sends: after a
       // machine switch that is the other machine, so the write cannot follow the move.
       if (!owner.connectionId && activeGatewayConnectionId() !== owner.connectionId) {
-        throw new Error('Active Hermes connection changed during the move')
+        throw new Error('Active Pandora connection changed during the move')
       }
 
       const updated = await setSessionProjectMembershipRemote(sessionId, membership, {

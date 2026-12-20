@@ -27,7 +27,7 @@ export const ruDesktopCommands = {
   historyHeader: (count: string) => `История разговора (сообщений: ${count}):`,
   historyEmpty: 'Сообщений пока нет.',
   historyYou: 'Вы',
-  historyHermes: 'Hermes',
+  historyHermes: 'Pandora',
   saveUsage: 'использование: /save [json|md|html] [filename] [redact]',
   backupUsage: 'использование: /backup export [profile] | /backup import — /backup snapshot работает в терминале',
   saveLegacyRefused:

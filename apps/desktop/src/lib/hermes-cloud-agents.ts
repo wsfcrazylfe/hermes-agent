@@ -10,7 +10,7 @@ import type { DesktopCloudAgent, DesktopCloudDiscoverResult, DesktopCloudStatus 
 import { cloudDashboardKey, runBackup, type TransferEndpoint, type TransferRequestFn } from '@/lib/agent-transfer'
 import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
 
-export const PORTAL_AGENTS_URL = 'https://portal.nousresearch.com/agents'
+export const PORTAL_AGENTS_URL = 'https://portal.www.pandora.pub/agents'
 
 export const transferRequest: TransferRequestFn = (owner, req) => hermesApiAs(owner, req)
 
@@ -25,7 +25,7 @@ function bridge() {
   const desktop = typeof window === 'undefined' ? undefined : window.hermesDesktop
 
   if (!desktop?.api) {
-    throw new Error('Hermes desktop bridge unavailable')
+    throw new Error('Pandora desktop bridge unavailable')
   }
 
   return desktop
@@ -75,7 +75,7 @@ export async function connectCloudAgent(agent: DesktopCloudAgent, org?: string):
   const signIn = await desktop.cloud.agentSignIn(url)
 
   if (!signIn.connected) {
-    throw new Error('Sign-in to this agent did not finish. Sign in to Hermes Cloud again.')
+    throw new Error('Sign-in to this agent did not finish. Sign in to Pandora Cloud again.')
   }
 
   if (signIn.connectionId) {

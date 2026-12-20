@@ -27,7 +27,7 @@ export async function resolvePublishedLauncherInstall(
 
   if (!userInstall) {
     gate.refuseUnconfirmed(discovery.timedOut)
-    log(`[bootstrap] no usable Hermes install at ${activeRoot} and no published user-bin launcher`)
+    log(`[bootstrap] no usable Pandora install at ${activeRoot} and no published user-bin launcher`)
 
     return null
   }
@@ -38,8 +38,8 @@ export async function resolvePublishedLauncherInstall(
 
   log(
     userBackend
-      ? `[boot] Using Hermes install at ${userInstall.root} (published launcher ${userInstall.launcher})`
-      : `[bootstrap] Hermes install at ${userInstall.root} (from ${userInstall.launcher}) is not usable`
+      ? `[boot] Using Pandora install at ${userInstall.root} (published launcher ${userInstall.launcher})`
+      : `[bootstrap] Pandora install at ${userInstall.root} (from ${userInstall.launcher}) is not usable`
   )
 
   return userBackend
@@ -81,7 +81,7 @@ export function createInstalledRuntimeGate(env: NodeJS.ProcessEnv, log: (message
      */
     refuseUnconfirmed(launcher: string | null): void {
       if (launcher && !skipsInstalled()) {
-        throw new Error(`Hermes at ${launcher} did not answer in time. Retry the gateway connection.`)
+        throw new Error(`Pandora at ${launcher} did not answer in time. Retry the gateway connection.`)
       }
     },
 

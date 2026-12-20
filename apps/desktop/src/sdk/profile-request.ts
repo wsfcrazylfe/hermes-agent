@@ -119,7 +119,7 @@ export async function pluginProfileRoutes(connectionId?: string) {
   const getProfileRoutes = desktop?.getProfileRoutes
 
   if (!getProfileRoutes) {
-    throw new Error('Hermes Desktop connection routing unavailable')
+    throw new Error('Pandora Desktop connection routing unavailable')
   }
 
   let profiles = $profiles.get()

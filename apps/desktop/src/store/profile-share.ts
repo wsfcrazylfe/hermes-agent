@@ -158,7 +158,7 @@ export function activeProfileKey(): string {
 // item all funnel here). Toasts via the shared notification store; strings via
 // translateNow so the flows stay callable from non-React surfaces.
 
-const ARCHIVE_FILTERS = [{ extensions: ['tar.gz', 'tgz'], name: 'Hermes profile' }]
+const ARCHIVE_FILTERS = [{ extensions: ['tar.gz', 'tgz'], name: 'Pandora profile' }]
 
 // Older gateways without `/api/profiles/{name}/export/download` answer 405
 // (from the SPA GET catch-all), a bare 404 Not Found, or an HTML SPA fallback.

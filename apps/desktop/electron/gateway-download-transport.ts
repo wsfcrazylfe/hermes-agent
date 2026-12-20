@@ -11,7 +11,7 @@ export async function downloadViaTokenToFile(url, token, ctx, finalizeGatewayDow
   const parsed = new URL(url)
 
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    throw new Error(`Unsupported Hermes backend URL protocol: ${parsed.protocol}`)
+    throw new Error(`Unsupported Pandora backend URL protocol: ${parsed.protocol}`)
   }
 
   const res: http.IncomingMessage = await withRetry(async () => {
@@ -33,7 +33,7 @@ export async function downloadViaTokenToFile(url, token, ctx, finalizeGatewayDow
       })
 
       req.on('error', reject)
-      req.setTimeout(timeoutMs, () => req.destroy(new Error(`Timed out connecting to Hermes backend after ${timeoutMs}ms`)))
+      req.setTimeout(timeoutMs, () => req.destroy(new Error(`Timed out connecting to Pandora backend after ${timeoutMs}ms`)))
       req.end()
     })
   }, { method: 'GET' })

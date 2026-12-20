@@ -89,6 +89,6 @@ export function assertProfileMayRunLocally(hermesRoot: string, profile: null | s
   const runner = marker.plugin ? `runs through the ${marker.plugin} plugin` : 'runs through a plugin'
 
   throw new Error(
-    `Profile "${name}" ${runner}, but this app has no connection to it. Hermes won't start it on this computer.`
+    `Profile "${name}" ${runner}, but this app has no connection to it. Pandora won't start it on this computer.`
   )
 }

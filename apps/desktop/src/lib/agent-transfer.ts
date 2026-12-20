@@ -508,7 +508,7 @@ export async function transferAgent(
   })
 
   if (!status?.import_keep_host) {
-    throw new Error('This cloud agent needs a Hermes update before it can receive a transfer.')
+    throw new Error('This cloud agent needs a Pandora update before it can receive a transfer.')
   }
 
   // Its restore writes config.yaml; a cloud agent on remote configuration has none and refuses it.

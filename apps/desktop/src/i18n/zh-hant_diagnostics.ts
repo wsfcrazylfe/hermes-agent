@@ -12,12 +12,12 @@ export const zhHantDiagnostics = {
     copyDetail: '複製詳情',
     copyDetailFailed: '無法複製通知詳情',
     backendOutOfDateTitle: '後端版本過舊',
-    backendOutOfDateMessage: '您的 Hermes 後端早於目前的桌面版本，可能無法正常運作。請更新以保持一致。',
+    backendOutOfDateMessage: '您的 Pandora 後端早於目前的桌面版本，可能無法正常運作。請更新以保持一致。',
     desktopOutOfDateTitle: '應用程式版本過舊',
-    desktopOutOfDateMessage: '此 Hermes 應用程式早於所連接的後端，可能無法正常運作。請更新應用程式以保持一致。',
+    desktopOutOfDateMessage: '此 Pandora 應用程式早於所連接的後端，可能無法正常運作。請更新應用程式以保持一致。',
     updateDesktopApp: '更新應用程式',
     installMethodUnsupportedTitle: '不受支援的安裝方式',
-    updateHermes: '更新 Hermes',
+    updateHermes: '更新 Pandora',
     updateReadyTitle: '有可用更新',
     updateReadyMessage: count => `有 ${count} 項新變更可用。`,
     updateReadyMessageUnknown: '有新更新可用。',
@@ -35,7 +35,7 @@ export const zhHantDiagnostics = {
     },
     configIssues: {
       title: 'config.yaml 有問題',
-      message: (count: number) => `Hermes 在 config.yaml 中發現 ${count} 個問題。修正前這些設定可能會被忽略。`
+      message: (count: number) => `Pandora 在 config.yaml 中發現 ${count} 個問題。修正前這些設定可能會被忽略。`
     },
     errors: {
       elevenLabsNeedsKey: 'ElevenLabs STT 需要 ELEVENLABS_API_KEY。',
@@ -43,19 +43,19 @@ export const zhHantDiagnostics = {
       elevenLabsRejectedKey: 'ElevenLabs 拒絕了該 API 金鑰 (401)。',
       diskFull: '磁碟已滿 — 請騰出一些空間後再試。',
       gatewayAuthFailed: '閘道認證失敗 — 請檢查你的 API_SERVER_KEY。',
-      methodNotAllowed: '桌面後端拒絕了該請求 (405 Method Not Allowed)。請嘗試重新啟動 Hermes Desktop。',
+      methodNotAllowed: '桌面後端拒絕了該請求 (405 Method Not Allowed)。請嘗試重新啟動 Pandora Desktop。',
       microphonePermission: '麥克風權限已被拒絕。',
       errorPage: (status: null | number) =>
         status === null ? '伺服器傳回了錯誤。請再試一次。' : `伺服器傳回了錯誤 (${status})。請再試一次。`,
       openaiRejectedApiKey: 'OpenAI 拒絕了該 API 金鑰。',
       openaiTtsNeedsKey: 'OpenAI TTS 需要 VOICE_TOOLS_OPENAI_KEY 或 OPENAI_API_KEY。',
       codeSkewRestartRequired: '更新後此後端仍在執行舊程式碼。請重新啟動以載入新程式碼。',
-      gatewayNoReply: 'Hermes 回應時間過長，可能正忙。請稍後再試。',
-      gatewayDisconnected: '與 Hermes 的連線已中斷。它會自動重新連線；請稍後再試。',
-      gatewayConnectionChanged: '處理過程中 Hermes 重新連線了。請再試一次。',
-      gatewayNotConnected: 'Hermes 尚未連線。請稍後再試。',
-      gatewayUnreachable: '無法連線到 Hermes。請確認它正在執行，然後再試一次。',
-      gatewayRestarting: 'Hermes 正在重新啟動。請稍後再試。'
+      gatewayNoReply: 'Pandora 回應時間過長，可能正忙。請稍後再試。',
+      gatewayDisconnected: '與 Pandora 的連線已中斷。它會自動重新連線；請稍後再試。',
+      gatewayConnectionChanged: '處理過程中 Pandora 重新連線了。請再試一次。',
+      gatewayNotConnected: 'Pandora 尚未連線。請稍後再試。',
+      gatewayUnreachable: '無法連線到 Pandora。請確認它正在執行，然後再試一次。',
+      gatewayRestarting: 'Pandora 正在重新啟動。請稍後再試。'
     },
     voice: {
       configureSpeechToText: '設定語音轉文字後即可使用語音模式。',
@@ -63,7 +63,7 @@ export const zhHantDiagnostics = {
       autoFallback: (engine, vendor, next) => `${engine} 無法使用你的 ${vendor} 帳戶啟動，因此這次通話自動改用${next}。`,
       authFallbackQuota: (engine, account, vendor) => `你的 ${account} 語音額度已用完，因此這次 ${engine} 通話使用你的 ${vendor} API 金鑰（按分鐘計費）。`,
       authFallbackRefused: (engine, account, vendor) => `你的 ${account} 方案拒絕了 ${engine}，因此這次通話使用你的 ${vendor} API 金鑰（按分鐘計費）。`,
-      authFallbackToNous: (engine, account, vendor, fromKey) => (fromKey ? `你的 ${vendor} API 金鑰無法接通這次 ${engine} 通話，因此改用你的 Nous 額度（按秒計費）。` : `你的 ${account} 方案無法接通這次 ${engine} 通話，因此改用你的 Nous 額度（按秒計費）。`),
+      authFallbackToNous: (engine, account, vendor, fromKey) => (fromKey ? `你的 ${vendor} API 金鑰無法接通這次 ${engine} 通話，因此改用你的 Pandora 額度（按秒計費）。` : `你的 ${account} 方案無法接通這次 ${engine} 通話，因此改用你的 Pandora 額度（按秒計費）。`),
       subscriptionRefused: (engine, account, vendor, hasKey) => hasKey ? `${engine} 無法使用你的 ${account} 方案啟動：語音額度已用完或方案不含語音。將 ${engine} 切換到你的 ${vendor} API 金鑰即可繼續。` : `${engine} 無法使用你的 ${account} 方案啟動：語音額度已用完或方案不含語音。新增 ${vendor} API 金鑰即可繼續。`,
       useApiKey: vendor => `使用 ${vendor} API 金鑰`,
       microphoneAccessDenied: '麥克風存取被拒絕。',
@@ -81,7 +81,7 @@ export const zhHantDiagnostics = {
       ackDefault: '請稍等。',
       ackSteer: '好的，我加上。',
       ackWeb: '我這就查一下。',
-      promptApproval: what => `Hermes 想要${what}。要繼續嗎？請說是或否。`,
+      promptApproval: what => `Pandora 想要${what}。要繼續嗎？請說是或否。`,
       promptChoices: list => `選項：${list}。`,
       fullAnswerInChat: '完整回答在聊天裡。',
       progressCode: '還在處理，正在看細節。',
@@ -108,7 +108,7 @@ export const zhHantDiagnostics = {
       liveEndedSessionLimit: '即時語音通話已達到服務的 10 分鐘上限。',
       liveCallAgain: '重新通話',
       liveError: '即時語音',
-      liveDelegationFailed: '無法將請求交給 Hermes',
+      liveDelegationFailed: '無法將請求交給 Pandora',
       liveUnavailable: reason => `即時語音對話無法使用：${reason}。已改用語音轉文字。`
     },
     native: {
@@ -126,8 +126,8 @@ export const zhHantDiagnostics = {
       denyAction: '拒絕',
       inputTitle: '需要輸入',
       inputTitleNamed: session => `需要輸入 — ${session}`,
-      inputBody: 'Hermes 正在等待你的回應。',
-      turnDoneTitle: 'Hermes 已完成',
+      inputBody: 'Pandora 正在等待你的回應。',
+      turnDoneTitle: 'Pandora 已完成',
       turnDoneBody: '訊息已完成。',
       turnErrorTitle: '本輪失敗',
       backgroundDoneTitle: '背景工作已完成',
@@ -137,9 +137,9 @@ export const zhHantDiagnostics = {
   },
 
   sendDiagnostics: {
-    title: '向 Nous 傳送診斷資訊',
+    title: '向 Pandora 傳送診斷資訊',
     privacyNotice:
-      '這會將偵錯套件上傳到 Nous 內部儲存空間（並非公開貼上板）。內容包括系統資訊（作業系統、版本、服務商、已設定的 API 金鑰種類 — 絕不包含金鑰本身）以及完整的 agent、gateway 與桌面端日誌（每個最多 512 KB，很可能包含對話內容、工具輸出與檔案路徑）。上傳前會先遮罩機密資訊。僅 Nous 員工與獲准的 Discord 版主可檢視，14 天後自動刪除。',
+      '這會將偵錯套件上傳到 Pandora 內部儲存空間（並非公開貼上板）。內容包括系統資訊（作業系統、版本、服務商、已設定的 API 金鑰種類 — 絕不包含金鑰本身）以及完整的 agent、gateway 與桌面端日誌（每個最多 512 KB，很可能包含對話內容、工具輸出與檔案路徑）。上傳前會先遮罩機密資訊。僅 Pandora 員工與獲准的 Discord 版主可檢視，14 天後自動刪除。',
     upload: '上傳',
     uploading: '上傳中…',
     cancel: '取消',
@@ -154,7 +154,7 @@ export const zhHantDiagnostics = {
     handoffLead: '在以下位置繼續討論:',
     links: {
       github: 'GitHub Issues',
-      portal: 'Nous Portal 支援',
+      portal: 'Pandora Portal 支援',
       discord: 'Discord'
     }
   },

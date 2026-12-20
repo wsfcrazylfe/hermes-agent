@@ -4,9 +4,9 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const deGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Gateway-Einstellungen nicht verfügbar',
   unavailableDesc: 'Die Desktop-IPC-Brücke stellt keine Gateway-Einstellungen bereit.',
-  webappHostTitle: 'Hermes-Host',
+  webappHostTitle: 'Pandora-Host',
   webappHostDesc:
-    'Die Webapp läuft immer auf dem Hermes-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der Hermes-Desktop-App; andere Gateways werden über diesen Host erreicht.',
+    'Die Webapp läuft immer auf dem Pandora-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der Pandora-Desktop-App; andere Gateways werden über diesen Host erreicht.',
   webappOauthPaste: {
     title: 'Anmeldung abschließen',
     description:
@@ -18,7 +18,7 @@ export const deGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Webzugriff',
     intro:
-      'Öffne Hermes auf diesem Computer vom Handy oder einem anderen Computer aus, angemeldet mit deinem Nous-Konto. Wer sich anmeldet, kann Befehle auf diesem Computer ausführen.',
+      'Öffne Pandora auf diesem Computer vom Handy oder einem anderen Computer aus, angemeldet mit deinem Pandora-Konto. Wer sich anmeldet, kann Befehle auf diesem Computer ausführen.',
     failed: 'Der Webzugriff konnte nicht geändert werden',
     running: 'Läuft',
     stopped: 'Gestoppt',
@@ -26,8 +26,8 @@ export const deGatewayHost: GatewayHostTranslations = {
     stopping: 'Wird gestoppt',
     restartNeeded: 'Neustart nötig',
     unavailable: 'Nicht verfügbar',
-    notRunningDetail: 'Starte ihn, um Hermes von einem anderen Gerät aus zu öffnen.',
-    needsNous: 'Melde dich zuerst unter Anbieter bei deinem Nous-Konto an.',
+    notRunningDetail: 'Starte ihn, um Pandora von einem anderen Gerät aus zu öffnen.',
+    needsNous: 'Melde dich zuerst unter Anbieter bei deinem Pandora-Konto an.',
     runningLan: 'Öffne diese Adresse auf einem Gerät im selben Netzwerk.',
     runningPublic: 'Über deine URL bereitgestellt.',
     runningLocal:
@@ -45,7 +45,7 @@ export const deGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: 'Die Web-App wird vorbereitet. Das Erstellen kann einige Minuten dauern.',
       building: 'Die Web-App wird erstellt. Das kann einige Minuten dauern.',
-      registering: 'Die Nous-Anmeldung wird für diese Adresse eingerichtet.',
+      registering: 'Die Pandora-Anmeldung wird für diese Adresse eingerichtet.',
       restarting: 'Das Gateway wird neu gestartet, um die Web-App bereitzustellen.'
     },
     startElapsed: time => `Verstrichene Zeit: ${time}`,
@@ -61,18 +61,18 @@ export const deGatewayHost: GatewayHostTranslations = {
     modePublicDetail: port =>
       `Eine HTTPS-Adresse, die du bereits betreibst, etwa Tailscale Serve oder ein Tunnel, die an http://127.0.0.1:${port} weiterleitet.`,
     multiAccount: providers =>
-      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene Hermes-Instanz.`,
-    multiAccountDocs: 'Ein Besitzer pro Hermes'
+      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene Pandora-Instanz.`,
+    multiAccountDocs: 'Ein Besitzer pro Pandora'
   },
   userDevice: {
     section: 'Dein Computer',
     title: 'Ausführung auf diesem Computer',
     description:
-      'Dieser Agent läuft auf einem anderen Rechner und darf Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Jeder Agent hat seine eigene Einstellung. Die Befehlsfreigaben von Hermes gelten weiterhin.',
+      'Dieser Agent läuft auf einem anderen Rechner und darf Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Jeder Agent hat seine eigene Einstellung. Die Befehlsfreigaben von Pandora gelten weiterhin.',
     overviewDescription: 'Befehle ausführen, Dateien bearbeiten und Apps auf diesem Computer nutzen',
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte Hermes neu.',
+      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte Pandora neu.',
     computerUseOn: 'Computersteuerung ist verfügbar.',
     computerUseOff: 'Computersteuerung ist auf diesem Computer nicht installiert.',
     failed: 'Einstellung konnte nicht geändert werden'

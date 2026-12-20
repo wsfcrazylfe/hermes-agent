@@ -19,7 +19,7 @@ export const jaPluginSettings = {
     installModal: {
       runInBackground: 'バックグラウンドで実行',
       installUncertain:
-        'Hermes はインストール結果の待機を終了しましたが、プラグインのインストールはまだ進行中の可能性があります。この画面を閉じ、再インストールする前にプラグイン一覧を再スキャンしてください。',
+        'Pandora はインストール結果の待機を終了しましたが、プラグインのインストールはまだ進行中の可能性があります。この画面を閉じ、再インストールする前にプラグイン一覧を再スキャンしてください。',
       installFromGit: 'Git からインストール',
       reviewRepository: 'リポジトリを確認',
       repoPlaceholder: 'https://github.com/owner/repo',
@@ -31,7 +31,7 @@ export const jaPluginSettings = {
         `MCP サーバー ${server} は接続されていません${reason ? `: ${reason}` : '。'}`,
       verified: '確認済み',
       unverified: '未確認',
-      reviewedByNous: 'Nous がレビュー済み。',
+      reviewedByNous: 'Pandora がレビュー済み。',
       installsAndEnables: profile => `${profile} にインストールし、すぐに有効になります。`,
       installsOnly: profile => `${profile} にインストールします。`,
       advanced: '詳細設定',
@@ -62,12 +62,12 @@ export const jaPluginsTab = {
   pageBlurb:
     'プラグインはこのアプリ、エージェント、または両方を拡張できます。それぞれに独立したスイッチがあります。',
   restartRequired: '再起動が必要',
-  restartRequiredTip: 'このプラグインを有効にするには Hermes を再起動してください。',
-  restartRequiredToast: (name: string) => `${name} をオンにしました。反映するには Hermes を再起動してください。`,
+  restartRequiredTip: 'このプラグインを有効にするには Pandora を再起動してください。',
+  restartRequiredToast: (name: string) => `${name} をオンにしました。反映するには Pandora を再起動してください。`,
   restartRequiredBanner: (count: number, names: string) =>
     count === 1
-      ? `${names} を反映するには Hermes の再起動が必要です。`
-      : `${count} 個のプラグインを反映するには Hermes の再起動が必要です：${names}。`,
+      ? `${names} を反映するには Pandora の再起動が必要です。`
+      : `${count} 個のプラグインを反映するには Pandora の再起動が必要です：${names}。`,
   folderAccess: {
     title: 'フォルダーへのアクセス',
     hint: (name: string) =>
@@ -79,7 +79,7 @@ export const jaPluginsTab = {
     pickerTitle: (name: string) => `${name} 用のフォルダーを選択`,
     pickerButton: 'アクセスを許可',
     refusedProtected: (name: string) =>
-      `${name} はこのフォルダーを使用できません。Hermes の設定、キー、またはプラグインデータが含まれています。それらを含まないフォルダーを選択してください。`,
+      `${name} はこのフォルダーを使用できません。Pandora の設定、キー、またはプラグインデータが含まれています。それらを含まないフォルダーを選択してください。`,
     loadFailed: (name: string) => `${name} と共有しているフォルダーを読み込めませんでした。`
   }
 } satisfies NonNullable<NonNullable<TranslationOverrides['skills']>['plugins']>

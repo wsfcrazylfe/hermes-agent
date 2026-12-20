@@ -196,7 +196,7 @@ export function AdvancedGlobalLinks() {
     <SettingsGroup description="Additional workspace-wide tools and plugin configuration." title="More settings">
       <SettingsCard data-slot="advanced-global-links">
         <SettingsLinkRow
-          description="Back up or transfer your Hermes setup and agents"
+          description="Back up or transfer your Pandora setup and agents"
           onClick={() => void navigate(`${SETTINGS_ROUTE}?tab=backup`)}
           title={t.settings.nav.backup}
         />
@@ -347,7 +347,7 @@ function MainModelSetupNote({
     <p className="mt-2 text-xs text-muted-foreground">
       {selectedProviderRow.auth_type === 'api_key'
         ? `${selectedProviderRow.name} needs an API key — set it up to choose a model.`
-        : `${selectedProviderRow.name} signs in through your browser — Hermes runs the flow for you.`}
+        : `${selectedProviderRow.name} signs in through your browser — Pandora runs the flow for you.`}
     </p>
   )
 }

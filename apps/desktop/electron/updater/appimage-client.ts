@@ -57,7 +57,7 @@ export function relaunchUpdatedAppImage(
   }
 
   if (!canRelaunch(target, 'not restarting', childEnv)) {
-    throw new Error(`Hermes was updated, but ${target} cannot be started. Start it yourself.`)
+    throw new Error(`Pandora was updated, but ${target} cannot be started. Start it yourself.`)
   }
 
   host.spawn(target, collectRelaunchArgs(host.argv.slice(1)), childEnv, host.execPath)

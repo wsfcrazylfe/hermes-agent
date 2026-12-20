@@ -41,6 +41,6 @@ export function assertCloudMachineAwake(connectionId: null | string, userAction:
   }
 
   if (cloudMachineAsleep(connectionId)) {
-    throw new Error(`The Hermes Cloud machine "${connectionId}" is asleep; open it to wake it.`)
+    throw new Error(`The Pandora Cloud machine "${connectionId}" is asleep; open it to wake it.`)
   }
 }

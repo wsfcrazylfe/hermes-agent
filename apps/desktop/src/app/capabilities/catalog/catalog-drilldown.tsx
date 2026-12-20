@@ -8,7 +8,7 @@ import { type CatalogEntry, type CatalogKind, catalogLabel } from './catalog-dat
 import type { CatalogFacets, CatalogSortChoice } from './catalog-query'
 import { categoryKey, categoryLabel, type SkillCategoryGrouping } from './skills-category-groups'
 
-const MARKET_TITLE = 'Hermes Market'
+const MARKET_TITLE = 'Pandora Market'
 
 export interface CatalogDrilldown {
   category: string

@@ -49,7 +49,7 @@ const DISABLE_ARGS = [...PROFILE_ARGS, 'uninstall', '--decline', '--keep-running
 const STATUS_TIMEOUT_MS = 20_000
 const CHANGE_TIMEOUT_MS = 90_000
 
-const HERMES_NOT_INSTALLED = 'Hermes is not installed on this computer'
+const HERMES_NOT_INSTALLED = 'Pandora is not installed on this computer'
 // The CLI's answer (exit 2) when it predates `gateway service-status`: Hermes' parser prints
 // "hermes gateway: 'service-status' is not a `hermes gateway` command."; stock argparse wording is kept
 // for builds older than that parser.

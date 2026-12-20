@@ -10,7 +10,7 @@ export const zhNotices = {
   butterbar: {
     goTo: (index, total) => `显示第 ${index} 条通知，共 ${total} 条`,
     legal: {
-      before: '使用 Hermes Agent 即表示受我们的',
+      before: '使用 Pandora Agent 即表示受我们的',
       terms: '服务条款',
       between: '和',
       privacy: '隐私政策',
@@ -28,15 +28,15 @@ export const zhNotices = {
     desktopCommands: zhDesktopCommands
   },
   keepAwakeOffer: {
-    title: '电脑在 Hermes 工作时进入了睡眠',
-    message: 'Hermes 可以在任务运行时保持电脑唤醒。屏幕仍会照常关闭，使用电池时电脑仍可能睡眠。',
+    title: '电脑在 Pandora 工作时进入了睡眠',
+    message: 'Pandora 可以在任务运行时保持电脑唤醒。屏幕仍会照常关闭，使用电池时电脑仍可能睡眠。',
     action: '运行期间保持唤醒'
   },
   freePlanLimit: {
     title: '您的免费额度已用尽',
     body: time =>
       (time ? `您的免费额度将于 ${time} 重置。` : '') +
-      '付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Hermes 在云端运行。即使您关闭电脑，Hermes 也能继续工作。',
+      '付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Pandora 在云端运行。即使您关闭电脑，Pandora 也能继续工作。',
     status: time => (time ? `免费额度已用尽 · ${time} 重置` : '免费额度已用尽'),
     viewPlans: '查看套餐',
     sendWhenResets: '额度重置后发送',
@@ -45,7 +45,7 @@ export const zhNotices = {
     sendPrompt: '发送上一条消息'
   },
   billingBlock: {
-    titleNous: 'Nous 额度已用尽',
+    titleNous: 'Pandora 额度已用尽',
     titleProvider: provider => `额度已用尽 — ${provider}`,
     fallbackMessage: '您的账户额度已用尽。请充值以继续使用。',
     openBilling: '打开账单',

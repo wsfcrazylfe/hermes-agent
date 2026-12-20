@@ -34,7 +34,7 @@ import {
 
 import { ListRow, Pill } from './primitives'
 
-export const CANARY_DOWNLOADS_URL = 'https://hermes-assets.nousresearch.com/releases/canary/index.html'
+export const CANARY_DOWNLOADS_URL = 'https://hermes-assets.www.pandora.pub/releases/canary/index.html'
 export const CANARY_DOCS_URL = 'https://hermesagent.com/docs/getting-started/updating#canary-nightly-builds'
 export const STABLE_DOWNLOADS_URL = 'https://hermesagent.com/'
 

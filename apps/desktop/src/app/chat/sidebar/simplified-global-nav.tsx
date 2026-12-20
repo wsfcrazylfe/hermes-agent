@@ -870,7 +870,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     },
     {
       id: 'capabilities',
-      label: 'Hermes Market',
+      label: 'Pandora Market',
       icon: 'plug',
       area: 'capabilities',
       route: CAPABILITIES_ROUTE,

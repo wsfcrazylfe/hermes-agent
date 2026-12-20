@@ -141,7 +141,7 @@ interface CloseClassification {
 
 const STALE_RESULT_NOTE =
   "Stop reading that result: it was produced before the user's latest change and does not include it. " +
-  'Never say it was updated. The updated result follows when Hermes finishes.'
+  'Never say it was updated. The updated result follows when Pandora finishes.'
 
 function classifyClose(code?: number, rawReason?: string): CloseClassification {
   const reason = (rawReason ?? '').trim()

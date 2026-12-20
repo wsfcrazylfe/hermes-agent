@@ -32,7 +32,7 @@ export function toLocalGateway(api: Api): Api {
 
       const reason = error instanceof Error ? error.message : String(error ?? '')
 
-      throw new CloudRestError(NO_GATEWAY_CODE, reason || 'No Hermes gateway answered.', 0)
+      throw new CloudRestError(NO_GATEWAY_CODE, reason || 'No Pandora gateway answered.', 0)
     }
   }
 }

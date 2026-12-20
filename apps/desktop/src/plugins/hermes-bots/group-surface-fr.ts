@@ -110,7 +110,7 @@ export const GROUP_SURFACE_FR = {
     statusUnknown: "État inconnu",
     unavailable: "Indisponible",
     retryNow: "Réessayer maintenant",
-    rosterUnavailable: reason => `Liste indisponible : ${reason}. Si votre passerelle ne prend pas en charge profiles.list, mettez Hermes à jour et redémarrez la passerelle.`,
+    rosterUnavailable: reason => `Liste indisponible : ${reason}. Si votre passerelle ne prend pas en charge profiles.list, mettez Pandora à jour et redémarrez la passerelle.`,
     waitingForGateway: "En attente de la connexion à la passerelle… (les passerelles distantes peuvent prendre quelques secondes ; nouvelle tentative automatique)"
   },
   sections: {

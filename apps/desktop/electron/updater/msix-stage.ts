@@ -324,7 +324,7 @@ export async function stageMsixPackage(
 
           options.onProgress?.({
             stage: parsed.stage || 'fetch',
-            message: parsed.message || 'Downloading and staging the Hermes update.',
+            message: parsed.message || 'Downloading and staging the Pandora update.',
             percent: typeof parsed.percent === 'number' ? parsed.percent : null
           })
 

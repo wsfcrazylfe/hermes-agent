@@ -26,7 +26,7 @@ export const zhHantDesktopCommands = {
   historyHeader: (count: string) => `對話紀錄（${count} 則訊息）：`,
   historyEmpty: '還沒有訊息。',
   historyYou: '你',
-  historyHermes: 'Hermes',
+  historyHermes: 'Pandora',
   saveUsage: '用法：/save [json|md|html] [filename] [redact]',
   backupUsage: '用法：/backup export [profile] | /backup import — /backup snapshot 需在終端機中執行',
   saveLegacyRefused:

@@ -246,7 +246,7 @@ export async function refuseAutomaticDialWhileAsleep(
   const row = rows.find(entry => entry.id === connectionId)
 
   if (wake === false && row && (await asleep(row))) {
-    throw new Error(`The Hermes Cloud machine "${connectionId}" is asleep; open it to wake it.`)
+    throw new Error(`The Pandora Cloud machine "${connectionId}" is asleep; open it to wake it.`)
   }
 }
 

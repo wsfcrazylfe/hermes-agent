@@ -125,7 +125,7 @@ export function createQuickEntrySubmitRelay(options: {
           resolve({
             code: 'timeout',
             correlationId,
-            message: 'Hermes has not confirmed the prompt yet — it may still be delivered.',
+            message: 'Pandora has not confirmed the prompt yet — it may still be delivered.',
             ok: false,
             retryable: false
           })

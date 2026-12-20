@@ -236,7 +236,7 @@ const gatewayRequester: WakeRequester = async <T>(method: string, params: Record
   const gateway = $gateway.get()
 
   if (!gateway) {
-    throw new Error('Hermes gateway unavailable')
+    throw new Error('Pandora gateway unavailable')
   }
 
   return socketRequester(gateway)<T>(method, params)

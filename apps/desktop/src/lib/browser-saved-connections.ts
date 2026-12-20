@@ -221,7 +221,7 @@ export function createBrowserSavedConnections({
     const pending: Promise<DesktopConnectionsRegistry> = api<DesktopConnectionsRegistry | null>({ path: ROUTE })
       .then(read => {
         if (!Array.isArray(read?.connections)) {
-          throw new Error('Hermes did not return the saved connections')
+          throw new Error('Pandora did not return the saved connections')
         }
 
         // A successful mutation retired this GET. Its callers need the newer
@@ -272,7 +272,7 @@ export function createBrowserSavedConnections({
     const ticket = String(minted?.ticket || '').trim()
 
     if (!ticket) {
-      throw new Error('Hermes did not return a relay ticket')
+      throw new Error('Pandora did not return a relay ticket')
     }
 
     const url = new URL(websocketUrl(relayed.basePath, path, {}, profile))

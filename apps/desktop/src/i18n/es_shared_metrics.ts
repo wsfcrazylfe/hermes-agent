@@ -2,7 +2,7 @@ export const esSharedMetrics = {
   consentTitle: '¿Compartir estadísticas de uso?',
   dialogTitle: 'Estadísticas de uso',
   consentBody:
-    'Hermes puede contar cómo lo usas: duración de las sesiones, qué modelos y herramientas se ejecutan y cuándo algo falla. Nunca registra tus mensajes, archivos, rutas ni textos de error.',
+    'Pandora puede contar cómo lo usas: duración de las sesiones, qué modelos y herramientas se ejecutan y cuándo algo falla. Nunca registra tus mensajes, archivos, rutas ni textos de error.',
   whatIsCollected: 'Qué se cuenta',
   collectedActivity: 'Sesiones: duración, resultado, tipo de error, tiempo activo por día',
   collectedModels: 'Modelos, totales de tokens, rutas de Welcome o Portal, reintentos y rutas alternativas. También: origen de las instalaciones, tareas interrumpidas y estado del envío de métricas',
@@ -13,20 +13,20 @@ export const esSharedMetrics = {
     'Estado de la app: fallos, velocidad de inicio y de respuesta, actualizaciones, conexiones de mensajería, cuántos gateways de cada tipo conectas, cómo inician sesión y arrancan, y si la conexión funciona',
   collectedUsage:
     'Calidad del agente: ediciones fallidas, llamadas a herramientas rotas, bucles atascados, coste por tarea',
-  collectedMachine: 'Equipo: sistema operativo, rango de RAM, tipo de GPU, versión de Hermes, uso de modelos locales',
+  collectedMachine: 'Equipo: sistema operativo, rango de RAM, tipo de GPU, versión de Pandora, uso de modelos locales',
   sending:
-    'Si compartes, Hermes envía las estadísticas a Nous una vez al día con un ID aleatorio para este perfil. Salvo un aviso único de que Hermes se instaló, las estadísticas de antes de aceptar nunca se envían. Puedes cambiarlo cuando quieras en Configuración.',
+    'Si compartes, Pandora envía las estadísticas a Pandora una vez al día con un ID aleatorio para este perfil. Salvo un aviso único de que Pandora se instaló, las estadísticas de antes de aceptar nunca se envían. Puedes cambiarlo cuando quieras en Configuración.',
   readDocs: 'Leer todos los detalles',
-  share: 'Compartir con Nous',
+  share: 'Compartir con Pandora',
   off: 'No, gracias',
   saveFailed: 'No se pudo guardar tu elección',
-  sendLabel: 'Compartir estadísticas de uso con Nous',
+  sendLabel: 'Compartir estadísticas de uso con Pandora',
   sendDesc:
     'Solo recuentos, enviados una vez al día con un ID aleatorio para este perfil. Nunca tus mensajes, archivos, rutas ni textos de error.',
-  unavailable: 'Actualiza el backend de Hermes para cambiar este ajuste.',
+  unavailable: 'Actualiza el backend de Pandora para cambiar este ajuste.',
   stripBody: 'Solo recuentos. Nunca tus mensajes ni archivos.',
   stripReaskBody:
     'Te lo preguntamos de nuevo: una versión anterior podía guardar «No, gracias» antes de que vieras esta pregunta.',
-  stripChoices: { share: 'Compartir con Nous', off: 'No, gracias' },
+  stripChoices: { share: 'Compartir con Pandora', off: 'No, gracias' },
   stripDetails: 'Detalles'
 }

@@ -17,7 +17,7 @@ import { downloadBlob } from './download'
  *  (e.g. an older gateway/proxy that does not implement the download endpoint). */
 export class UnsupportedProfileExportRouteError extends Error {
   constructor(path: string) {
-    super(`Hermes API returned HTML for ${path}`)
+    super(`Pandora API returned HTML for ${path}`)
     this.name = 'UnsupportedProfileExportRouteError'
   }
 }

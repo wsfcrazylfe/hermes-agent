@@ -757,5 +757,5 @@ export async function guardSourceToBundleMigration(
 }
 
 function appNameOrFallback(appName: string): string {
-  return appName || 'Hermes Agent'
+  return appName || 'Pandora Agent'
 }

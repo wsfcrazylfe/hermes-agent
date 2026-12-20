@@ -58,7 +58,7 @@ export async function resolveSourceInstallationBackend(
     // The same timeout policy as --version below: a launcher that never answered the
     // identity probe is unknown, so the boot rung refuses instead of reading "not installed".
     if (identity.timedOut && options.onProbeTimeout === 'accept') {
-      throw new Error(`Hermes at ${identity.timedOut} did not answer in time. Retry the gateway connection.`)
+      throw new Error(`Pandora at ${identity.timedOut} did not answer in time. Retry the gateway connection.`)
     }
 
     return null
@@ -70,7 +70,7 @@ export async function resolveSourceInstallationBackend(
 
   const backend: SourceBackend = {
     kind: 'command',
-    label: `Hermes at ${root}`,
+    label: `Pandora at ${root}`,
     command,
     args: [...args],
     env,
@@ -132,7 +132,7 @@ export function createSourcePythonBackend(
 
   return {
     kind: 'python',
-    label: `Hermes source at ${root}`,
+    label: `Pandora source at ${root}`,
     command,
     args: ['-m', 'hermes_cli.main', ...args],
     // The backend runs in the user's workspace cwd, and the selected

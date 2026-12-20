@@ -28,7 +28,7 @@ export const jaDesktopCommands = {
   historyHeader: (count: string) => `会話履歴（${count} 件のメッセージ）:`,
   historyEmpty: 'まだメッセージはありません。',
   historyYou: 'あなた',
-  historyHermes: 'Hermes',
+  historyHermes: 'Pandora',
   saveUsage: '使い方: /save [json|md|html] [filename] [redact]',
   backupUsage: '使い方: /backup export [profile] | /backup import — /backup snapshot はターミナルで実行します',
   saveLegacyRefused:

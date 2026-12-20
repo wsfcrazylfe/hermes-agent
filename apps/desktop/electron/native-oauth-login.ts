@@ -64,7 +64,7 @@ const closePage = (heading: string) =>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${heading} · Hermes</title>
+  <title>${heading} · Pandora</title>
   <style>
     ${callbackFonts}
     body { margin: 0; background: #f2f2f2; color: #0000f2; font: 16px/1.5 "Mona Sans", system-ui, sans-serif; }
@@ -77,7 +77,7 @@ const closePage = (heading: string) =>
 <body>
   <main>
     <h1>${heading}</h1>
-    <p>You can close this tab and return to Hermes.</p>
+    <p>You can close this tab and return to Pandora.</p>
   </main>
   <script>setTimeout(() => window.close(), 800)</script>
 </body>
@@ -197,7 +197,7 @@ export async function runLoopbackAuthorization<T>(
         return
       }
 
-      reply(res, 200, closePage('Signed in to Hermes'))
+      reply(res, 200, closePage('Signed in to Pandora'))
       finishWith(() => flow.redeem({ code, verifier, redirectUri }))
     })
 

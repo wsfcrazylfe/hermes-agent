@@ -40,7 +40,7 @@ const STATUS_POLL_MS = 10_000
 // While a Start builds and registers, the status names its step: read it often enough to follow.
 const START_PROGRESS_POLL_MS = 1000
 // Hermes has one owner: why a sign-in that admits several accounts warrants a warning, and what to do instead.
-const ONE_OWNER_DOCS_URL = 'https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard#one-owner-per-hermes'
+const ONE_OWNER_DOCS_URL = 'https://www.pandora.pub/docs/user-guide/features/web-dashboard#one-owner-per-hermes'
 
 /**
  * The config says what the gateway serves from its next start; the gateway says what it serves now.
@@ -485,7 +485,7 @@ function WhereRow({ lanUrl, locked, mode, onMode, onPublicUrl, port, publicUrl, 
             className={`${CONTROL_TEXT} mt-3 max-w-sm`}
             disabled={locked}
             onChange={event => onPublicUrl(event.target.value)}
-            placeholder="https://hermes.example.com"
+            placeholder="https://pandora.example.com"
             value={publicUrl}
           />
         )

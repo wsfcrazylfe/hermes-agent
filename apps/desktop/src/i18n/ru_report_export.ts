@@ -11,14 +11,14 @@ export const ruReportExport: TranslationOverride<Translations['preview']['report
   checking: 'Проверяем, что может экспортировать этот компьютер…',
   formats: { md: 'Markdown (.md)', docx: 'Word (.docx)', pdf: 'PDF (.pdf)' },
   reasons: {
-    documents_env_missing: 'Нужна среда для документов. Попросите Hermes её настроить.',
+    documents_env_missing: 'Нужна среда для документов. Попросите Pandora её настроить.',
     python_docx_missing: 'python-docx не установлен',
     needs_word: 'Нужен экспорт в Word, а он недоступен',
     libreoffice_missing: 'LibreOffice не установлен',
-    remote_workspace: 'Этот файл находится в рабочей области SSH; экспорт выполняется на компьютере, где работает Hermes',
+    remote_workspace: 'Этот файл находится в рабочей области SSH; экспорт выполняется на компьютере, где работает Pandora',
     not_written: 'Этот формат не был записан при экспорте'
   },
-  unsupported: 'Этот бэкенд не умеет экспортировать отчёты. Обновите Hermes, чтобы включить экспорт.',
+  unsupported: 'Этот бэкенд не умеет экспортировать отчёты. Обновите Pandora, чтобы включить экспорт.',
   preflightFailed: 'Не удалось проверить доступные форматы',
   exportAction: count => `Экспортировать форматов: ${count}`,
   exporting: 'Экспорт…',

@@ -453,7 +453,7 @@ export function formatErrorDiagnostics(input: {
   const model = input.surface?.model || input.model
 
   const lines = [
-    '── Hermes error details ──',
+    '── Pandora error details ──',
     input.failedAt ? `time: ${new Date(input.failedAt * 1000).toISOString()}` : null,
     input.surface ? `layer: ${input.surface.layer}` : null,
     input.surface ? `code: ${input.surface.code}` : null,
@@ -504,14 +504,14 @@ export interface ErrorCardActions {
 }
 
 export const ERROR_SETUP_GUIDE_URLS = {
-  tls: 'https://hermes-agent.nousresearch.com/docs/user-guide/security#tls-certificate-trust',
-  local: 'https://hermes-agent.nousresearch.com/docs/user-guide/local-models#using-your-own-llama-server'
+  tls: 'https://www.pandora.pub/docs/user-guide/security#tls-certificate-trust',
+  local: 'https://www.pandora.pub/docs/user-guide/local-models#using-your-own-llama-server'
 } as const
 
 /** Provider pages where the user fixes an account-level routing/privacy block. */
 const PROVIDER_SETTINGS_URLS: Record<string, string> = {
   openrouter: 'https://openrouter.ai/settings/privacy',
-  nous: 'https://portal.nousresearch.com'
+  nous: 'https://portal.www.pandora.pub'
 }
 
 /** The provider's own settings page (privacy/data policy), when Hermes knows one. */

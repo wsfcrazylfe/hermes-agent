@@ -160,7 +160,7 @@ async function validateRelayedCallback(
     }
 
     throw new Error(
-      `${serverName} returned a local callback (${redirectUri}) on ${target.label} that this browser cannot reach. Set webapp.public_url on that gateway, or use Hermes Desktop.`
+      `${serverName} returned a local callback (${redirectUri}) on ${target.label} that this browser cannot reach. Set webapp.public_url on that gateway, or use Pandora Desktop.`
     )
   }
 

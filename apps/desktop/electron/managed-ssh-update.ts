@@ -229,7 +229,7 @@ function windowsChildPath(home: string, name: string): string {
  */
 function buildPosixManagedUpdateLaunch(target: RemoteUpdateTarget, correlationId: string): string {
   const correlation = validateCorrelationId(correlationId)
-  const home = validateRemoteValue(target.hermesHome, 'Hermes home')
+  const home = validateRemoteValue(target.hermesHome, 'Pandora home')
   const hermesPath = validateRemoteValue(target.hermesPath, 'launcher path')
   const statusPath = posixChildPath(home, `.update_exit_code.${correlation}`)
   const intentPath = posixChildPath(home, `.update_launch_intent.${correlation}`)
@@ -276,7 +276,7 @@ function buildPosixManagedUpdateLaunch(target: RemoteUpdateTarget, correlationId
 /** Windows equivalent of buildPosixManagedUpdateLaunch. */
 function buildWindowsManagedUpdateLaunch(target: RemoteUpdateTarget, correlationId: string): string {
   const correlation = validateCorrelationId(correlationId)
-  const home = validateRemoteValue(target.hermesHome, 'Hermes home')
+  const home = validateRemoteValue(target.hermesHome, 'Pandora home')
   const hermesPath = validateRemoteValue(target.hermesPath, 'launcher path')
   const statusPath = windowsChildPath(home, `.update_exit_code.${correlation}`)
   const readyPath = windowsChildPath(home, `.update_coordinator_ready.${correlation}`)
@@ -475,7 +475,7 @@ print(json.dumps({'marker':state['state'],'markerPid':state.get('pid'),'launchIn
 
 function buildRemoteUpdateObservationCommand(target: RemoteUpdateTarget, correlationId: string): string {
   const correlation = validateCorrelationId(correlationId)
-  const home = validateRemoteValue(target.hermesHome, 'Hermes home')
+  const home = validateRemoteValue(target.hermesHome, 'Pandora home')
 
   if (target.platform === 'Windows') {
     const python = validateRemoteValue(target.pythonPath || '', 'Python path')
@@ -520,7 +520,7 @@ function managedUpdateMessage(
 
   const status =
     outcome === 'updated'
-      ? 'Remote Hermes updated'
+      ? 'Remote Pandora updated'
       : restoreOk
         ? 'The remote update failed, but every managed SSH profile was restored.'
         : 'The remote update transaction could not restore every managed SSH profile.'
@@ -1047,7 +1047,7 @@ function managedSshDrainBlocker(
     return {
       reason: REMOTE_GATEWAY_ATTACHED,
       message:
-        `Skipped: this connection uses the Hermes gateway running on the remote (${attached.join(', ')}), ` +
+        `Skipped: this connection uses the Pandora gateway running on the remote (${attached.join(', ')}), ` +
         'and Desktop does not stop or restart it. Run `hermes update` on the remote; Desktop reconnects when its gateway is back.'
     }
   }
@@ -1061,7 +1061,7 @@ function managedSshDrainBlocker(
   return {
     reason: DARWIN_DRAIN_UNSUPPORTED,
     message:
-      `Skipped: Desktop cannot safely stop its running Hermes serve on this macOS remote (${blocked.join(', ')}). ` +
+      `Skipped: Desktop cannot safely stop its running Pandora serve on this macOS remote (${blocked.join(', ')}). ` +
       'Disconnect it, or run `hermes update` on the remote, then retry.'
   }
 }

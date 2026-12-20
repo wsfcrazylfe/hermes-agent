@@ -54,7 +54,7 @@ const copy = {
     sttNothingReady:
       'No speech-to-text provider can run for this agent yet. Voice input fails until one is set up: Local Whisper below, or pick another provider.',
     sttOrApiKey: 'Or use an API key instead:',
-    sttNotEntitled: 'Your Nous plan doesn’t include speech-to-text. Change your plan, or pick another provider.',
+    sttNotEntitled: 'Your Pandora plan doesn’t include speech-to-text. Change your plan, or pick another provider.',
     sttViewPlans: 'View plans',
     voiceModeDescription:
       'There are two kinds of voice call. Live voice (GPT-Live, Grok Voice, Gemini Live) talks with you in real time and hands real tasks to the agent; it needs a ChatGPT or xAI sign-in, or an API key from OpenAI, xAI or Gemini (an OpenAI API key bills $0.05 per minute for the voice layer). Voice Chat (not live) hears you, lets the agent answer, then reads the reply aloud, using the speech-to-text and text-to-speech settings below.',
@@ -68,7 +68,7 @@ const copy = {
       tools: 'Turn off any tools this agent shouldn’t use.',
       skills: 'Choose the skills this agent can use.',
       plugins: 'The plugins installed for this agent.',
-      messaging: 'Channels where you can talk to this agent outside Hermes.',
+      messaging: 'Channels where you can talk to this agent outside Pandora.',
       schedules: 'Tasks this agent runs on a schedule, and where it sends the results.',
       safety: 'When this agent asks first, and what it can see and reach.',
       browser: 'Saved logins this agent can use, and how its browser behaves.',
@@ -100,7 +100,7 @@ const copy = {
       'Aucun fournisseur de reconnaissance vocale ne peut fonctionner pour cet agent. La saisie vocale échoue tant qu’aucun n’est configuré : Local Whisper ci-dessous, ou choisissez un autre fournisseur.',
     sttOrApiKey: 'Ou utilisez plutôt une clé API :',
     sttNotEntitled:
-      'Votre forfait Nous n’inclut pas la reconnaissance vocale. Changez de forfait ou choisissez un autre fournisseur.',
+      'Votre forfait Pandora n’inclut pas la reconnaissance vocale. Changez de forfait ou choisissez un autre fournisseur.',
     sttViewPlans: 'Voir les forfaits',
     voiceModeDescription:
       'Il existe deux types d’appel vocal. La voix en direct (GPT-Live, Grok Voice, Gemini Live) vous parle en temps réel et confie les vraies tâches à l’agent ; elle nécessite une connexion ChatGPT ou xAI, ou une clé API OpenAI, xAI ou Gemini (une clé OpenAI facture la couche vocale 0,05 $ par minute). Voice Chat (pas en direct) vous écoute, laisse l’agent répondre, puis lit la réponse à voix haute, avec les réglages de reconnaissance et de synthèse vocales ci-dessous.',
@@ -115,7 +115,7 @@ const copy = {
       tools: 'Désactivez les outils que cet agent ne doit pas utiliser.',
       skills: 'Choisissez les compétences que cet agent peut utiliser.',
       plugins: 'Les extensions installées pour cet agent.',
-      messaging: 'Les canaux où vous pouvez parler à cet agent en dehors de Hermes.',
+      messaging: 'Les canaux où vous pouvez parler à cet agent en dehors de Pandora.',
       schedules: 'Les tâches planifiées de cet agent et la destination de leurs résultats.',
       safety: 'Quand cet agent demande votre accord et ce à quoi il peut accéder.',
       browser: 'Les connexions enregistrées utilisables par cet agent et le comportement de son navigateur.',
@@ -147,7 +147,7 @@ const copy = {
       'Für diesen Agenten kann noch kein Speech-to-Text-Anbieter laufen. Spracheingabe schlägt fehl, bis einer eingerichtet ist: Local Whisper unten oder ein anderer Anbieter.',
     sttOrApiKey: 'Oder stattdessen einen API-Schlüssel verwenden:',
     sttNotEntitled:
-      'Ihr Nous-Tarif enthält kein Speech-to-Text. Wechseln Sie den Tarif oder wählen Sie einen anderen Anbieter.',
+      'Ihr Pandora-Tarif enthält kein Speech-to-Text. Wechseln Sie den Tarif oder wählen Sie einen anderen Anbieter.',
     sttViewPlans: 'Tarife ansehen',
     voiceModeDescription:
       'Es gibt zwei Arten von Sprachanrufen. Die Live-Stimme (GPT-Live, Grok Voice, Gemini Live) spricht in Echtzeit mit dir und übergibt echte Aufgaben an den Agenten; sie braucht eine ChatGPT- oder xAI-Anmeldung oder einen OpenAI-, xAI- oder Gemini-API-Schlüssel (ein OpenAI-Schlüssel kostet 0,05 $ pro Minute für die Sprachebene). Voice Chat (nicht live) hört dir zu, lässt den Agenten antworten und liest die Antwort vor, mit den Einstellungen für Spracherkennung und Sprachausgabe unten.',
@@ -161,7 +161,7 @@ const copy = {
       tools: 'Deaktiviere Werkzeuge, die dieser Agent nicht verwenden soll.',
       skills: 'Wähle die Fähigkeiten, die dieser Agent verwenden darf.',
       plugins: 'Die für diesen Agenten installierten Plugins.',
-      messaging: 'Kanäle, über die du außerhalb von Hermes mit diesem Agenten sprechen kannst.',
+      messaging: 'Kanäle, über die du außerhalb von Pandora mit diesem Agenten sprechen kannst.',
       schedules: 'Geplante Aufgaben dieses Agenten und die Ziele für ihre Ergebnisse.',
       safety: 'Wann dieser Agent zuerst nachfragt und worauf er zugreifen kann.',
       browser: 'Gespeicherte Anmeldungen für diesen Agenten und das Verhalten seines Browsers.',
@@ -192,7 +192,7 @@ const copy = {
     sttNothingReady:
       'Ningún proveedor de voz a texto puede funcionar para este agente todavía. La entrada de voz falla hasta que configures uno: Local Whisper abajo, o elige otro proveedor.',
     sttOrApiKey: 'O usa una clave de API en su lugar:',
-    sttNotEntitled: 'Tu plan de Nous no incluye voz a texto. Cambia de plan o elige otro proveedor.',
+    sttNotEntitled: 'Tu plan de Pandora no incluye voz a texto. Cambia de plan o elige otro proveedor.',
     sttViewPlans: 'Ver planes',
     voiceModeDescription:
       'Hay dos tipos de llamada de voz. La voz en vivo (GPT-Live, Grok Voice, Gemini Live) habla contigo en tiempo real y pasa las tareas reales al agente; necesita iniciar sesión con ChatGPT o xAI, o una clave API de OpenAI, xAI o Gemini (una clave de OpenAI cobra 0,05 $ por minuto por la capa de voz). Voice Chat (no en vivo) te escucha, deja que el agente responda y luego lee la respuesta en voz alta, con los ajustes de voz a texto y texto a voz de abajo.',
@@ -207,7 +207,7 @@ const copy = {
       tools: 'Desactiva las herramientas que este agente no deba usar.',
       skills: 'Elige las habilidades que puede usar este agente.',
       plugins: 'Los complementos instalados para este agente.',
-      messaging: 'Canales donde puedes hablar con este agente fuera de Hermes.',
+      messaging: 'Canales donde puedes hablar con este agente fuera de Pandora.',
       schedules: 'Las tareas programadas de este agente y dónde envía los resultados.',
       safety: 'Cuándo pide permiso este agente y a qué puede acceder.',
       browser: 'Los inicios de sesión guardados que puede usar este agente y cómo se comporta su navegador.',
@@ -239,7 +239,7 @@ const copy = {
       'このエージェントで動作する音声認識プロバイダーがまだありません。設定するまで音声入力は失敗します。下の Local Whisper を設定するか、別のプロバイダーを選んでください。',
     sttOrApiKey: 'または API キーを使う:',
     sttNotEntitled:
-      'ご利用の Nous プランには音声認識が含まれていません。プランを変更するか、別のプロバイダーを選んでください。',
+      'ご利用の Pandora プランには音声認識が含まれていません。プランを変更するか、別のプロバイダーを選んでください。',
     sttViewPlans: 'プランを見る',
     voiceModeDescription:
       '音声通話には2種類あります。ライブ音声（GPT-Live、Grok Voice、Gemini Live）はリアルタイムで会話し、実際の作業はエージェントに渡します。ChatGPT または xAI へのサインイン、または OpenAI・xAI・Gemini の API キーが必要です（OpenAI キーでは音声レイヤーが1分あたり $0.05 課金されます）。Voice Chat（ライブではない）はあなたの声を聞き、エージェントが答え、その返答を読み上げます。下の音声認識と読み上げの設定を使います。',
@@ -253,7 +253,7 @@ const copy = {
       tools: 'このエージェントに使わせたくないツールを無効にします。',
       skills: 'このエージェントが使用できるスキルを選びます。',
       plugins: 'このエージェントにインストールされているプラグインです。',
-      messaging: 'Hermesの外でこのエージェントと会話できるチャンネル。',
+      messaging: 'Pandoraの外でこのエージェントと会話できるチャンネル。',
       schedules: 'このエージェントの定期実行タスクと、結果の送信先。',
       safety: 'このエージェントが事前に確認する条件と、アクセスできる範囲。',
       browser: 'このエージェントが利用できる保存済みログインと、ブラウザーの動作。',
@@ -283,7 +283,7 @@ const copy = {
     sttNothingReady:
       '此智能体还没有可运行的语音转文字提供商。设置好之前语音输入会失败：设置下方的 Local Whisper，或选择其他提供商。',
     sttOrApiKey: '或改用 API 密钥：',
-    sttNotEntitled: '你的 Nous 套餐不包含语音转文字。请更换套餐，或选择其他提供商。',
+    sttNotEntitled: '你的 Pandora 套餐不包含语音转文字。请更换套餐，或选择其他提供商。',
     sttViewPlans: '查看套餐',
     voiceModeDescription:
       '语音通话有两种。实时语音（GPT-Live、Grok Voice、Gemini Live）与你实时对话，并把实际任务交给智能体；它需要登录 ChatGPT 或 xAI，或 OpenAI、xAI、Gemini API 密钥（使用 OpenAI 密钥时语音层按每分钟 $0.05 计费）。Voice Chat（非实时）听你说话，让智能体回答，再朗读回复，使用下方的语音转文字和文字转语音设置。',
@@ -297,7 +297,7 @@ const copy = {
       tools: '关闭此智能体不应使用的工具。',
       skills: '选择此智能体可以使用的技能。',
       plugins: '为此智能体安装的插件。',
-      messaging: '在 Hermes 之外与此智能体交流的渠道。',
+      messaging: '在 Pandora 之外与此智能体交流的渠道。',
       schedules: '此智能体定时运行的任务，以及结果的发送位置。',
       safety: '此智能体何时先征求同意，以及可以访问的范围。',
       browser: '此智能体可用的已保存登录信息，以及浏览器的行为。',
@@ -327,7 +327,7 @@ const copy = {
     sttNothingReady:
       '此智慧體還沒有可執行的語音轉文字供應商。設定好之前語音輸入會失敗：設定下方的 Local Whisper，或選擇其他供應商。',
     sttOrApiKey: '或改用 API 金鑰：',
-    sttNotEntitled: '你的 Nous 方案不包含語音轉文字。請更換方案，或選擇其他供應商。',
+    sttNotEntitled: '你的 Pandora 方案不包含語音轉文字。請更換方案，或選擇其他供應商。',
     sttViewPlans: '查看方案',
     voiceModeDescription:
       '語音通話有兩種。即時語音（GPT-Live、Grok Voice、Gemini Live）與你即時對話，並把實際任務交給智慧體；它需要登入 ChatGPT 或 xAI，或 OpenAI、xAI、Gemini API 金鑰（使用 OpenAI 金鑰時語音層按每分鐘 $0.05 計費）。Voice Chat（非即時）聽你說話，讓智慧體回答，再朗讀回覆，使用下方的語音轉文字和文字轉語音設定。',
@@ -341,7 +341,7 @@ const copy = {
       tools: '關閉此智慧體不應使用的工具。',
       skills: '選擇此智慧體可以使用的技能。',
       plugins: '為此智慧體安裝的外掛。',
-      messaging: '在 Hermes 之外與此智慧體交流的管道。',
+      messaging: '在 Pandora 之外與此智慧體交流的管道。',
       schedules: '此智慧體定時執行的工作，以及結果的傳送位置。',
       safety: '此智慧體何時先徵求同意，以及可以存取的範圍。',
       browser: '此智慧體可用的已儲存登入資訊，以及瀏覽器的行為。',
@@ -372,7 +372,7 @@ const copy = {
     sttNothingReady:
       'Для этого агента пока не может работать ни один провайдер распознавания речи. Голосовой ввод не работает, пока вы его не настроите: Local Whisper ниже или другой провайдер.',
     sttOrApiKey: 'Или используйте API-ключ:',
-    sttNotEntitled: 'Ваш тариф Nous не включает распознавание речи. Смените тариф или выберите другого провайдера.',
+    sttNotEntitled: 'Ваш тариф Pandora не включает распознавание речи. Смените тариф или выберите другого провайдера.',
     sttViewPlans: 'Посмотреть тарифы',
     voiceModeDescription:
       'Есть два вида голосовых звонков. Живой голос (GPT-Live, Grok Voice, Gemini Live) говорит с вами в реальном времени и передаёт настоящие задачи агенту; ему нужен вход через ChatGPT или xAI либо API-ключ OpenAI, xAI или Gemini (с ключом OpenAI голосовой слой стоит $0,05 в минуту). Voice Chat (не в реальном времени) слушает вас, даёт агенту ответить и зачитывает ответ вслух, используя настройки распознавания и синтеза речи ниже.',
@@ -386,7 +386,7 @@ const copy = {
       tools: 'Отключите инструменты, которые этот агент не должен использовать.',
       skills: 'Выберите навыки, доступные этому агенту.',
       plugins: 'Плагины, установленные для этого агента.',
-      messaging: 'Каналы для общения с этим агентом за пределами Hermes.',
+      messaging: 'Каналы для общения с этим агентом за пределами Pandora.',
       schedules: 'Задачи этого агента по расписанию и места отправки результатов.',
       safety: 'Когда этот агент сначала спрашивает разрешение и к чему имеет доступ.',
       browser: 'Сохранённые входы, доступные этому агенту, и поведение его браузера.',
@@ -416,7 +416,7 @@ const copy = {
     sttNothingReady:
       'لا يوجد بعد مزود لتحويل الكلام إلى نص يمكنه العمل لهذا الوكيل. سيفشل الإدخال الصوتي حتى تُعدّ واحدًا: Local Whisper أدناه، أو اختر مزودًا آخر.',
     sttOrApiKey: 'أو استخدم مفتاح API بدلاً من ذلك:',
-    sttNotEntitled: 'خطة Nous الخاصة بك لا تتضمن تحويل الكلام إلى نص. غيّر خطتك أو اختر مزودًا آخر.',
+    sttNotEntitled: 'خطة Pandora الخاصة بك لا تتضمن تحويل الكلام إلى نص. غيّر خطتك أو اختر مزودًا آخر.',
     sttViewPlans: 'عرض الخطط',
     voiceModeDescription:
       'هناك نوعان من المكالمات الصوتية. الصوت المباشر (GPT-Live وGrok Voice وGemini Live) يتحدث معك في الوقت الفعلي ويسلّم المهام الحقيقية إلى الوكيل؛ ويحتاج إلى تسجيل الدخول باستخدام ChatGPT أو xAI، أو مفتاح API من OpenAI أو xAI أو Gemini (مفتاح OpenAI يُحتسب 0.05 دولار في الدقيقة لطبقة الصوت). أما Voice Chat (غير مباشر) فيسمعك ويترك الوكيل يجيب ثم يقرأ الرد بصوت عالٍ، مستخدمًا إعدادات تحويل الكلام إلى نص والنص إلى كلام أدناه.',
@@ -430,7 +430,7 @@ const copy = {
       tools: 'عطّل الأدوات التي لا ينبغي لهذا الوكيل استخدامها.',
       skills: 'اختر المهارات التي يمكن لهذا الوكيل استخدامها.',
       plugins: 'الإضافات المثبتة لهذا الوكيل.',
-      messaging: 'القنوات التي يمكنك التحدث فيها مع هذا الوكيل خارج Hermes.',
+      messaging: 'القنوات التي يمكنك التحدث فيها مع هذا الوكيل خارج Pandora.',
       schedules: 'المهام المجدولة لهذا الوكيل والأماكن التي يرسل إليها النتائج.',
       safety: 'متى يطلب هذا الوكيل الإذن أولًا وما يمكنه الوصول إليه.',
       browser: 'تسجيلات الدخول المحفوظة المتاحة لهذا الوكيل وكيف يعمل متصفحه.',

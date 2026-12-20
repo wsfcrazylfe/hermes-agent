@@ -28,7 +28,7 @@ export const esDesktopCommands = {
   historyHeader: (count: string) => `Historial de la conversación (${count} mensajes):`,
   historyEmpty: 'Todavía no hay mensajes.',
   historyYou: 'Tú',
-  historyHermes: 'Hermes',
+  historyHermes: 'Pandora',
   saveUsage: 'uso: /save [json|md|html] [filename] [redact]',
   backupUsage: 'uso: /backup export [profile] | /backup import — /backup snapshot se ejecuta en la terminal',
   saveLegacyRefused:

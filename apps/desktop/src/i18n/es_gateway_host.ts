@@ -4,10 +4,10 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const esGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Ajustes del gateway no disponibles',
   unavailableDesc:
-    'Los ajustes de conexión solo se pueden cambiar desde la app Hermes Desktop en el equipo que la ejecuta.',
-  webappHostTitle: 'Host de Hermes',
+    'Los ajustes de conexión solo se pueden cambiar desde la app Pandora Desktop en el equipo que la ejecuta.',
+  webappHostTitle: 'Host de Pandora',
   webappHostDesc:
-    'La Webapp siempre se ejecuta en el host de Hermes que la sirve. Las conexiones guardadas de abajo son la lista de esta máquina, compartida con la app Hermes Desktop; los demás gateways se alcanzan a través de este host.',
+    'La Webapp siempre se ejecuta en el host de Pandora que la sirve. Las conexiones guardadas de abajo son la lista de esta máquina, compartida con la app Pandora Desktop; los demás gateways se alcanzan a través de este host.',
   webappOauthPaste: {
     title: 'Terminar de iniciar sesión',
     description:
@@ -19,7 +19,7 @@ export const esGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Acceso web',
     intro:
-      'Abre Hermes de este ordenador desde tu teléfono u otro ordenador, con tu cuenta de Nous. Quien inicie sesión puede ejecutar comandos en este ordenador.',
+      'Abre Pandora de este ordenador desde tu teléfono u otro ordenador, con tu cuenta de Pandora. Quien inicie sesión puede ejecutar comandos en este ordenador.',
     failed: 'No se pudo cambiar el acceso web',
     running: 'En ejecución',
     stopped: 'Detenido',
@@ -27,8 +27,8 @@ export const esGatewayHost: GatewayHostTranslations = {
     stopping: 'Deteniendo',
     restartNeeded: 'Reinicio necesario',
     unavailable: 'No disponible',
-    notRunningDetail: 'Inícialo para abrir Hermes desde otro dispositivo.',
-    needsNous: 'Primero inicia sesión en tu cuenta de Nous en Proveedores.',
+    notRunningDetail: 'Inícialo para abrir Pandora desde otro dispositivo.',
+    needsNous: 'Primero inicia sesión en tu cuenta de Pandora en Proveedores.',
     runningLan: 'Abre esta dirección en un dispositivo de la misma red.',
     runningPublic: 'Servido a través de tu URL.',
     runningLocal:
@@ -45,7 +45,7 @@ export const esGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: 'Preparando la aplicación web. Compilarla puede tardar unos minutos.',
       building: 'Compilando la aplicación web. Puede tardar unos minutos.',
-      registering: 'Configurando el inicio de sesión de Nous para esta dirección.',
+      registering: 'Configurando el inicio de sesión de Pandora para esta dirección.',
       restarting: 'Reiniciando el gateway para servir la aplicación web.'
     },
     startElapsed: time => `Tiempo transcurrido: ${time}`,
@@ -60,18 +60,18 @@ export const esGatewayHost: GatewayHostTranslations = {
     modePublicDetail: port =>
       `Una dirección HTTPS que ya tengas, como Tailscale Serve o un túnel, que reenvíe a http://127.0.0.1:${port}.`,
     multiAccount: providers =>
-      `El inicio de sesión con ${providers} puede admitir más de una cuenta. Quien inicia sesión actúa como tú, con los mismos chats, memoria, agente y terminal. Da a cada persona su propio perfil o instancia de Hermes.`,
-    multiAccountDocs: 'Un solo dueño por Hermes'
+      `El inicio de sesión con ${providers} puede admitir más de una cuenta. Quien inicia sesión actúa como tú, con los mismos chats, memoria, agente y terminal. Da a cada persona su propio perfil o instancia de Pandora.`,
+    multiAccountDocs: 'Un solo dueño por Pandora'
   },
   userDevice: {
     section: 'Tu ordenador',
     title: 'Ejecución en este ordenador',
     description:
-      'Permite que este agente, que se ejecuta en otra máquina, ejecute comandos, lea y edite archivos y use apps en este ordenador. Cada agente tiene su propio ajuste. Las aprobaciones de comandos de Hermes siguen aplicándose.',
+      'Permite que este agente, que se ejecuta en otra máquina, ejecute comandos, lea y edite archivos y use apps en este ordenador. Cada agente tiene su propio ajuste. Las aprobaciones de comandos de Pandora siguen aplicándose.',
     overviewDescription: 'Ejecutar comandos, editar archivos y usar apps en este ordenador',
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'Se necesita Git for Windows para ejecutar comandos aquí. Instálalo desde git-scm.com y reinicia Hermes.',
+      'Se necesita Git for Windows para ejecutar comandos aquí. Instálalo desde git-scm.com y reinicia Pandora.',
     computerUseOn: 'El uso del ordenador está disponible.',
     computerUseOff: 'El uso del ordenador no está instalado en este ordenador.',
     failed: 'No se pudo cambiar este ajuste'

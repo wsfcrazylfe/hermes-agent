@@ -265,7 +265,7 @@ function FixtureShell() {
             >
               <div className="flex min-h-0 flex-1">
                 <nav
-                  aria-label="Hermes"
+                  aria-label="Pandora"
                   className="portal-rail shrink-0"
                   data-collapsed="false"
                   data-slot="global-nav"

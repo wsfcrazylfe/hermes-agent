@@ -137,11 +137,11 @@ export function parsePortalTokenResponse(body: any, nowSeconds: number): NativeT
   const refreshToken = String(body?.refresh_token || '')
 
   if (!accessToken) {
-    throw new Error('Hermes Cloud token response missing access_token')
+    throw new Error('Pandora Cloud token response missing access_token')
   }
 
   if (!refreshToken) {
-    throw new Error('Hermes Cloud token response missing refresh_token')
+    throw new Error('Pandora Cloud token response missing refresh_token')
   }
 
   return {
@@ -158,7 +158,7 @@ export function parseAgentTokenResponse(body: any, agentId: string, nowSeconds: 
   const accessToken = String(body?.access_token || '')
 
   if (!accessToken) {
-    throw new Error('Hermes Cloud token exchange response missing access_token')
+    throw new Error('Pandora Cloud token exchange response missing access_token')
   }
 
   return {

@@ -39,7 +39,7 @@ function withinBudget<T>(work: Promise<T>, budgetMs: number): Promise<T> {
 
   const expired = new Promise<never>((_, reject) => {
     timer = setTimeout(
-      () => reject(new Error(`the app-global Hermes backend did not respond within ${budgetMs}ms`)),
+      () => reject(new Error(`the app-global Pandora backend did not respond within ${budgetMs}ms`)),
       budgetMs
     )
   })
@@ -54,7 +54,7 @@ export function createGlobalRemoteSessionRoute(deps: GlobalRemoteSessionDeps) {
     const remote = await deps.resolveGlobalRemote()
 
     if (!remote) {
-      throw new Error('The app-global Hermes backend is not remote.')
+      throw new Error('The app-global Pandora backend is not remote.')
     }
 
     await deps.waitReady(remote)

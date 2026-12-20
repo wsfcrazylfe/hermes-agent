@@ -46,13 +46,13 @@ const en: BotsWording = {
     metadataLoadFailed: 'Could not load agent metadata',
     newChatWith: 'New chat with this agent',
     newTitle: 'New agent',
-    openAnotherChatUnsupported: 'Update Hermes Desktop to open another agent chat.',
+    openAnotherChatUnsupported: 'Update Pandora Desktop to open another agent chat.',
     openBotChat: 'Open agent chat',
     openBotChatInNewTab: 'Open agent chat in new tab',
     openGateways: 'Open Machines',
-    openNeedsUpdateTitle: 'This agent lives on an older Hermes',
-    openUnreachableTitle: 'Hermes couldn’t reach the computer this agent runs on',
-    remoteConnectionsUnsupported: 'Update Hermes Desktop to chat with agents on other connections.'
+    openNeedsUpdateTitle: 'This agent lives on an older Pandora',
+    openUnreachableTitle: 'Pandora couldn’t reach the computer this agent runs on',
+    remoteConnectionsUnsupported: 'Update Pandora Desktop to chat with agents on other connections.'
   },
   canonical: {
     roomDisbanded: 'Group chat deleted',
@@ -67,28 +67,28 @@ const en: BotsWording = {
     disbandInProgress:
       'The group chat couldn’t be deleted yet. Wait a moment, check the group chat, then try deleting it again if needed.',
     disbandRevokeUnsupported:
-      'Its work was stopped. A member cannot remove its access to this group chat. Update Hermes on that member’s computer, then try deleting the group chat again.',
+      'Its work was stopped. A member cannot remove its access to this group chat. Update Pandora on that member’s computer, then try deleting the group chat again.',
     disbandServiceRequired:
-      'Hermes must be running on the computer that runs this group chat to stop its agents and remove their access. Start or reconnect Hermes there, then try deleting the group chat again.',
+      'Pandora must be running on the computer that runs this group chat to stop its agents and remove their access. Start or reconnect Pandora there, then try deleting the group chat again.',
     peerStartWithoutKept:
       'The new group chat was created and the original group chat has been kept. {reason} Delete the original group chat when you’re ready.',
     createDuplicateMember:
       'A group chat hosted on this machine needs distinct agents with unique handles; @all and @everyone are reserved.',
     createEnded:
-      'Hermes refused this group chat, so it may have been changed or removed somewhere else. Try again to start a new one.',
+      'Pandora refused this group chat, so it may have been changed or removed somewhere else. Try again to start a new one.',
     createGroupSize: 'A group chat hosted on this machine needs two to six agents.',
     createOtherConnection: 'A group chat hosted on this machine can only seat agents on this connection.',
-    createRefused: 'Hermes couldn’t create this group chat.',
+    createRefused: 'Pandora couldn’t create this group chat.',
     createUncertain:
-      'Hermes didn’t answer, so this group chat may already exist. Try again to open it. It won’t be created twice.',
+      'Pandora didn’t answer, so this group chat may already exist. Try again to open it. It won’t be created twice.',
     discardWarning:
       'Side effects may already have occurred. Discarding does not undo them. For an agent on another computer, Discard waits for that computer to confirm the turn has stopped or never started.',
     driverUnavailable:
-      'This group chat isn’t available. Update Hermes on the machine that hosts it, or reconnect to that machine.',
+      'This group chat isn’t available. Update Pandora on the machine that hosts it, or reconnect to that machine.',
     groupDriverStopped:
-      'Group chats can’t open here right now: group chats aren’t running on this connection’s machine. Restart or update Hermes on that machine, then try again. Nothing is lost: earlier messages stay where they are.',
+      'Group chats can’t open here right now: group chats aren’t running on this connection’s machine. Restart or update Pandora on that machine, then try again. Nothing is lost: earlier messages stay where they are.',
     groupsUnreachable:
-      'Couldn’t reach this connection’s machine to open this group chat. Check that Hermes is running there and that you’re connected, then try again. Nothing is lost: earlier messages stay where they are.',
+      'Couldn’t reach this connection’s machine to open this group chat. Check that Pandora is running there and that you’re connected, then try again. Nothing is lost: earlier messages stay where they are.',
     legacyRoom:
       'Desktop ran this group chat itself, so it can’t continue on this machine. Start a new group with the same agents: it keeps working when Desktop is closed. Earlier messages aren’t copied into it.',
     legacyRoomBlocked:
@@ -103,16 +103,16 @@ const en: BotsWording = {
     peerStartWithoutRetry: 'Use Retry for these agents in the new group chat.',
     peerTargetSetup: '{connection} can’t host an agent for a group chat on another computer yet. {reason}',
     readTimedOut:
-      'Hermes didn’t answer in time. It may be waiting for an agent’s computer. Choose Refresh to try again.',
+      'Pandora didn’t answer in time. It may be waiting for an agent’s computer. Choose Refresh to try again.',
     reasonAgentBlocked: 'The agent is blocked',
-    reasonGatewayRestarted: 'Hermes on the agent’s machine restarted',
+    reasonGatewayRestarted: 'Pandora on the agent’s machine restarted',
     reasonMemberUnavailable: 'The agent is unavailable',
     reasonPrepareFailed: 'The agents could not be started',
     reasonRuntimeOffline: 'The agent is offline',
     reasonSlotWait: 'Too many agents are running',
     reasonTargetBusy: 'The agent is busy',
     reasonTargetScope: 'The agent could not access its credentials',
-    sendRefused: 'Hermes refused this message. Edit it and send again.',
+    sendRefused: 'Pandora refused this message. Edit it and send again.',
     turnNoAnswer: 'the agent didn’t answer in time'
   },
   cron: {
@@ -131,9 +131,9 @@ const en: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `Runs on ${local ? 'this device' : owner}, including when this Desktop is closed. Only text is sent to agents on other computers.`,
     ownerCannotSeatPeers: place =>
-      `Hermes on ${place} can’t seat agents from other computers yet. Update Hermes there and run its gateway (hermes gateway run), then retry.`,
+      `Pandora on ${place} can’t seat agents from other computers yet. Update Pandora there and run its gateway (hermes gateway run), then retry.`,
     peerGatewayChanged: place =>
-      `${place} now runs a different Hermes installation than this agent came from. Reconnect it, then retry.`,
+      `${place} now runs a different Pandora installation than this agent came from. Reconnect it, then retry.`,
     peerRouteMissing: 'A selected agent’s computer isn’t connected. Reconnect it, then retry.',
     pickBots: max => `Pick 2–${max} agents.`,
     selectionElsewhere: connection =>
@@ -146,16 +146,16 @@ const en: BotsWording = {
     created: name => `“${name}” added`,
     createdOn: (name, target) => `“${name}” added on ${target}`,
     freshProfile: 'Fresh agent (bundled skills)',
-    fullConfigHint: 'Full configuration needs a newer Hermes version (update Hermes, then restart it).',
+    fullConfigHint: 'Full configuration needs a newer Pandora version (update Pandora, then restart it).',
     gatewayDefault: 'machine default',
     inheritLaunch: 'Inherit (launch agent)',
     inheritedModel: 'inherited from launch agent',
     mcpHint:
       'Configured servers copy from the main agent. Add another server from Connections or with `hermes mcp add`.',
     nameFirstHint: 'Name the agent first — a draft agent is created when you open this tab (discarded if you cancel).',
-    newerGateway: 'Capability catalog needs a newer Hermes version (update Hermes, then restart it).',
+    newerGateway: 'Capability catalog needs a newer Pandora version (update Pandora, then restart it).',
     noImageModel:
-      'No image model available. If you just enabled one (or updated Hermes), restart Hermes: Ctrl+K → "Restart Hermes".',
+      'No image model available. If you just enabled one (or updated Pandora), restart Pandora: Ctrl+K → "Restart Pandora".',
     remoteHint: target =>
       `The agent is created on ${target} and appears in the roster as a Connections agent. Chat routes to that machine.`,
     shareKeys: 'Share keys & accounts with the main agent',
@@ -183,7 +183,7 @@ const en: BotsWording = {
     cannotJoinHere: 'These agents can’t join a group chat here:',
     nonePicked: 'No agents picked yet',
     unseatableHere:
-      'Hermes on this machine doesn’t seat it in group chats — it isn’t served here, or it’s being retired',
+      'Pandora on this machine doesn’t seat it in group chats — it isn’t served here, or it’s being retired',
     createDesc: max =>
       `Pick 2–${max} agents. Local memberships sync through each agent; for agents on other computers, membership is saved in this group chat only.`,
     created: (group, count) => `“${group}” created with ${count} agent${count === 1 ? '' : 's'}`,
@@ -226,7 +226,7 @@ const en: BotsWording = {
     noMatchQuery: query => `No agents or group chats match “${query}”`,
     noMatchQueryOn: (query, gateway) => `No agents or group chats match “${query}” on ${gateway}`,
     rosterUnavailable: reason =>
-      `Roster unavailable: ${reason}. If your Hermes version predates profiles.list, update Hermes and restart it.`,
+      `Roster unavailable: ${reason}. If your Pandora version predates profiles.list, update Pandora and restart it.`,
     search: 'Search agents and group chats',
     searchPlaceholder: 'Search agents and group chats…',
     showHidden: 'Show hidden agents',
@@ -240,16 +240,16 @@ const en: BotsWording = {
     autoOpenMenu: 'Auto-open Screen',
     imageSwitchBody: (current, target) =>
       `Your sandbox still runs ${current}, which has no desktop. Switching to ${target} recreates the container the next time the agent uses its terminal: files in /root and /workspace stay on this machine, packages installed inside the container are reinstalled on demand.`,
-    installHint: 'Runs on the machine as the user Hermes runs as; sudo is asked for once, through Hermes.',
+    installHint: 'Runs on the machine as the user Pandora runs as; sudo is asked for once, through Pandora.',
     managedNotIncludedBody:
-      'Hermes Cloud includes Screen on agents with 8 GB of memory or more. It can’t be installed on a smaller agent.',
+      'Pandora Cloud includes Screen on agents with 8 GB of memory or more. It can’t be installed on a smaller agent.',
     managedNotIncludedTitle: 'Screen isn’t included on this agent',
     needsHttps:
       'Agent screens need a secure connection. Open the Webapp over HTTPS, or through an SSH tunnel to 127.0.0.1, to view this one.',
     noPackageManager: 'No supported package manager (apt, dnf, pacman) was found on the machine.',
     notInstalledBody: 'The machine needs TigerVNC and the Xfce core to give this agent a screen. Run on the machine:',
-    openNeedsUpdate: 'Update Hermes Desktop to open agent screens.',
-    portalUnavailable: 'Update the agent’s Hermes to use Screen',
+    openNeedsUpdate: 'Update Pandora Desktop to open agent screens.',
+    portalUnavailable: 'Update the agent’s Pandora to use Screen',
     portalWatching: 'Live · agent in control',
     stoppedBody: 'Start this agent’s desktop to watch what it does and take over when it needs you.',
     unsupportedBody: 'Agent screens run on Linux machines. This agent uses the machine’s own display.',
@@ -288,13 +288,13 @@ const ja: BotsWording = {
     metadataLoadFailed: 'エージェントのメタデータを読み込めませんでした',
     newChatWith: 'このエージェントと新しいチャット',
     newTitle: '新しいエージェント',
-    openAnotherChatUnsupported: '別のエージェントチャットを開くには Hermes Desktop を更新してください。',
+    openAnotherChatUnsupported: '別のエージェントチャットを開くには Pandora Desktop を更新してください。',
     openBotChat: 'エージェントチャットを開く',
     openBotChatInNewTab: 'エージェントチャットを新しいタブで開く',
     openGateways: 'マシンを開く',
-    openNeedsUpdateTitle: 'このエージェントは古い Hermes 上で動いています',
-    openUnreachableTitle: 'このエージェントが動いているコンピューターに Hermes が接続できませんでした',
-    remoteConnectionsUnsupported: '他の接続上のエージェントとチャットするには Hermes Desktop を更新してください。'
+    openNeedsUpdateTitle: 'このエージェントは古い Pandora 上で動いています',
+    openUnreachableTitle: 'このエージェントが動いているコンピューターに Pandora が接続できませんでした',
+    remoteConnectionsUnsupported: '他の接続上のエージェントとチャットするには Pandora Desktop を更新してください。'
   },
   canonical: {
     roomDisbanded: 'グループチャットが削除されました',
@@ -306,28 +306,28 @@ const ja: BotsWording = {
       'このグループチャットの処理はまだ続いている可能性がありますが、エージェントの一つがグループチャットを実行しているコンピューターの設定から外れています。そのエージェントを hosted_rooms.profiles に戻して停止を確認できるようにしてから、もう一度グループチャットを削除してください。',
     disbandInProgress: 'グループチャットを削除できませんでした。少し待ってグループチャットを確認し、必要であればもう一度削除してください。',
     disbandRevokeUnsupported:
-      '作業は停止しました。メンバーがこのグループチャットへのアクセス権を取り消せません。そのメンバーのコンピューターで Hermes を更新してから、もう一度グループチャットを削除してください。',
+      '作業は停止しました。メンバーがこのグループチャットへのアクセス権を取り消せません。そのメンバーのコンピューターで Pandora を更新してから、もう一度グループチャットを削除してください。',
     disbandServiceRequired:
-      'エージェントを停止してアクセスを解除するには、このグループチャットを実行するコンピューターで Hermes が動作している必要があります。そこで Hermes を起動するか再接続してから、もう一度グループチャットを削除してください。',
+      'エージェントを停止してアクセスを解除するには、このグループチャットを実行するコンピューターで Pandora が動作している必要があります。そこで Pandora を起動するか再接続してから、もう一度グループチャットを削除してください。',
     peerStartWithoutKept: '新しいグループチャットを作成しました。元のグループチャットも保持されています。{reason} 準備ができたら元のグループチャットを削除してください。',
     createDuplicateMember:
       'このマシンで運用されるグループチャットには、それぞれ固有のハンドルを持つ別々のエージェントが必要です。@all と @everyone は予約済みです。',
     createEnded:
-      'Hermes がこのグループチャットを拒否しました。別の場所で変更または削除された可能性があります。もう一度試すと新しく作成します。',
+      'Pandora がこのグループチャットを拒否しました。別の場所で変更または削除された可能性があります。もう一度試すと新しく作成します。',
     createGroupSize: 'このマシンで運用されるグループチャットには 2〜6 体のエージェントが必要です。',
     createOtherConnection:
       'このマシンで運用されるグループチャットには、この接続上のエージェントだけを参加させられます。',
-    createRefused: 'Hermes はこのグループチャットを作成できませんでした。',
+    createRefused: 'Pandora はこのグループチャットを作成できませんでした。',
     createUncertain:
-      'Hermes から応答がなかったため、このグループチャットはすでに作成されている可能性があります。もう一度試すと開きます。二重に作成されることはありません。',
+      'Pandora から応答がなかったため、このグループチャットはすでに作成されている可能性があります。もう一度試すと開きます。二重に作成されることはありません。',
     discardWarning:
       'すでに変更が生じている場合があります。破棄しても元には戻りません。別のコンピューターのエージェントでは、そのコンピューターがターンの停止または未開始を確認するまで待ちます。',
     driverUnavailable:
-      'このグループチャットは利用できません。実行元のマシンの Hermes を更新するか、そのマシンに再接続してください。',
+      'このグループチャットは利用できません。実行元のマシンの Pandora を更新するか、そのマシンに再接続してください。',
     groupDriverStopped:
-      'いまはここでグループチャットを開けません。この接続先のマシンでグループチャットが動いていないためです。そのマシンの Hermes を再起動または更新してから、もう一度お試しください。何も失われません。以前のメッセージはそのまま残ります。',
+      'いまはここでグループチャットを開けません。この接続先のマシンでグループチャットが動いていないためです。そのマシンの Pandora を再起動または更新してから、もう一度お試しください。何も失われません。以前のメッセージはそのまま残ります。',
     groupsUnreachable:
-      'このグループチャットを開くための接続先のマシンに接続できませんでした。そのマシンで Hermes が動いていて、接続されていることを確認してから、もう一度お試しください。何も失われません。以前のメッセージはそのまま残ります。',
+      'このグループチャットを開くための接続先のマシンに接続できませんでした。そのマシンで Pandora が動いていて、接続されていることを確認してから、もう一度お試しください。何も失われません。以前のメッセージはそのまま残ります。',
     legacyRoom:
       'このグループチャットは Desktop 自身が動かしていたため、このマシンでは続けられません。同じエージェントで新しいグループを始めると、Desktop を閉じても動き続けます。以前のメッセージは新しいグループにコピーされません。',
     legacyRoomBlocked:
@@ -343,16 +343,16 @@ const ja: BotsWording = {
     peerTargetSetup:
       '{connection} は、まだほかのコンピューターのグループチャットにエージェントを参加させられません。{reason}',
     readTimedOut:
-      'Hermes が時間内に応答しませんでした。エージェントのコンピューターの応答を待っている可能性があります。「更新」を選んで再試行してください。',
+      'Pandora が時間内に応答しませんでした。エージェントのコンピューターの応答を待っている可能性があります。「更新」を選んで再試行してください。',
     reasonAgentBlocked: 'エージェントはブロックされています',
-    reasonGatewayRestarted: 'エージェントのマシンの Hermes が再起動しました',
+    reasonGatewayRestarted: 'エージェントのマシンの Pandora が再起動しました',
     reasonMemberUnavailable: 'エージェントを利用できません',
     reasonPrepareFailed: 'エージェントを起動できませんでした',
     reasonRuntimeOffline: 'エージェントはオフラインです',
     reasonSlotWait: '実行中のエージェントが多すぎます',
     reasonTargetBusy: 'エージェントは処理中です',
     reasonTargetScope: 'エージェントが認証情報にアクセスできませんでした',
-    sendRefused: 'Hermes がこのメッセージを拒否しました。編集してからもう一度送信してください。',
+    sendRefused: 'Pandora がこのメッセージを拒否しました。編集してからもう一度送信してください。',
     turnNoAnswer: 'エージェントが時間内に応答しませんでした'
   },
   cron: {
@@ -371,9 +371,9 @@ const ja: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `このデスクトップを閉じていても ${local ? 'このデバイス' : owner} で動作します。ほかのコンピューターのエージェントはテキストのみを受け取ります。`,
     ownerCannotSeatPeers: place =>
-      `${place} の Hermes は、まだほかのコンピューターのエージェントを参加させられません。そこで Hermes を更新し、ゲートウェイ（hermes gateway run）を実行してから、再試行してください。`,
+      `${place} の Pandora は、まだほかのコンピューターのエージェントを参加させられません。そこで Pandora を更新し、ゲートウェイ（hermes gateway run）を実行してから、再試行してください。`,
     peerGatewayChanged: place =>
-      `${place} は、このエージェントとは別の Hermes インストールで動作しています。再接続してから、再試行してください。`,
+      `${place} は、このエージェントとは別の Pandora インストールで動作しています。再接続してから、再試行してください。`,
     peerRouteMissing: '選択したエージェントのコンピューターが接続されていません。再接続してから、再試行してください。',
     pickBots: max => `2〜${max} 個のエージェントを選択してください。`,
     selectionElsewhere: connection =>
@@ -389,7 +389,7 @@ const ja: BotsWording = {
     emptySkillsHint: '「空のエージェントを作成」が選択されているため、同梱スキルはインストールされません。',
     freshProfile: '新規エージェント（同梱スキル）',
     fullConfigHint:
-      'すべての設定を使うには新しいバージョンの Hermes が必要です（Hermes を更新して再起動してください）。',
+      'すべての設定を使うには新しいバージョンの Pandora が必要です（Pandora を更新して再起動してください）。',
     gatewayDefault: 'マシンの既定値',
     inheritLaunch: '継承（起動エージェント）',
     inheritedModel: '起動時のエージェントから継承',
@@ -397,9 +397,9 @@ const ja: BotsWording = {
       '設定済みサーバーはメインエージェントからコピーされます。別のサーバーは「接続」または `hermes mcp add` から追加できます。',
     nameFirstHint:
       '先にエージェントに名前を付けてください。このタブを開くと下書きエージェントが作成されます（キャンセルすると破棄されます）。',
-    newerGateway: '機能カタログには新しいバージョンの Hermes が必要です（Hermes を更新して再起動してください）。',
+    newerGateway: '機能カタログには新しいバージョンの Pandora が必要です（Pandora を更新して再起動してください）。',
     noImageModel:
-      '画像モデルがありません。有効にした直後や Hermes 更新後の場合は、Ctrl+K →「Hermes を再起動」で Hermes を再起動してください。',
+      '画像モデルがありません。有効にした直後や Pandora 更新後の場合は、Ctrl+K →「Pandora を再起動」で Pandora を再起動してください。',
     remoteHint: target =>
       `エージェントは ${target} に作成され、接続先のエージェントとして一覧に表示されます。チャットはそのマシンに送られます。`,
     shareKeys: 'メインエージェントとキー・アカウントを共有',
@@ -427,7 +427,7 @@ const ja: BotsWording = {
     cannotJoinHere: 'これらのエージェントはここではグループチャットに参加できません：',
     nonePicked: 'まだエージェントが選ばれていません',
     unseatableHere:
-      'このマシンの Hermes はこのエージェントをグループチャットに参加させません — ここで提供されていないか、廃止中です',
+      'このマシンの Pandora はこのエージェントをグループチャットに参加させません — ここで提供されていないか、廃止中です',
     createDesc: max =>
       `エージェントを2〜${max}体選んでください。同じコンピューター上のメンバー情報は各エージェントを通じて同期されます。ほかのコンピューターのエージェントの参加情報は、このグループチャット内だけで保持されます。`,
     created: (group, count) => `エージェント${count}体で「${group}」を作成しました`,
@@ -470,7 +470,7 @@ const ja: BotsWording = {
     noMatchQuery: query => `「${query}」に一致するエージェントやグループチャットはありません`,
     noMatchQueryOn: (query, gateway) => `${gateway} に「${query}」に一致するエージェントやグループチャットはありません`,
     rosterUnavailable: reason =>
-      `名簿を取得できません: ${reason}。Hermes のバージョンが profiles.list に対応していない場合は、Hermes を更新して再起動してください。`,
+      `名簿を取得できません: ${reason}。Pandora のバージョンが profiles.list に対応していない場合は、Pandora を更新して再起動してください。`,
     search: 'エージェントとグループチャットを検索',
     searchPlaceholder: 'エージェントとグループチャットを検索…',
     showHidden: '非表示のエージェントを表示',
@@ -485,16 +485,16 @@ const ja: BotsWording = {
     imageSwitchBody: (current, target) =>
       `サンドボックスはまだ ${current} で動作しており、デスクトップがありません。${target} に切り替えると、エージェントが次にターミナルを使うときにコンテナが再作成されます。/root と /workspace のファイルはこのマシンに残り、コンテナ内にインストールしたパッケージは必要に応じて再インストールされます。`,
     installHint:
-      'Hermes を実行しているユーザーとしてマシン上で実行されます。sudo は Hermes 経由で一度だけ求められます。',
+      'Pandora を実行しているユーザーとしてマシン上で実行されます。sudo は Pandora 経由で一度だけ求められます。',
     managedNotIncludedBody:
-      'Hermes Cloud では、メモリが 8 GB 以上のエージェントに Screen が含まれます。これより小さいエージェントにはインストールできません。',
+      'Pandora Cloud では、メモリが 8 GB 以上のエージェントに Screen が含まれます。これより小さいエージェントにはインストールできません。',
     managedNotIncludedTitle: 'このエージェントには Screen が含まれていません',
     needsHttps:
       'エージェントの画面には安全な接続が必要です。表示するには、Webapp を HTTPS か 127.0.0.1 への SSH トンネル経由で開いてください。',
     noPackageManager: 'マシンに対応するパッケージマネージャー (apt, dnf, pacman) が見つかりません。',
     notInstalledBody: 'このエージェントに画面を与えるには、マシンに TigerVNC と Xfce コアが必要です。マシンで実行:',
-    openNeedsUpdate: 'エージェントの画面を開くには Hermes Desktop を更新してください。',
-    portalUnavailable: 'Screen を使うにはエージェントの Hermes を更新してください',
+    openNeedsUpdate: 'エージェントの画面を開くには Pandora Desktop を更新してください。',
+    portalUnavailable: 'Screen を使うにはエージェントの Pandora を更新してください',
     portalWatching: 'ライブ · エージェントが操作中',
     stoppedBody: 'このエージェントのデスクトップを起動すると、動作を見守り、必要なときに操作を引き継げます。',
     unsupportedBody:
@@ -533,13 +533,13 @@ const zh: BotsWording = {
     metadataLoadFailed: '无法加载智能体元数据',
     newChatWith: '与此智能体开新聊天',
     newTitle: '新建智能体',
-    openAnotherChatUnsupported: '请更新 Hermes Desktop 以打开另一个智能体聊天。',
+    openAnotherChatUnsupported: '请更新 Pandora Desktop 以打开另一个智能体聊天。',
     openBotChat: '打开智能体聊天',
     openBotChatInNewTab: '在新标签页中打开智能体聊天',
     openGateways: '打开机器',
-    openNeedsUpdateTitle: '这个智能体运行在较旧的 Hermes 上',
-    openUnreachableTitle: 'Hermes 无法连接到运行这个智能体的电脑',
-    remoteConnectionsUnsupported: '请更新 Hermes Desktop 以与其他连接上的智能体聊天。'
+    openNeedsUpdateTitle: '这个智能体运行在较旧的 Pandora 上',
+    openUnreachableTitle: 'Pandora 无法连接到运行这个智能体的电脑',
+    remoteConnectionsUnsupported: '请更新 Pandora Desktop 以与其他连接上的智能体聊天。'
   },
   canonical: {
     roomDisbanded: '群聊已删除',
@@ -548,22 +548,22 @@ const zh: BotsWording = {
     disbandStopPending: '此群聊中的智能体尚未全部确认已停止。请在全部确认后再次尝试删除群聊。如果群聊中为等待处理的回合提供了重试或丢弃操作，可以使用这些操作。',
     disbandMemberHomeUnknown: '群聊可能仍在运行，但其中一个智能体已不在运行群聊的电脑的配置中。请将该智能体重新加入 hosted_rooms.profiles，以便确认其已停止，然后再次尝试删除群聊。',
     disbandInProgress: '暂时无法删除群聊。请稍等片刻，检查群聊状态，然后根据需要再次尝试删除。',
-    disbandRevokeUnsupported: '群聊中的工作已停止。某位成员无法撤销其对此群聊的访问权限。请在该成员所在的电脑上更新 Hermes，然后再次尝试删除群聊。',
-    disbandServiceRequired: '必须在运行此群聊的电脑上启动 Hermes，才能停止智能体并撤销其访问权限。请在那台电脑上启动或重新连接 Hermes，然后再次尝试删除群聊。',
+    disbandRevokeUnsupported: '群聊中的工作已停止。某位成员无法撤销其对此群聊的访问权限。请在该成员所在的电脑上更新 Pandora，然后再次尝试删除群聊。',
+    disbandServiceRequired: '必须在运行此群聊的电脑上启动 Pandora，才能停止智能体并撤销其访问权限。请在那台电脑上启动或重新连接 Pandora，然后再次尝试删除群聊。',
     peerStartWithoutKept: '已创建新群聊，原群聊已保留。{reason} 准备好后可删除原群聊。',
     createDuplicateMember: '在此机器上托管的群聊中的智能体需要使用不同的身份和名称标识；@all 和 @everyone 为保留名称。',
-    createEnded: 'Hermes 拒绝了此群聊，它可能已在其他地方被更改或移除。请重试以新建一个。',
+    createEnded: 'Pandora 拒绝了此群聊，它可能已在其他地方被更改或移除。请重试以新建一个。',
     createGroupSize: '在此机器上托管的群聊需要 2 到 6 个智能体。',
     createOtherConnection: '在此机器上托管的群聊只能加入此连接上的智能体。',
-    createRefused: 'Hermes 无法创建此群聊。',
-    createUncertain: 'Hermes 没有响应，此群聊可能已经创建。请重试以打开它，不会重复创建。',
+    createRefused: 'Pandora 无法创建此群聊。',
+    createUncertain: 'Pandora 没有响应，此群聊可能已经创建。请重试以打开它，不会重复创建。',
     discardWarning:
       '可能已经产生了更改，丢弃不会撤销这些更改。对于其他电脑上的智能体，丢弃会等待该电脑确认回合已停止或从未开始。',
-    driverUnavailable: '此群聊暂不可用。请更新运行它的机器上的 Hermes，或重新连接该机器。',
+    driverUnavailable: '此群聊暂不可用。请更新运行它的机器上的 Pandora，或重新连接该机器。',
     groupDriverStopped:
-      '暂时无法在此打开群聊：此连接的机器上没有运行群聊。请在那台机器上重启或更新 Hermes，然后再试一次。不会丢失任何内容：之前的消息仍保留在原处。',
+      '暂时无法在此打开群聊：此连接的机器上没有运行群聊。请在那台机器上重启或更新 Pandora，然后再试一次。不会丢失任何内容：之前的消息仍保留在原处。',
     groupsUnreachable:
-      '无法连接到此连接的机器来打开这个群聊。请确认那台机器上的 Hermes 正在运行且你已连接，然后再试一次。不会丢失任何内容：之前的消息仍保留在原处。',
+      '无法连接到此连接的机器来打开这个群聊。请确认那台机器上的 Pandora 正在运行且你已连接，然后再试一次。不会丢失任何内容：之前的消息仍保留在原处。',
     legacyRoom:
       '这个群聊由 Desktop 自己运行，因此无法在此机器上继续。用相同的智能体开始一个新群组：关闭 Desktop 后它仍会继续工作。之前的消息不会复制到新群组。',
     legacyRoomBlocked:
@@ -577,16 +577,16 @@ const zh: BotsWording = {
       '将用其他智能体创建新群聊。只有它们全部加入，且原群聊所有成员确认停止并撤销访问权限后，原群聊才会结束。任一步骤失败都会保留两个群聊。之前的消息不会复制。 创建后再次使用此操作会创建另一个群聊。',
     peerStartWithoutRetry: '请在新群聊中对这些智能体使用“重试”。',
     peerTargetSetup: '{connection} 目前还无法让智能体加入其他电脑上的群聊。{reason}',
-    readTimedOut: 'Hermes 未及时响应。它可能正在等待某个智能体的电脑响应。请选择“刷新”重试。',
+    readTimedOut: 'Pandora 未及时响应。它可能正在等待某个智能体的电脑响应。请选择“刷新”重试。',
     reasonAgentBlocked: '智能体已被阻止运行',
-    reasonGatewayRestarted: '智能体所在机器上的 Hermes 已重启',
+    reasonGatewayRestarted: '智能体所在机器上的 Pandora 已重启',
     reasonMemberUnavailable: '智能体不可用',
     reasonPrepareFailed: '无法启动智能体',
     reasonRuntimeOffline: '智能体已离线',
     reasonSlotWait: '运行中的智能体过多',
     reasonTargetBusy: '智能体正忙',
     reasonTargetScope: '智能体无法访问其凭据',
-    sendRefused: 'Hermes 拒绝了这条消息。请编辑后重新发送。',
+    sendRefused: 'Pandora 拒绝了这条消息。请编辑后重新发送。',
     turnNoAnswer: '智能体未及时响应'
   },
   cron: {
@@ -605,8 +605,8 @@ const zh: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `在 ${local ? '此设备' : owner} 上运行，即使此桌面端已关闭。其他电脑上的智能体仅接收文本。`,
     ownerCannotSeatPeers: place =>
-      `${place} 上的 Hermes 暂时无法让其他电脑上的智能体加入。请在那里更新 Hermes 并运行其网关（hermes gateway run），然后重试。`,
-    peerGatewayChanged: place => `${place} 现在运行的 Hermes 安装与此智能体来源的不同。请重新连接，然后重试。`,
+      `${place} 上的 Pandora 暂时无法让其他电脑上的智能体加入。请在那里更新 Pandora 并运行其网关（hermes gateway run），然后重试。`,
+    peerGatewayChanged: place => `${place} 现在运行的 Pandora 安装与此智能体来源的不同。请重新连接，然后重试。`,
     peerRouteMissing: '所选智能体的电脑未连接。请重新连接，然后重试。',
     pickBots: max => `选择 2–${max} 个智能体。`,
     selectionElsewhere: connection =>
@@ -619,15 +619,15 @@ const zh: BotsWording = {
     created: name => `已添加“${name}”`,
     createdOn: (name, target) => `已在 ${target} 上添加“${name}”`,
     freshProfile: '新智能体（内置技能）',
-    fullConfigHint: '完整配置需要更新版本的 Hermes（请更新 Hermes，然后重启 Hermes）。',
+    fullConfigHint: '完整配置需要更新版本的 Pandora（请更新 Pandora，然后重启 Pandora）。',
     gatewayDefault: '机器默认值',
     inheritLaunch: '继承（启动智能体）',
     inheritedModel: '继承启动时的智能体',
     mcpHint:
       '已配置的服务器从主智能体复制。可在“连接”页面或通过 `hermes mcp add` 添加其他服务器。',
     nameFirstHint: '请先为智能体命名，打开此标签页时将创建草稿智能体（取消时会丢弃）。',
-    newerGateway: '能力目录需要更新版本的 Hermes（请更新 Hermes，然后重启 Hermes）。',
-    noImageModel: '没有可用的图像模型。如果刚启用模型或更新了 Hermes，请重启 Hermes：Ctrl+K →“重启 Hermes”。',
+    newerGateway: '能力目录需要更新版本的 Pandora（请更新 Pandora，然后重启 Pandora）。',
+    noImageModel: '没有可用的图像模型。如果刚启用模型或更新了 Pandora，请重启 Pandora：Ctrl+K →“重启 Pandora”。',
     remoteHint: target => `智能体将在 ${target} 上创建，并作为连接智能体显示在名册中。聊天将路由到该机器。`,
     shareKeys: '与主智能体共享密钥和账户',
     shareKeysHint:
@@ -653,7 +653,7 @@ const zh: BotsWording = {
     noSeatableBots: '这里还没有可加入群聊的智能体：',
     cannotJoinHere: '这些智能体无法在此加入群聊：',
     nonePicked: '尚未选择智能体',
-    unseatableHere: '这台机器上的 Hermes 不会让它加入群聊——它不在此处提供，或正在停用',
+    unseatableHere: '这台机器上的 Pandora 不会让它加入群聊——它不在此处提供，或正在停用',
     createDesc: max =>
       `选择 2–${max} 个智能体。本机成员关系通过各智能体同步；其他电脑上智能体的成员关系仅保存在此群聊中。`,
     created: (group, count) => `已创建“${group}”，包含 ${count} 个智能体`,
@@ -690,7 +690,7 @@ const zh: BotsWording = {
     noMatchFiltersOn: gateway => `${gateway} 上没有智能体或群聊匹配这些筛选条件`,
     noMatchQuery: query => `没有智能体或群聊匹配“${query}”`,
     noMatchQueryOn: (query, gateway) => `${gateway} 上没有智能体或群聊匹配“${query}”`,
-    rosterUnavailable: reason => `无法获取名单：${reason}。如果 Hermes 版本不支持 profiles.list，请更新并重启 Hermes。`,
+    rosterUnavailable: reason => `无法获取名单：${reason}。如果 Pandora 版本不支持 profiles.list，请更新并重启 Pandora。`,
     search: '搜索智能体和群聊',
     searchPlaceholder: '搜索智能体和群聊…',
     showHidden: '显示已隐藏的智能体',
@@ -703,14 +703,14 @@ const zh: BotsWording = {
     autoOpenMenu: '智能体使用屏幕时自动打开',
     imageSwitchBody: (current, target) =>
       `沙箱仍在运行 ${current}，其中没有桌面。切换到 ${target} 后，智能体下次使用终端时会重建容器：/root 和 /workspace 中的文件保留在本机，容器内安装的软件包会按需重新安装。`,
-    installHint: '在机器上以运行 Hermes 的用户身份执行；sudo 只会通过 Hermes 询问一次。',
-    managedNotIncludedBody: 'Hermes Cloud 为内存 8 GB 及以上的智能体提供屏幕，较小的智能体无法安装。',
+    installHint: '在机器上以运行 Pandora 的用户身份执行；sudo 只会通过 Pandora 询问一次。',
+    managedNotIncludedBody: 'Pandora Cloud 为内存 8 GB 及以上的智能体提供屏幕，较小的智能体无法安装。',
     managedNotIncludedTitle: '此智能体不包含屏幕',
     needsHttps: '智能体屏幕需要安全连接。请通过 HTTPS 或到 127.0.0.1 的 SSH 隧道打开 Webapp 后查看。',
     noPackageManager: '机器上未找到受支持的包管理器（apt、dnf、pacman）。',
     notInstalledBody: '机器需要 TigerVNC 和 Xfce 核心组件才能为此智能体提供屏幕。在机器上运行:',
-    openNeedsUpdate: '更新 Hermes Desktop 以打开智能体屏幕。',
-    portalUnavailable: '更新智能体的 Hermes 以使用屏幕',
+    openNeedsUpdate: '更新 Pandora Desktop 以打开智能体屏幕。',
+    portalUnavailable: '更新智能体的 Pandora 以使用屏幕',
     portalWatching: '直播 · 智能体控制中',
     stoppedBody: '启动此智能体的桌面，观看它的操作，并在需要时接管。',
     unsupportedBody: '智能体屏幕在 Linux 机器上运行。此智能体使用机器自身的显示器。',
@@ -745,13 +745,13 @@ const zhHant: BotsWording = {
     metadataLoadFailed: '無法載入智慧體中繼資料',
     newChatWith: '與此智慧體開新聊天',
     newTitle: '新增智慧體',
-    openAnotherChatUnsupported: '請更新 Hermes Desktop 以開啟另一個智慧體聊天。',
+    openAnotherChatUnsupported: '請更新 Pandora Desktop 以開啟另一個智慧體聊天。',
     openBotChat: '開啟智慧體聊天',
     openBotChatInNewTab: '在新分頁中開啟智慧體聊天',
     openGateways: '開啟機器',
-    openNeedsUpdateTitle: '這個智慧體運行在較舊的 Hermes 上',
-    openUnreachableTitle: 'Hermes 無法連線到運行這個智慧體的電腦',
-    remoteConnectionsUnsupported: '請更新 Hermes Desktop 以與其他連線上的智慧體聊天。'
+    openNeedsUpdateTitle: '這個智慧體運行在較舊的 Pandora 上',
+    openUnreachableTitle: 'Pandora 無法連線到運行這個智慧體的電腦',
+    remoteConnectionsUnsupported: '請更新 Pandora Desktop 以與其他連線上的智慧體聊天。'
   },
   canonical: {
     roomDisbanded: '群組聊天已刪除',
@@ -761,22 +761,22 @@ const zhHant: BotsWording = {
     disbandMemberHomeUnknown:
       '群組聊天可能仍在執行，但其中一個智慧體已不在執行群組聊天的電腦的設定中。請將該智慧體重新加入 hosted_rooms.profiles，以便確認其已停止，然後再次嘗試刪除群組聊天。',
     disbandInProgress: '暫時無法刪除群組聊天。請稍候片刻，檢查群組聊天狀態，再視需要再次嘗試刪除。',
-    disbandRevokeUnsupported: '群組聊天中的工作已停止。某位成員無法撤銷其對此群組聊天的存取權。請在該成員所在的電腦上更新 Hermes，然後再次嘗試刪除群組聊天。',
-    disbandServiceRequired: '必須在執行此群組聊天的電腦上啟動 Hermes，才能停止智慧體並撤銷其存取權。請在那台電腦上啟動或重新連線至 Hermes，再次嘗試刪除群組聊天。',
+    disbandRevokeUnsupported: '群組聊天中的工作已停止。某位成員無法撤銷其對此群組聊天的存取權。請在該成員所在的電腦上更新 Pandora，然後再次嘗試刪除群組聊天。',
+    disbandServiceRequired: '必須在執行此群組聊天的電腦上啟動 Pandora，才能停止智慧體並撤銷其存取權。請在那台電腦上啟動或重新連線至 Pandora，再次嘗試刪除群組聊天。',
     peerStartWithoutKept: '已建立新的群組聊天，原有的群組聊天也已保留。{reason} 準備好後可刪除原有的群組聊天。',
     createDuplicateMember: '在此機器上託管的群組聊天中的智慧體需要使用不同的身分和代稱；@all 與 @everyone 為保留名稱。',
-    createEnded: 'Hermes 拒絕了此群組聊天，它可能已在其他地方被變更或移除。請再試一次以建立新的群組聊天。',
+    createEnded: 'Pandora 拒絕了此群組聊天，它可能已在其他地方被變更或移除。請再試一次以建立新的群組聊天。',
     createGroupSize: '在此機器上託管的群組聊天需要 2 到 6 個智慧體。',
     createOtherConnection: '在此機器上託管的群組聊天只能加入此連線上的智慧體。',
-    createRefused: 'Hermes 無法建立此群組聊天。',
-    createUncertain: 'Hermes 沒有回應，此群組聊天可能已經建立。請再試一次以開啟它，不會重複建立。',
+    createRefused: 'Pandora 無法建立此群組聊天。',
+    createUncertain: 'Pandora 沒有回應，此群組聊天可能已經建立。請再試一次以開啟它，不會重複建立。',
     discardWarning:
       '可能已經產生了變更，捨棄不會復原這些變更。對於其他電腦上的智慧體，捨棄會等待該電腦確認回合已停止或從未開始。',
-    driverUnavailable: '此群組聊天目前無法使用。請更新執行它的機器上的 Hermes，或重新連線至該機器。',
+    driverUnavailable: '此群組聊天目前無法使用。請更新執行它的機器上的 Pandora，或重新連線至該機器。',
     groupDriverStopped:
-      '暫時無法在此開啟群組聊天：此連線的機器上沒有執行群組聊天。請在那台機器上重新啟動或更新 Hermes，然後再試一次。不會遺失任何內容：先前的訊息仍保留在原處。',
+      '暫時無法在此開啟群組聊天：此連線的機器上沒有執行群組聊天。請在那台機器上重新啟動或更新 Pandora，然後再試一次。不會遺失任何內容：先前的訊息仍保留在原處。',
     groupsUnreachable:
-      '無法連上此連線的機器來開啟這個群組聊天。請確認那台機器上的 Hermes 正在執行且你已連線，然後再試一次。不會遺失任何內容：先前的訊息仍保留在原處。',
+      '無法連上此連線的機器來開啟這個群組聊天。請確認那台機器上的 Pandora 正在執行且你已連線，然後再試一次。不會遺失任何內容：先前的訊息仍保留在原處。',
     legacyRoom:
       '這個群組聊天由 Desktop 自行執行，因此無法在此機器上繼續。用相同的智慧體開始新群組：關閉 Desktop 後它仍會繼續運作。先前的訊息不會複製到新群組。',
     legacyRoomBlocked:
@@ -790,16 +790,16 @@ const zhHant: BotsWording = {
       '將用其他智慧體建立新的群組聊天。只有它們全部加入，且原有群組聊天的所有成員確認停止並撤銷存取權後，原有聊天才會結束。任一步驟失敗都會保留兩個群組聊天。先前的訊息不會複製。 建立後再次使用此操作會建立另一個群組聊天。',
     peerStartWithoutRetry: '請在新的群組聊天中對這些智慧體使用「重試」。',
     peerTargetSetup: '{connection} 目前還無法讓智慧體加入其他電腦上的群組聊天。{reason}',
-    readTimedOut: 'Hermes 未及時回應。它可能正在等待某個智慧體的電腦回應。請選擇「重新整理」重試。',
+    readTimedOut: 'Pandora 未及時回應。它可能正在等待某個智慧體的電腦回應。請選擇「重新整理」重試。',
     reasonAgentBlocked: '智慧體已被阻止執行',
-    reasonGatewayRestarted: '智慧體所在機器上的 Hermes 已重新啟動',
+    reasonGatewayRestarted: '智慧體所在機器上的 Pandora 已重新啟動',
     reasonMemberUnavailable: '智慧體無法使用',
     reasonPrepareFailed: '無法啟動智慧體',
     reasonRuntimeOffline: '智慧體已離線',
     reasonSlotWait: '執行中的智慧體過多',
     reasonTargetBusy: '智慧體正忙',
     reasonTargetScope: '智慧體無法存取其憑證',
-    sendRefused: 'Hermes 拒絕了這則訊息。請編輯後再傳送。',
+    sendRefused: 'Pandora 拒絕了這則訊息。請編輯後再傳送。',
     turnNoAnswer: '智慧體未及時回應'
   },
   cron: {
@@ -818,8 +818,8 @@ const zhHant: BotsWording = {
     gatewayPeer: (owner, local = false) =>
       `在 ${local ? '此裝置' : owner} 上執行，即使此桌面端已關閉。其他電腦上的智慧體僅接收文字。`,
     ownerCannotSeatPeers: place =>
-      `${place} 上的 Hermes 暫時無法讓其他電腦上的智慧體加入。請在那裡更新 Hermes 並執行其閘道（hermes gateway run），然後再試一次。`,
-    peerGatewayChanged: place => `${place} 現在執行的 Hermes 安裝與此智慧體來源的不同。請重新連線，然後再試一次。`,
+      `${place} 上的 Pandora 暫時無法讓其他電腦上的智慧體加入。請在那裡更新 Pandora 並執行其閘道（hermes gateway run），然後再試一次。`,
+    peerGatewayChanged: place => `${place} 現在執行的 Pandora 安裝與此智慧體來源的不同。請重新連線，然後再試一次。`,
     peerRouteMissing: '所選智慧體的電腦未連線。請重新連線，然後再試一次。',
     pickBots: max => `選擇 2–${max} 個智慧體。`,
     selectionElsewhere: connection =>
@@ -833,7 +833,7 @@ const zhHant: BotsWording = {
     createdOn: (name, target) => `已在 ${target} 上新增「${name}」`,
     editSoul: 'SOUL.md（人格 + 智慧體訊息協定）',
     freshProfile: '新智慧體（內建技能）',
-    fullConfigHint: '完整設定需要更新版本的 Hermes（請更新 Hermes，然後重新啟動 Hermes）。',
+    fullConfigHint: '完整設定需要更新版本的 Pandora（請更新 Pandora，然後重新啟動 Pandora）。',
     gatewayDefault: '機器預設值',
     inheritLaunch: '繼承（啟動智慧體）',
     inheritedModel: '繼承啟動時的智慧體',
@@ -843,8 +843,8 @@ const zhHant: BotsWording = {
     nameTaken: name => `名為「${name}」的智慧體已存在。`,
     nameTakenOn: (name, target) => `${target} 上已存在名為「${name}」的智慧體。`,
     newDescription: '擁有獨立記憶、技能和聊天的具名隊友，可以與你的其他智慧體互傳訊息。',
-    newerGateway: '功能目錄需要更新版本的 Hermes（請更新 Hermes，然後重新啟動 Hermes）。',
-    noImageModel: '沒有可用的影像模型。如果剛啟用模型或更新了 Hermes，請重新啟動 Hermes：Ctrl+K →「重新啟動 Hermes」。',
+    newerGateway: '功能目錄需要更新版本的 Pandora（請更新 Pandora，然後重新啟動 Pandora）。',
+    noImageModel: '沒有可用的影像模型。如果剛啟用模型或更新了 Pandora，請重新啟動 Pandora：Ctrl+K →「重新啟動 Pandora」。',
     remoteHint: target => `智慧體將在 ${target} 上建立，並作為連線智慧體顯示在名冊中。聊天將路由到該機器。`,
     shareKeys: '與主要智慧體共用金鑰和帳戶',
     shareKeysHint:
@@ -870,7 +870,7 @@ const zhHant: BotsWording = {
     noSeatableBots: '這裡還沒有可加入群組聊天的智慧體：',
     cannotJoinHere: '這些智慧體無法在此加入群組聊天：',
     nonePicked: '尚未選擇智慧體',
-    unseatableHere: '這台機器上的 Hermes 不會讓它加入群組聊天——它不在此處提供，或正在停用',
+    unseatableHere: '這台機器上的 Pandora 不會讓它加入群組聊天——它不在此處提供，或正在停用',
     createDesc: max =>
       `選擇 2–${max} 個智慧體。本機成員關係透過各智慧體同步；其他電腦上智慧體的成員關係僅保存在此群組聊天中。`,
     created: (group, count) => `已建立「${group}」，包含 ${count} 個智慧體`,
@@ -910,7 +910,7 @@ const zhHant: BotsWording = {
     noMatchQuery: query => `沒有智慧體或群組聊天符合「${query}」`,
     noMatchQueryOn: (query, gateway) => `${gateway} 上沒有智慧體或群組聊天符合「${query}」`,
     rosterUnavailable: reason =>
-      `無法取得名單：${reason}。如果 Hermes 版本不支援 profiles.list，請更新並重新啟動 Hermes。`,
+      `無法取得名單：${reason}。如果 Pandora 版本不支援 profiles.list，請更新並重新啟動 Pandora。`,
     search: '搜尋智慧體和群組聊天',
     searchPlaceholder: '搜尋智慧體和群組聊天…',
     showHidden: '顯示已隱藏的智慧體',
@@ -923,14 +923,14 @@ const zhHant: BotsWording = {
     autoOpenMenu: '智慧體使用螢幕時自動開啟',
     imageSwitchBody: (current, target) =>
       `沙箱仍在執行 ${current}，其中沒有桌面。切換到 ${target} 後，智慧體下次使用終端時會重建容器：/root 和 /workspace 中的檔案保留在本機，容器內安裝的套件會按需重新安裝。`,
-    installHint: '在機器上以執行 Hermes 的使用者身分執行；sudo 只會透過 Hermes 詢問一次。',
-    managedNotIncludedBody: 'Hermes Cloud 為記憶體 8 GB 以上的智慧體提供螢幕，較小的智慧體無法安裝。',
+    installHint: '在機器上以執行 Pandora 的使用者身分執行；sudo 只會透過 Pandora 詢問一次。',
+    managedNotIncludedBody: 'Pandora Cloud 為記憶體 8 GB 以上的智慧體提供螢幕，較小的智慧體無法安裝。',
     managedNotIncludedTitle: '此智慧體不包含螢幕',
     needsHttps: '智慧體螢幕需要安全連線。請透過 HTTPS 或到 127.0.0.1 的 SSH 通道開啟 Webapp 後檢視。',
     noPackageManager: '機器上找不到受支援的套件管理器（apt、dnf、pacman）。',
     notInstalledBody: '機器需要 TigerVNC 與 Xfce 核心元件才能為此智慧體提供螢幕。在機器上執行:',
-    openNeedsUpdate: '更新 Hermes Desktop 以開啟智慧體螢幕。',
-    portalUnavailable: '更新智慧體的 Hermes 以使用螢幕',
+    openNeedsUpdate: '更新 Pandora Desktop 以開啟智慧體螢幕。',
+    portalUnavailable: '更新智慧體的 Pandora 以使用螢幕',
     portalWatching: '直播 · 智慧體控制中',
     stoppedBody: '啟動此智慧體的桌面，觀看它的操作，並在需要時接手。',
     unsupportedBody: '智慧體螢幕在 Linux 機器上執行。此智慧體使用機器自身的顯示器。',
@@ -968,30 +968,30 @@ const ar: BotsWording = {
     disbandInProgress:
       'تعذّر حذف محادثة المجموعة حتى الآن. انتظر قليلًا وتحقّق منها، ثم حاول حذفها مجددًا إذا لزم الأمر.',
     disbandRevokeUnsupported:
-      'توقف العمل فيها. لا يستطيع أحد الأعضاء إلغاء وصوله إلى محادثة المجموعة هذه. حدّث Hermes على جهاز ذلك العضو، ثم حاول حذف محادثة المجموعة مجددًا.',
+      'توقف العمل فيها. لا يستطيع أحد الأعضاء إلغاء وصوله إلى محادثة المجموعة هذه. حدّث Pandora على جهاز ذلك العضو، ثم حاول حذف محادثة المجموعة مجددًا.',
     disbandServiceRequired:
-      'يجب تشغيل Hermes على الجهاز الذي يشغّل محادثة المجموعة هذه لإيقاف وكلائها وإلغاء وصولها. شغّل Hermes هناك أو أعد الاتصال به، ثم حاول حذف محادثة المجموعة مجددًا.',
+      'يجب تشغيل Pandora على الجهاز الذي يشغّل محادثة المجموعة هذه لإيقاف وكلائها وإلغاء وصولها. شغّل Pandora هناك أو أعد الاتصال به، ثم حاول حذف محادثة المجموعة مجددًا.',
     peerStartWithoutKept:
       'تم إنشاء محادثة المجموعة الجديدة والاحتفاظ بمحادثة المجموعة الأصلية. {reason} يمكنك حذف محادثة المجموعة الأصلية عندما تكون مستعدًا.',
     composerPlaceholder: 'راسل المجموعة — اذكر @وكيلًا لتكليفه',
     createDuplicateMember:
       'تحتاج محادثة المجموعة المستضافة على هذا الجهاز إلى وكلاء مختلفين بمعرّفات فريدة؛ ‎@all و‎@everyone محجوزان.',
     createEnded:
-      'رفض Hermes محادثة المجموعة هذه، فربما تم تغييرها أو إزالتها في مكان آخر. أعد المحاولة لبدء محادثة جديدة.',
+      'رفض Pandora محادثة المجموعة هذه، فربما تم تغييرها أو إزالتها في مكان آخر. أعد المحاولة لبدء محادثة جديدة.',
     createGroupSize: 'تحتاج محادثة المجموعة المستضافة على هذا الجهاز إلى ما بين اثنين وستة وكلاء.',
     createOtherConnection:
       'لا يمكن لمحادثة المجموعة المستضافة على هذا الجهاز أن تضم إلا الوكلاء الموجودة على هذا الاتصال.',
-    createRefused: 'تعذّر على Hermes إنشاء محادثة المجموعة هذه.',
+    createRefused: 'تعذّر على Pandora إنشاء محادثة المجموعة هذه.',
     createUncertain:
-      'لم يستجب Hermes، لذا ربما تكون محادثة المجموعة هذه قد أُنشئت بالفعل. أعد المحاولة لفتحها، ولن تُنشأ مرتين.',
+      'لم يستجب Pandora، لذا ربما تكون محادثة المجموعة هذه قد أُنشئت بالفعل. أعد المحاولة لفتحها، ولن تُنشأ مرتين.',
     discardWarning:
       'ربما حدثت تغييرات بالفعل. لن يؤدي تجاهل الدور إلى التراجع عنها. بالنسبة لوكيل على جهاز آخر، ينتظر التجاهل تأكيد ذلك الجهاز أن الدور توقف أو لم يبدأ أصلًا.',
     driverUnavailable:
-      'محادثة المجموعة هذه غير متاحة. حدّث Hermes على الجهاز الذي يستضيفها أو أعد الاتصال بذلك الجهاز.',
+      'محادثة المجموعة هذه غير متاحة. حدّث Pandora على الجهاز الذي يستضيفها أو أعد الاتصال بذلك الجهاز.',
     groupDriverStopped:
-      'لا يمكن فتح محادثات المجموعات هنا الآن: محادثات المجموعات لا تعمل على الجهاز المرتبط بهذا الاتصال. أعد تشغيل Hermes على ذلك الجهاز أو حدّثه، ثم حاول مرة أخرى. لن يضيع شيء: تبقى الرسائل السابقة في مكانها.',
+      'لا يمكن فتح محادثات المجموعات هنا الآن: محادثات المجموعات لا تعمل على الجهاز المرتبط بهذا الاتصال. أعد تشغيل Pandora على ذلك الجهاز أو حدّثه، ثم حاول مرة أخرى. لن يضيع شيء: تبقى الرسائل السابقة في مكانها.',
     groupsUnreachable:
-      'تعذّر الوصول إلى الجهاز المرتبط بهذا الاتصال لفتح محادثة المجموعة هذه. تأكد من أن Hermes يعمل هناك وأنك متصل، ثم حاول مرة أخرى. لن يضيع شيء: تبقى الرسائل السابقة في مكانها.',
+      'تعذّر الوصول إلى الجهاز المرتبط بهذا الاتصال لفتح محادثة المجموعة هذه. تأكد من أن Pandora يعمل هناك وأنك متصل، ثم حاول مرة أخرى. لن يضيع شيء: تبقى الرسائل السابقة في مكانها.',
     legacyRoom:
       'شغّل Desktop محادثة المجموعة هذه بنفسه، لذا لا يمكنها المتابعة على هذا الجهاز. ابدأ مجموعة جديدة بالوكلاء نفسها: ستستمر في العمل عند إغلاق Desktop. لن تُنسخ الرسائل السابقة إليها.',
     legacyRoomBlocked:
@@ -1005,25 +1005,25 @@ const ar: BotsWording = {
       'تبدأ دردشة جماعية جديدة بالوكلاء الأخرى. لا تنتهي الأصلية إلا بعد انضمامها جميعًا وتأكيد إيقاف كل عضو أصلي وإلغاء وصوله. إذا فشلت أي خطوة، تبقى الدردشتان. لن تُنسخ الرسائل السابقة. استخدام هذا الإجراء مجددًا بعد الإنشاء ينشئ دردشة جماعية أخرى.',
     peerStartWithoutRetry: 'استخدم إعادة المحاولة لهذه الوكلاء في محادثة المجموعة الجديدة.',
     peerTargetSetup: 'لا يستطيع {connection} بعد استضافة وكيل لمحادثة مجموعة على جهاز آخر. {reason}',
-    readTimedOut: 'لم يستجب Hermes في الوقت المحدد. ربما ينتظر استجابة جهاز أحد الوكلاء. اختر «تحديث» لإعادة المحاولة.',
+    readTimedOut: 'لم يستجب Pandora في الوقت المحدد. ربما ينتظر استجابة جهاز أحد الوكلاء. اختر «تحديث» لإعادة المحاولة.',
     reasonAgentBlocked: 'الوكيل محظور',
-    reasonGatewayRestarted: 'أُعيد تشغيل Hermes على جهاز الوكيل',
+    reasonGatewayRestarted: 'أُعيد تشغيل Pandora على جهاز الوكيل',
     reasonMemberUnavailable: 'الوكيل غير متاح',
     reasonPrepareFailed: 'تعذّر بدء الوكلاء',
     reasonRuntimeOffline: 'الوكيل غير متصل',
     reasonSlotWait: 'هناك وكلاء كثيرة قيد التشغيل',
     reasonTargetBusy: 'الوكيل مشغول',
     reasonTargetScope: 'تعذّر على الوكيل الوصول إلى بيانات اعتماده',
-    sendRefused: 'رفض Hermes هذه الرسالة. عدّلها ثم أرسلها مرة أخرى.',
+    sendRefused: 'رفض Pandora هذه الرسالة. عدّلها ثم أرسلها مرة أخرى.',
     turnNoAnswer: 'لم يستجب الوكيل في الوقت المناسب'
   },
   crossGateway: {
     gatewayPeer: (owner, local = false) =>
       `تعمل على ${local ? 'هذا الجهاز' : owner} حتى عند إغلاق سطح المكتب هذا. تقبل الوكلاء على الأجهزة الأخرى النص فقط.`,
     ownerCannotSeatPeers: place =>
-      `لا يستطيع Hermes على ${place} بعدُ ضمّ وكلاء من أجهزة أخرى. حدّث Hermes هناك وشغّل بوابته (hermes gateway run)، ثم أعد المحاولة.`,
+      `لا يستطيع Pandora على ${place} بعدُ ضمّ وكلاء من أجهزة أخرى. حدّث Pandora هناك وشغّل بوابته (hermes gateway run)، ثم أعد المحاولة.`,
     peerGatewayChanged: place =>
-      `يعمل ${place} الآن بتثبيت Hermes مختلف عن الذي جاء منه هذا الوكيل. أعد الاتصال به، ثم أعد المحاولة.`,
+      `يعمل ${place} الآن بتثبيت Pandora مختلف عن الذي جاء منه هذا الوكيل. أعد الاتصال به، ثم أعد المحاولة.`,
     peerRouteMissing: 'جهاز أحد الوكلاء المحددة غير متصل. أعد الاتصال به، ثم أعد المحاولة.',
     selectionElsewhere: connection =>
       `كل هذه الوكلاء موجودة على ${connection}. أضف وكيلًا من هذا الاتصال، أو انتقل إلى ${connection} لبدء مجموعة من وكلاءه.`
@@ -1054,7 +1054,7 @@ const ar: BotsWording = {
     noSeatableBots: 'لا يمكن لأي من وكلائك الانضمام إلى محادثة مجموعة هنا بعد:',
     cannotJoinHere: 'لا يمكن لهؤلاء الوكلاء الانضمام إلى محادثة مجموعة هنا:',
     nonePicked: 'لم يتم اختيار أي وكيل بعد',
-    unseatableHere: 'لا يضمّه Hermes على هذا الجهاز إلى محادثات المجموعات — فهو غير مُقدَّم هنا أو قيد الإيقاف',
+    unseatableHere: 'لا يضمّه Pandora على هذا الجهاز إلى محادثات المجموعات — فهو غير مُقدَّم هنا أو قيد الإيقاف',
     createDesc: max =>
       `اختر ما بين وكيلين و${arabicAgents(max, 'وكيلين')}. تُزامَن العضويات المحلية عبر كل وكيل؛ أما عضوية الوكلاء على أجهزة أخرى فتُحفظ في محادثة المجموعة هذه فقط.`,
     created: (group, count) => `أُنشئت «${group}». عدد الوكلاء: ${count}`,
@@ -1096,7 +1096,7 @@ const ar: BotsWording = {
     noMatchQuery: query => `لا توجد وكلاء أو محادثات مجموعات تطابق «${query}»`,
     noMatchQueryOn: (query, gateway) => `لا توجد وكلاء أو محادثات مجموعات تطابق «${query}» على ${gateway}`,
     rosterUnavailable: reason =>
-      `القائمة غير متاحة: ${reason}. إذا كان إصدار Hermes لا يدعم profiles.list، فحدّث Hermes وأعد تشغيله.`,
+      `القائمة غير متاحة: ${reason}. إذا كان إصدار Pandora لا يدعم profiles.list، فحدّث Pandora وأعد تشغيله.`,
     search: 'البحث عن وكلاء ومحادثات مجموعات',
     searchPlaceholder: 'ابحث عن وكلاء ومحادثات مجموعات…',
     showHidden: 'إظهار الوكلاء المخفية',
@@ -1140,29 +1140,29 @@ const ru: BotsWording = {
     disbandInProgress:
       'Пока не удалось удалить групповой чат. Немного подождите, проверьте групповой чат и при необходимости повторите удаление.',
     disbandRevokeUnsupported:
-      'Работа в нём остановлена. Один из участников не может отозвать свой доступ к этому групповому чату. Обновите Hermes на компьютере этого участника и попробуйте удалить групповой чат снова.',
+      'Работа в нём остановлена. Один из участников не может отозвать свой доступ к этому групповому чату. Обновите Pandora на компьютере этого участника и попробуйте удалить групповой чат снова.',
     disbandServiceRequired:
-      'Чтобы остановить агентов и отозвать их доступ, Hermes должен работать на компьютере, который ведёт этот групповой чат. Запустите Hermes там или восстановите подключение к нему, затем повторите удаление группового чата.',
+      'Чтобы остановить агентов и отозвать их доступ, Pandora должен работать на компьютере, который ведёт этот групповой чат. Запустите Pandora там или восстановите подключение к нему, затем повторите удаление группового чата.',
     peerStartWithoutKept:
       'Новый групповой чат создан, а исходный групповой чат сохранён. {reason} Когда будете готовы, удалите исходный групповой чат.',
     createDuplicateMember:
       'Для группового чата, размещённого на этом компьютере, нужны разные агенты с уникальными именами; @all и @everyone зарезервированы.',
     createEnded:
-      'Hermes отклонил этот групповой чат: возможно, он был изменён или удалён в другом месте. Повторите попытку, чтобы создать новый.',
+      'Pandora отклонил этот групповой чат: возможно, он был изменён или удалён в другом месте. Повторите попытку, чтобы создать новый.',
     createGroupSize: 'В групповом чате, размещённом на этом компьютере, должно быть от двух до шести агентов.',
     createOtherConnection:
       'В групповой чат, размещённый на этом компьютере, можно добавить только агентов этого подключения.',
-    createRefused: 'Hermes не смог создать этот групповой чат.',
+    createRefused: 'Pandora не смог создать этот групповой чат.',
     createUncertain:
-      'Hermes не ответил, поэтому этот групповой чат, возможно, уже создан. Повторите попытку, чтобы открыть его. Второй чат создан не будет.',
+      'Pandora не ответил, поэтому этот групповой чат, возможно, уже создан. Повторите попытку, чтобы открыть его. Второй чат создан не будет.',
     discardWarning:
       'Изменения уже могли произойти. Отмена хода не отменяет их. Для агента на другом компьютере нужно дождаться подтверждения, что ход остановлен или не начинался.',
     driverUnavailable:
-      'Этот групповой чат недоступен. Обновите Hermes на компьютере, на котором он работает, или подключитесь к этому компьютеру заново.',
+      'Этот групповой чат недоступен. Обновите Pandora на компьютере, на котором он работает, или подключитесь к этому компьютеру заново.',
     groupDriverStopped:
-      'Сейчас групповые чаты здесь не открываются: на компьютере этого подключения не запущены групповые чаты. Перезапустите или обновите Hermes на том компьютере и повторите попытку. Ничего не потеряно: прежние сообщения остаются на месте.',
+      'Сейчас групповые чаты здесь не открываются: на компьютере этого подключения не запущены групповые чаты. Перезапустите или обновите Pandora на том компьютере и повторите попытку. Ничего не потеряно: прежние сообщения остаются на месте.',
     groupsUnreachable:
-      'Не удалось связаться с компьютером этого подключения, чтобы открыть этот групповой чат. Убедитесь, что Hermes там запущен и подключение есть, и повторите попытку. Ничего не потеряно: прежние сообщения остаются на месте.',
+      'Не удалось связаться с компьютером этого подключения, чтобы открыть этот групповой чат. Убедитесь, что Pandora там запущен и подключение есть, и повторите попытку. Ничего не потеряно: прежние сообщения остаются на месте.',
     legacyRoom:
       'Этим групповым чатом управлял сам Desktop, поэтому он не может продолжиться на этом компьютере. Начните новую группу с теми же агентами: она продолжит работать, когда Desktop закрыт. Прежние сообщения в неё не копируются.',
     legacyRoomBlocked:
@@ -1177,25 +1177,25 @@ const ru: BotsWording = {
     peerStartWithoutRetry: 'Нажмите «Повторить» для этих агентов в новом групповом чате.',
     peerTargetSetup: '{connection} пока не может предоставить агента групповому чату на другом компьютере. {reason}',
     readTimedOut:
-      'Hermes не ответил вовремя. Возможно, он ждёт, пока ответит компьютер агента. Нажмите «Обновить», чтобы повторить попытку.',
+      'Pandora не ответил вовремя. Возможно, он ждёт, пока ответит компьютер агента. Нажмите «Обновить», чтобы повторить попытку.',
     reasonAgentBlocked: 'Агент заблокирован',
-    reasonGatewayRestarted: 'Hermes на компьютере агента перезапущен',
+    reasonGatewayRestarted: 'Pandora на компьютере агента перезапущен',
     reasonMemberUnavailable: 'Агент недоступен',
     reasonPrepareFailed: 'Не удалось запустить агентов',
     reasonRuntimeOffline: 'Агент не в сети',
     reasonSlotWait: 'Работает слишком много агентов',
     reasonTargetBusy: 'Агент занят',
     reasonTargetScope: 'Агент не смог получить доступ к своим учётным данным',
-    sendRefused: 'Hermes отклонил это сообщение. Измените его и отправьте снова.',
+    sendRefused: 'Pandora отклонил это сообщение. Измените его и отправьте снова.',
     turnNoAnswer: 'агент не ответил вовремя'
   },
   crossGateway: {
     gatewayPeer: (owner, local = false) =>
       `Работает на ${local ? 'этом устройстве' : owner}, даже когда этот Desktop закрыт. На других компьютерах агенты принимают только текст.`,
     ownerCannotSeatPeers: place =>
-      `Hermes на ${place} пока не может принимать агентов с других компьютеров. Обновите там Hermes, запустите его шлюз (hermes gateway run) и повторите.`,
+      `Pandora на ${place} пока не может принимать агентов с других компьютеров. Обновите там Pandora, запустите его шлюз (hermes gateway run) и повторите.`,
     peerGatewayChanged: place =>
-      `На ${place} теперь работает другая установка Hermes, не та, из которой этот агент. Переподключите его и повторите.`,
+      `На ${place} теперь работает другая установка Pandora, не та, из которой этот агент. Переподключите его и повторите.`,
     peerRouteMissing: 'Компьютер одного из выбранных агентов не подключён. Переподключите его и повторите.',
     pickBots: max => `Выберите от 2 до ${max} агентов.`,
     selectionElsewhere: connection =>
@@ -1221,7 +1221,7 @@ const ru: BotsWording = {
     cannotJoinHere: 'Эти агенты не могут присоединиться к групповому чату здесь:',
     nonePicked: 'Агенты ещё не выбраны',
     unseatableHere:
-      'Hermes на этой машине не добавляет его в групповые чаты — он здесь не обслуживается или выводится из работы',
+      'Pandora на этой машине не добавляет его в групповые чаты — он здесь не обслуживается или выводится из работы',
     createDesc: max =>
       `Выберите от 2 до ${max} агентов. Локальное членство синхронизируется через каждого агента; для агентов с других компьютеров сведения об участии хранятся только в этом групповом чате.`,
     created: (group, count) =>
@@ -1266,7 +1266,7 @@ const ru: BotsWording = {
     noMatchQuery: query => `Нет агентов или групповых чатов по запросу «${query}»`,
     noMatchQueryOn: (query, gateway) => `Нет агентов или групповых чатов по запросу «${query}» на ${gateway}`,
     rosterUnavailable: reason =>
-      `Список недоступен: ${reason}. Если ваша версия Hermes не поддерживает profiles.list, обновите и перезапустите Hermes.`,
+      `Список недоступен: ${reason}. Если ваша версия Pandora не поддерживает profiles.list, обновите и перезапустите Pandora.`,
     search: 'Поиск агентов и групповых чатов',
     searchPlaceholder: 'Поиск агентов и групповых чатов…',
     showHidden: 'Показать скрытых агентов',
@@ -1312,29 +1312,29 @@ const fr: BotsWording = {
     disbandInProgress:
       'La discussion de groupe n’a pas encore pu être supprimée. Patientez un instant, vérifiez la discussion de groupe, puis réessayez si nécessaire.',
     disbandRevokeUnsupported:
-      'Le travail a été arrêté. Un membre ne peut pas révoquer son accès à cette discussion de groupe. Mettez Hermes à jour sur son ordinateur, puis réessayez de supprimer la discussion de groupe.',
+      'Le travail a été arrêté. Un membre ne peut pas révoquer son accès à cette discussion de groupe. Mettez Pandora à jour sur son ordinateur, puis réessayez de supprimer la discussion de groupe.',
     disbandServiceRequired:
-      'Hermes doit fonctionner sur l’ordinateur qui exécute cette discussion de groupe pour arrêter ses agents et révoquer leurs accès. Démarrez ou reconnectez Hermes sur cet ordinateur, puis réessayez de supprimer la discussion de groupe.',
+      'Pandora doit fonctionner sur l’ordinateur qui exécute cette discussion de groupe pour arrêter ses agents et révoquer leurs accès. Démarrez ou reconnectez Pandora sur cet ordinateur, puis réessayez de supprimer la discussion de groupe.',
     peerStartWithoutKept:
       'La nouvelle discussion de groupe a été créée et celle d’origine a été conservée. {reason} Vous pourrez supprimer la discussion d’origine quand vous serez prêt.',
     createDuplicateMember:
       'Une discussion de groupe hébergée sur cette machine nécessite des agents distincts avec des identifiants uniques ; @all et @everyone sont réservés.',
     createEnded:
-      'Hermes a refusé cette discussion de groupe : elle a peut-être été modifiée ou supprimée ailleurs. Réessayez pour en créer une nouvelle.',
+      'Pandora a refusé cette discussion de groupe : elle a peut-être été modifiée ou supprimée ailleurs. Réessayez pour en créer une nouvelle.',
     createGroupSize: 'Une discussion de groupe hébergée sur cette machine nécessite de deux à six agents.',
     createOtherConnection:
       'Une discussion de groupe hébergée sur cette machine ne peut accueillir que des agents de cette connexion.',
-    createRefused: 'Hermes n’a pas pu créer cette discussion de groupe.',
+    createRefused: 'Pandora n’a pas pu créer cette discussion de groupe.',
     createUncertain:
-      'Hermes n’a pas répondu : cette discussion de groupe existe peut-être déjà. Réessayez pour l’ouvrir. Elle ne sera pas créée deux fois.',
+      'Pandora n’a pas répondu : cette discussion de groupe existe peut-être déjà. Réessayez pour l’ouvrir. Elle ne sera pas créée deux fois.',
     discardWarning:
       'Des changements ont peut-être déjà eu lieu. Abandonner le tour ne les annule pas. Pour un agent sur un autre ordinateur, il faut attendre que cet ordinateur confirme que le tour est arrêté ou n’a jamais démarré.',
     driverUnavailable:
-      'Cette discussion de groupe est indisponible. Mettez à jour Hermes sur la machine qui l’héberge ou reconnectez-vous à cette machine.',
+      'Cette discussion de groupe est indisponible. Mettez à jour Pandora sur la machine qui l’héberge ou reconnectez-vous à cette machine.',
     groupDriverStopped:
-      'Les discussions de groupe ne peuvent pas s’ouvrir ici pour le moment : les discussions de groupe ne s’exécutent pas sur la machine de cette connexion. Redémarrez ou mettez à jour Hermes sur cette machine, puis réessayez. Rien n’est perdu : les messages précédents restent où ils sont.',
+      'Les discussions de groupe ne peuvent pas s’ouvrir ici pour le moment : les discussions de groupe ne s’exécutent pas sur la machine de cette connexion. Redémarrez ou mettez à jour Pandora sur cette machine, puis réessayez. Rien n’est perdu : les messages précédents restent où ils sont.',
     groupsUnreachable:
-      'Impossible de joindre la machine de cette connexion pour ouvrir cette discussion de groupe. Vérifiez que Hermes y fonctionne et que vous êtes connecté, puis réessayez. Rien n’est perdu : les messages précédents restent où ils sont.',
+      'Impossible de joindre la machine de cette connexion pour ouvrir cette discussion de groupe. Vérifiez que Pandora y fonctionne et que vous êtes connecté, puis réessayez. Rien n’est perdu : les messages précédents restent où ils sont.',
     legacyRoom:
       'Desktop gérait lui-même cette discussion de groupe, elle ne peut donc pas continuer sur cette machine. Démarrez un nouveau groupe avec les mêmes agents : il continue de fonctionner quand Desktop est fermé. Les messages précédents n’y sont pas copiés.',
     legacyRoomBlocked:
@@ -1350,25 +1350,25 @@ const fr: BotsWording = {
     peerTargetSetup:
       '{connection} ne peut pas encore accueillir de agent pour une discussion de groupe sur un autre ordinateur. {reason}',
     readTimedOut:
-      'Hermes n’a pas répondu à temps. Il attend peut-être l’ordinateur d’un agent. Choisissez Actualiser pour réessayer.',
+      'Pandora n’a pas répondu à temps. Il attend peut-être l’ordinateur d’un agent. Choisissez Actualiser pour réessayer.',
     reasonAgentBlocked: 'L’agent est bloqué',
-    reasonGatewayRestarted: 'Hermes a redémarré sur la machine de l’agent',
+    reasonGatewayRestarted: 'Pandora a redémarré sur la machine de l’agent',
     reasonMemberUnavailable: 'L’agent est indisponible',
     reasonPrepareFailed: 'Les agents n’ont pas pu démarrer',
     reasonRuntimeOffline: 'L’agent est hors ligne',
     reasonSlotWait: 'Trop de agents sont en cours d’exécution',
     reasonTargetBusy: 'L’agent est occupé',
     reasonTargetScope: 'L’agent n’a pas pu accéder à ses identifiants',
-    sendRefused: 'Hermes a refusé ce message. Modifiez-le puis renvoyez-le.',
+    sendRefused: 'Pandora a refusé ce message. Modifiez-le puis renvoyez-le.',
     turnNoAnswer: 'l’agent n’a pas répondu à temps'
   },
   crossGateway: {
     gatewayPeer: (owner, local = false) =>
       `Fonctionne sur ${local ? 'cet appareil' : owner}, même lorsque ce Desktop est fermé. Les agents des autres ordinateurs acceptent uniquement du texte.`,
     ownerCannotSeatPeers: place =>
-      `Hermes sur ${place} ne peut pas encore accueillir de agents d’autres ordinateurs. Mettez-y Hermes à jour et lancez sa passerelle (hermes gateway run), puis réessayez.`,
+      `Pandora sur ${place} ne peut pas encore accueillir de agents d’autres ordinateurs. Mettez-y Pandora à jour et lancez sa passerelle (hermes gateway run), puis réessayez.`,
     peerGatewayChanged: place =>
-      `${place} exécute maintenant une autre installation de Hermes que celle de cet agent. Reconnectez-le, puis réessayez.`,
+      `${place} exécute maintenant une autre installation de Pandora que celle de cet agent. Reconnectez-le, puis réessayez.`,
     peerRouteMissing: 'L’ordinateur d’un agent sélectionné n’est pas connecté. Reconnectez-le, puis réessayez.',
     pickBots: max => `Choisissez de 2 à ${max} agents.`,
     selectionElsewhere: connection =>
@@ -1395,7 +1395,7 @@ const fr: BotsWording = {
     cannotJoinHere: 'Ces agents ne peuvent pas rejoindre une discussion de groupe ici :',
     nonePicked: 'Aucun agent choisi pour l’instant',
     unseatableHere:
-      'Hermes sur cette machine ne l’accepte pas dans les discussions de groupe — il n’est pas servi ici ou il est en cours de retrait',
+      'Pandora sur cette machine ne l’accepte pas dans les discussions de groupe — il n’est pas servi ici ou il est en cours de retrait',
     createDesc: max =>
       `Choisissez de 2 à ${max} agents. Les appartenances locales se synchronisent via chaque agent ; pour les agents sur d’autres ordinateurs, l’appartenance n’est enregistrée que dans cette discussion de groupe.`,
     created: (group, count) => `« ${group} » créé avec ${count} agent${count > 1 ? 's' : ''}`,
@@ -1440,7 +1440,7 @@ const fr: BotsWording = {
     noMatchQueryOn: (query, gateway) =>
       `Aucun agent ni discussion de groupe ne correspond à « ${query} » sur ${gateway}`,
     rosterUnavailable: reason =>
-      `Liste indisponible : ${reason}. Si votre version de Hermes ne prend pas en charge profiles.list, mettez Hermes à jour et redémarrez-le.`,
+      `Liste indisponible : ${reason}. Si votre version de Pandora ne prend pas en charge profiles.list, mettez Pandora à jour et redémarrez-le.`,
     search: 'Rechercher des agents et des discussions de groupe',
     searchPlaceholder: 'Rechercher des agents et des discussions de groupe…',
     showHidden: 'Afficher les agents masqués',
@@ -1488,29 +1488,29 @@ const de: BotsWording = {
     disbandInProgress:
       'Der Gruppenchat konnte noch nicht gelöscht werden. Warten Sie kurz, prüfen Sie den Gruppenchat und versuchen Sie es bei Bedarf erneut.',
     disbandRevokeUnsupported:
-      'Die Arbeit darin wurde gestoppt. Ein Mitglied kann seinen Zugriff auf diesen Gruppenchat nicht aufheben. Aktualisieren Sie Hermes auf dem Computer dieses Mitglieds und versuchen Sie dann erneut, den Gruppenchat zu löschen.',
+      'Die Arbeit darin wurde gestoppt. Ein Mitglied kann seinen Zugriff auf diesen Gruppenchat nicht aufheben. Aktualisieren Sie Pandora auf dem Computer dieses Mitglieds und versuchen Sie dann erneut, den Gruppenchat zu löschen.',
     disbandServiceRequired:
-      'Hermes muss auf dem Computer laufen, der diesen Gruppenchat ausführt, um die Agenten zu stoppen und ihren Zugriff aufzuheben. Starten Sie Hermes dort oder verbinden Sie es erneut und versuchen Sie dann erneut, den Gruppenchat zu löschen.',
+      'Pandora muss auf dem Computer laufen, der diesen Gruppenchat ausführt, um die Agenten zu stoppen und ihren Zugriff aufzuheben. Starten Sie Pandora dort oder verbinden Sie es erneut und versuchen Sie dann erneut, den Gruppenchat zu löschen.',
     peerStartWithoutKept:
       'Der neue Gruppenchat wurde erstellt und der ursprüngliche Gruppenchat bleibt erhalten. {reason} Löschen Sie den ursprünglichen Gruppenchat, wenn Sie bereit sind.',
     createDuplicateMember:
       'Ein auf diesem Rechner gehosteter Gruppenchat braucht unterschiedliche Agenten mit eindeutigen Handles; @all und @everyone sind reserviert.',
     createEnded:
-      'Hermes hat diesen Gruppenchat abgelehnt. Er wurde möglicherweise an anderer Stelle geändert oder entfernt. Versuchen Sie es erneut, um einen neuen zu erstellen.',
+      'Pandora hat diesen Gruppenchat abgelehnt. Er wurde möglicherweise an anderer Stelle geändert oder entfernt. Versuchen Sie es erneut, um einen neuen zu erstellen.',
     createGroupSize: 'Ein auf diesem Rechner gehosteter Gruppenchat braucht zwei bis sechs Agenten.',
     createOtherConnection:
       'Ein auf diesem Rechner gehosteter Gruppenchat kann nur Agenten dieser Verbindung aufnehmen.',
-    createRefused: 'Hermes konnte diesen Gruppenchat nicht erstellen.',
+    createRefused: 'Pandora konnte diesen Gruppenchat nicht erstellen.',
     createUncertain:
-      'Hermes hat nicht geantwortet, daher gibt es diesen Gruppenchat möglicherweise schon. Versuchen Sie es erneut, um ihn zu öffnen. Er wird nicht doppelt erstellt.',
+      'Pandora hat nicht geantwortet, daher gibt es diesen Gruppenchat möglicherweise schon. Versuchen Sie es erneut, um ihn zu öffnen. Er wird nicht doppelt erstellt.',
     discardWarning:
       'Es können bereits Änderungen erfolgt sein. Verwerfen macht sie nicht rückgängig. Bei einem Agent auf einem anderen Computer wird gewartet, bis dieser Computer bestätigt, dass der Turn gestoppt wurde oder nie begonnen hat.',
     driverUnavailable:
-      'Dieser Gruppenchat ist nicht verfügbar. Aktualisieren Sie Hermes auf dem Rechner, auf dem er läuft, oder verbinden Sie sich erneut mit diesem Rechner.',
+      'Dieser Gruppenchat ist nicht verfügbar. Aktualisieren Sie Pandora auf dem Rechner, auf dem er läuft, oder verbinden Sie sich erneut mit diesem Rechner.',
     groupDriverStopped:
-      'Gruppenchats lassen sich hier gerade nicht öffnen: Auf dem Rechner dieser Verbindung laufen keine Gruppenchats. Starten Sie Hermes auf diesem Rechner neu oder aktualisieren Sie es, und versuchen Sie es dann erneut. Nichts geht verloren: Frühere Nachrichten bleiben, wo sie sind.',
+      'Gruppenchats lassen sich hier gerade nicht öffnen: Auf dem Rechner dieser Verbindung laufen keine Gruppenchats. Starten Sie Pandora auf diesem Rechner neu oder aktualisieren Sie es, und versuchen Sie es dann erneut. Nichts geht verloren: Frühere Nachrichten bleiben, wo sie sind.',
     groupsUnreachable:
-      'Der Rechner dieser Verbindung war nicht erreichbar, um diesen Gruppenchat zu öffnen. Prüfen Sie, ob Hermes dort läuft und Sie verbunden sind, und versuchen Sie es dann erneut. Nichts geht verloren: Frühere Nachrichten bleiben, wo sie sind.',
+      'Der Rechner dieser Verbindung war nicht erreichbar, um diesen Gruppenchat zu öffnen. Prüfen Sie, ob Pandora dort läuft und Sie verbunden sind, und versuchen Sie es dann erneut. Nichts geht verloren: Frühere Nachrichten bleiben, wo sie sind.',
     legacyRoom:
       'Desktop hat diesen Gruppenchat selbst ausgeführt, daher kann er auf diesem Rechner nicht weiterlaufen. Starten Sie eine neue Gruppe mit denselben Agenten: Sie arbeitet weiter, wenn Desktop geschlossen ist. Frühere Nachrichten werden nicht in sie kopiert.',
     legacyRoomBlocked:
@@ -1526,25 +1526,25 @@ const de: BotsWording = {
     peerTargetSetup:
       '{connection} kann noch keinen Agenten für einen Gruppenchat auf einem anderen Computer bereitstellen. {reason}',
     readTimedOut:
-      'Hermes hat nicht rechtzeitig geantwortet. Möglicherweise wartet es auf den Computer eines Agenten. Wählen Sie „Aktualisieren“, um es erneut zu versuchen.',
+      'Pandora hat nicht rechtzeitig geantwortet. Möglicherweise wartet es auf den Computer eines Agenten. Wählen Sie „Aktualisieren“, um es erneut zu versuchen.',
     reasonAgentBlocked: 'Der Agent ist blockiert',
-    reasonGatewayRestarted: 'Hermes auf dem Rechner des Agenten wurde neu gestartet',
+    reasonGatewayRestarted: 'Pandora auf dem Rechner des Agenten wurde neu gestartet',
     reasonMemberUnavailable: 'Der Agent ist nicht verfügbar',
     reasonPrepareFailed: 'Die Agenten konnten nicht gestartet werden',
     reasonRuntimeOffline: 'Der Agent ist offline',
     reasonSlotWait: 'Es laufen zu viele Agenten',
     reasonTargetBusy: 'Der Agent ist beschäftigt',
     reasonTargetScope: 'Der Agent konnte nicht auf seine Zugangsdaten zugreifen',
-    sendRefused: 'Hermes hat diese Nachricht abgelehnt. Bearbeiten Sie sie und senden Sie sie erneut.',
+    sendRefused: 'Pandora hat diese Nachricht abgelehnt. Bearbeiten Sie sie und senden Sie sie erneut.',
     turnNoAnswer: 'der Agent hat nicht rechtzeitig geantwortet'
   },
   crossGateway: {
     gatewayPeer: (owner, local = false) =>
       `Läuft auf ${local ? 'diesem Gerät' : owner}, auch wenn dieser Desktop geschlossen ist. Auf anderen Computern empfangen Agenten nur Text.`,
     ownerCannotSeatPeers: place =>
-      `Hermes auf ${place} kann noch keine Agenten anderer Computer aufnehmen. Aktualisieren Sie Hermes dort, starten Sie sein Gateway (hermes gateway run) und versuchen Sie es erneut.`,
+      `Pandora auf ${place} kann noch keine Agenten anderer Computer aufnehmen. Aktualisieren Sie Pandora dort, starten Sie sein Gateway (hermes gateway run) und versuchen Sie es erneut.`,
     peerGatewayChanged: place =>
-      `Auf ${place} läuft jetzt eine andere Hermes-Installation als die, von der dieser Agent stammt. Verbinden Sie ihn neu und versuchen Sie es erneut.`,
+      `Auf ${place} läuft jetzt eine andere Pandora-Installation als die, von der dieser Agent stammt. Verbinden Sie ihn neu und versuchen Sie es erneut.`,
     peerRouteMissing:
       'Der Computer eines ausgewählten Agenten ist nicht verbunden. Verbinden Sie ihn neu und versuchen Sie es erneut.',
     pickBots: max => `Wählen Sie 2–${max} Agenten.`,
@@ -1572,7 +1572,7 @@ const de: BotsWording = {
     cannotJoinHere: 'Diese Agenten können hier keinem Gruppenchat beitreten:',
     nonePicked: 'Noch keine Agenten ausgewählt',
     unseatableHere:
-      'Hermes auf dieser Maschine nimmt ihn nicht in Gruppenchats auf – er wird hier nicht bereitgestellt oder wird gerade stillgelegt',
+      'Pandora auf dieser Maschine nimmt ihn nicht in Gruppenchats auf – er wird hier nicht bereitgestellt oder wird gerade stillgelegt',
     createDesc: max =>
       `Wählen Sie 2–${max} Agenten. Lokale Mitgliedschaften werden über den jeweiligen Agenten synchronisiert; für Agenten auf anderen Computern wird die Mitgliedschaft nur in diesem Gruppenchat gespeichert.`,
     created: (group, count) => `„${group}“ mit ${count} Agenten erstellt`,
@@ -1616,7 +1616,7 @@ const de: BotsWording = {
     noMatchQuery: query => `Keine Agenten oder Gruppenchats für „${query}“ gefunden`,
     noMatchQueryOn: (query, gateway) => `Keine Agenten oder Gruppenchats für „${query}“ auf ${gateway} gefunden`,
     rosterUnavailable: reason =>
-      `Liste nicht verfügbar: ${reason}. Falls deine Hermes-Version profiles.list noch nicht unterstützt, aktualisiere Hermes und starte es neu.`,
+      `Liste nicht verfügbar: ${reason}. Falls deine Pandora-Version profiles.list noch nicht unterstützt, aktualisiere Pandora und starte es neu.`,
     search: 'Agenten und Gruppenchats suchen',
     searchPlaceholder: 'Agenten und Gruppenchats suchen…',
     showHidden: 'Ausgeblendete Agenten anzeigen',
@@ -1664,28 +1664,28 @@ const es: BotsWording = {
     disbandInProgress:
       'Aún no se pudo eliminar el chat de grupo. Espera un momento, comprueba el chat de grupo y vuelve a intentarlo si es necesario.',
     disbandRevokeUnsupported:
-      'El trabajo se ha detenido. Un miembro no puede revocar su acceso a este chat de grupo. Actualiza Hermes en el equipo de ese miembro y vuelve a intentar eliminar el chat de grupo.',
+      'El trabajo se ha detenido. Un miembro no puede revocar su acceso a este chat de grupo. Actualiza Pandora en el equipo de ese miembro y vuelve a intentar eliminar el chat de grupo.',
     disbandServiceRequired:
-      'Hermes debe estar en ejecución en el equipo que gestiona este chat de grupo para detener sus agentes y revocar sus accesos. Inicia o reconecta Hermes allí y vuelve a intentar eliminar el chat de grupo.',
+      'Pandora debe estar en ejecución en el equipo que gestiona este chat de grupo para detener sus agentes y revocar sus accesos. Inicia o reconecta Pandora allí y vuelve a intentar eliminar el chat de grupo.',
     peerStartWithoutKept:
       'El nuevo chat de grupo se ha creado y el original se ha conservado. {reason} Elimina el chat original cuando estés listo.',
     createDuplicateMember:
       'Un chat de grupo alojado en esta máquina necesita agentes distintos con identificadores únicos; @all y @everyone están reservados.',
     createEnded:
-      'Hermes rechazó este chat de grupo; puede que se haya cambiado o eliminado en otro lugar. Inténtalo de nuevo para crear uno nuevo.',
+      'Pandora rechazó este chat de grupo; puede que se haya cambiado o eliminado en otro lugar. Inténtalo de nuevo para crear uno nuevo.',
     createGroupSize: 'Un chat de grupo alojado en esta máquina necesita de dos a seis agentes.',
     createOtherConnection: 'Un chat de grupo alojado en esta máquina solo puede incluir agentes de esta conexión.',
-    createRefused: 'Hermes no pudo crear este chat de grupo.',
+    createRefused: 'Pandora no pudo crear este chat de grupo.',
     createUncertain:
-      'Hermes no respondió, así que este chat de grupo puede que ya exista. Inténtalo de nuevo para abrirlo. No se creará dos veces.',
+      'Pandora no respondió, así que este chat de grupo puede que ya exista. Inténtalo de nuevo para abrirlo. No se creará dos veces.',
     discardWarning:
       'Es posible que ya se hayan producido cambios. Descartar no los deshace. Si el agente está en otro equipo, se espera a que ese equipo confirme que el turno se ha detenido o nunca llegó a empezar.',
     driverUnavailable:
-      'Este chat de grupo no está disponible. Actualiza Hermes en la máquina que lo aloja o vuelve a conectarte a esa máquina.',
+      'Este chat de grupo no está disponible. Actualiza Pandora en la máquina que lo aloja o vuelve a conectarte a esa máquina.',
     groupDriverStopped:
-      'Los chats de grupo no se pueden abrir aquí ahora mismo: los chats de grupo no se están ejecutando en la máquina de esta conexión. Reinicia o actualiza Hermes en esa máquina y vuelve a intentarlo. No se pierde nada: los mensajes anteriores siguen donde están.',
+      'Los chats de grupo no se pueden abrir aquí ahora mismo: los chats de grupo no se están ejecutando en la máquina de esta conexión. Reinicia o actualiza Pandora en esa máquina y vuelve a intentarlo. No se pierde nada: los mensajes anteriores siguen donde están.',
     groupsUnreachable:
-      'No se pudo contactar con la máquina de esta conexión para abrir este chat de grupo. Comprueba que Hermes se esté ejecutando allí y que estés conectado, y vuelve a intentarlo. No se pierde nada: los mensajes anteriores siguen donde están.',
+      'No se pudo contactar con la máquina de esta conexión para abrir este chat de grupo. Comprueba que Pandora se esté ejecutando allí y que estés conectado, y vuelve a intentarlo. No se pierde nada: los mensajes anteriores siguen donde están.',
     legacyRoom:
       'Desktop ejecutaba este chat de grupo por sí mismo, así que no puede continuar en esta máquina. Inicia un grupo nuevo con los mismos agentes: seguirá funcionando cuando Desktop esté cerrado. Los mensajes anteriores no se copian en él.',
     legacyRoomBlocked:
@@ -1700,25 +1700,25 @@ const es: BotsWording = {
     peerStartWithoutRetry: 'Usa Reintentar para estos agentes en el nuevo chat de grupo.',
     peerTargetSetup: '{connection} todavía no puede aportar un agente a un chat de grupo de otro equipo. {reason}',
     readTimedOut:
-      'Hermes no respondió a tiempo. Puede que esté esperando al equipo de un agente. Elige Actualizar para reintentarlo.',
+      'Pandora no respondió a tiempo. Puede que esté esperando al equipo de un agente. Elige Actualizar para reintentarlo.',
     reasonAgentBlocked: 'El agente está bloqueado',
-    reasonGatewayRestarted: 'Hermes se reinició en la máquina del agente',
+    reasonGatewayRestarted: 'Pandora se reinició en la máquina del agente',
     reasonMemberUnavailable: 'El agente no está disponible',
     reasonPrepareFailed: 'No se pudieron iniciar los agentes',
     reasonRuntimeOffline: 'El agente está desconectado',
     reasonSlotWait: 'Hay demasiados agentes en ejecución',
     reasonTargetBusy: 'El agente está ocupado',
     reasonTargetScope: 'El agente no pudo acceder a sus credenciales',
-    sendRefused: 'Hermes rechazó este mensaje. Edítalo y envíalo de nuevo.',
+    sendRefused: 'Pandora rechazó este mensaje. Edítalo y envíalo de nuevo.',
     turnNoAnswer: 'el agente no respondió a tiempo'
   },
   crossGateway: {
     gatewayPeer: (owner, local = false) =>
       `Funciona en ${local ? 'este dispositivo' : owner}, incluso cuando este Desktop está cerrado. Los agentes de otros equipos solo reciben texto.`,
     ownerCannotSeatPeers: place =>
-      `Hermes en ${place} todavía no puede incorporar agentes de otros equipos. Actualiza Hermes allí, ejecuta su pasarela (hermes gateway run) y vuelve a intentarlo.`,
+      `Pandora en ${place} todavía no puede incorporar agentes de otros equipos. Actualiza Pandora allí, ejecuta su pasarela (hermes gateway run) y vuelve a intentarlo.`,
     peerGatewayChanged: place =>
-      `${place} ejecuta ahora otra instalación de Hermes distinta de la de este agente. Vuelve a conectarlo y vuelve a intentarlo.`,
+      `${place} ejecuta ahora otra instalación de Pandora distinta de la de este agente. Vuelve a conectarlo y vuelve a intentarlo.`,
     peerRouteMissing:
       'El equipo de un agente seleccionado no está conectado. Vuelve a conectarlo y vuelve a intentarlo.',
     pickBots: max => `Elige de 2 a ${max} agentes.`,
@@ -1744,7 +1744,7 @@ const es: BotsWording = {
     noSeatableBots: 'Ninguno de tus agentes puede unirse todavía a un chat de grupo aquí:',
     cannotJoinHere: 'Estos agentes no pueden unirse a un chat de grupo aquí:',
     nonePicked: 'Aún no has elegido agentes',
-    unseatableHere: 'Hermes en esta máquina no lo admite en chats de grupo: no se sirve aquí o se está retirando',
+    unseatableHere: 'Pandora en esta máquina no lo admite en chats de grupo: no se sirve aquí o se está retirando',
     createDesc: max =>
       `Elige de 2 a ${max} agentes. Las pertenencias locales se sincronizan a través de cada agente; para los agentes de otros equipos, la pertenencia solo se guarda en este chat de grupo.`,
     created: (group, count) => `«${group}» creado con ${count} agente${count === 1 ? '' : 's'}`,
@@ -1787,7 +1787,7 @@ const es: BotsWording = {
     noMatchQuery: query => `Ningún agente ni chat de grupo coincide con «${query}»`,
     noMatchQueryOn: (query, gateway) => `Ningún agente ni chat de grupo coincide con «${query}» en ${gateway}`,
     rosterUnavailable: reason =>
-      `Lista no disponible: ${reason}. Si tu versión de Hermes no admite profiles.list, actualiza y reinicia Hermes.`,
+      `Lista no disponible: ${reason}. Si tu versión de Pandora no admite profiles.list, actualiza y reinicia Pandora.`,
     search: 'Buscar agentes y chats de grupo',
     searchPlaceholder: 'Buscar agentes y chats de grupo…',
     showHidden: 'Mostrar agentes ocultos',

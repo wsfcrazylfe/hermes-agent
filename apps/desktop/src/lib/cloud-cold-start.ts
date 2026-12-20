@@ -11,8 +11,8 @@ import { isTimeoutError } from '@/lib/with-timeout'
  * unreachable-host answer. A refused connection (nothing listening) is not a cold start.
  */
 const COLD_START_MARKERS = [
-  'Timed out connecting to Hermes backend',
-  'Timed out reconnecting to Hermes backend',
+  'Timed out connecting to Pandora backend',
+  'Timed out reconnecting to Pandora backend',
   'Timed out re-minting the gateway WebSocket URL',
   'the connection timed out or the host could not be resolved',
   'while refreshing its WebSocket ticket. Try reconnecting.'

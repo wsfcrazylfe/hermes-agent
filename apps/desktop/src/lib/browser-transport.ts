@@ -16,7 +16,7 @@ export interface BrowserBootstrap {
   token: string
 }
 
-const SESSION_HEADER = 'X-Hermes-Session-Token'
+const SESSION_HEADER = 'X-Pandora-Session-Token'
 const DEFAULT_TIMEOUT_MS = 30_000
 // Exceeds Cloud's 15s webappWakeBudget so waking instances are not aborted early.
 export const GATEWAY_TICKET_MINT_TIMEOUT_MS = 20_000
@@ -269,11 +269,11 @@ export function endpointUrl(path: string, basePath: string, profile?: null | str
   const url = new URL(`${normalizedBase}${suffix}`, window.location.origin)
 
   if (url.origin !== window.location.origin) {
-    throw new Error('Hermes API paths must remain on the Webapp origin')
+    throw new Error('Pandora API paths must remain on the Webapp origin')
   }
 
   if (normalizedBase && url.pathname !== normalizedBase && !url.pathname.startsWith(`${normalizedBase}/`)) {
-    throw new Error('Hermes API paths must remain inside the configured base path')
+    throw new Error('Pandora API paths must remain inside the configured base path')
   }
 
   if (profile && !url.searchParams.has('profile')) {
@@ -425,7 +425,7 @@ export async function browserFetch(
       if (
         response.status === 200 && !response.redirected && request.method === 'POST' &&
         (request.path === '/api/ops/transfer/restore' || request.path === '/api/ops/import') &&
-        new Headers(request.headers).has('X-Hermes-Transfer-Url') &&
+        new Headers(request.headers).has('X-Pandora-Transfer-Url') &&
         response.headers.get('content-type')?.startsWith('application/json')
       ) {
         throw new ImportReplyLost('Import accepted but reply lost', { cause: error })
@@ -505,13 +505,13 @@ export class CloudMachineAsleepError extends Error {
     readonly connectionId: string,
     label: string
   ) {
-    super(`The Hermes Cloud machine "${label}" is asleep; open it to wake it.`)
+    super(`The Pandora Cloud machine "${label}" is asleep; open it to wake it.`)
     this.name = 'CloudMachineAsleepError'
   }
 }
 
 /** Marks a background read; the relay answers `machine_asleep` instead of waking a sleeping machine. */
-export const BACKGROUND_HEADER = 'X-Hermes-Background'
+export const BACKGROUND_HEADER = 'X-Pandora-Background'
 
 /** The relay's answer to a background read of a sleeping Hermes Cloud machine (nothing was sent). */
 export function isMachineAsleep(error: unknown): boolean {
@@ -538,7 +538,7 @@ export async function browserApi<T>(
     if (!request.connectionId || !bootstrap.basePath.endsWith(`/api/relay/${encodeURIComponent(request.connectionId)}`)) {
       throw new TransferTargetChanged()
     }
-    headers.set('X-Hermes-Transfer-Url', request.expectedTransferUrl)
+    headers.set('X-Pandora-Transfer-Url', request.expectedTransferUrl)
   }
 
   if (request.upload) {
@@ -599,7 +599,7 @@ export async function browserApi<T>(
   }
 
   if (/^\s*<(?:!doctype|html)/i.test(text)) {
-    throw new Error(`Hermes API returned HTML for ${request.path}`)
+    throw new Error(`Pandora API returned HTML for ${request.path}`)
   }
 
   return JSON.parse(text) as T
@@ -645,7 +645,7 @@ export async function fileEndpointUrl(
     const ticket = String(result?.ticket || '')
 
     if (!ticket) {
-      throw new Error('Hermes did not return a file ticket')
+      throw new Error('Pandora did not return a file ticket')
     }
     url.searchParams.set('ticket', ticket)
   }
@@ -701,7 +701,7 @@ export async function ticketedWebsocketUrl(
   const ticket = String(result?.ticket || '').trim()
 
   if (!ticket) {
-    throw new Error(`Hermes did not return a ticket for ${path}`)
+    throw new Error(`Pandora did not return a ticket for ${path}`)
   }
 
   if (!gateway) {

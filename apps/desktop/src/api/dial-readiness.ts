@@ -6,7 +6,7 @@ import { type ConnectionState, GatewayTransportError } from '@pandora/shared'
 
 import { TimeoutError } from '@/lib/with-timeout'
 
-export const GATEWAY_NOT_CONNECTED_MESSAGE = 'Hermes gateway is not connected'
+export const GATEWAY_NOT_CONNECTED_MESSAGE = 'Pandora gateway is not connected'
 
 // A public dial counts its readiness wait inside the shared client's 15 s connect budget, so a
 // peer that opens but never sends `gateway.ready` fails as fast as one that never opens.
@@ -53,7 +53,7 @@ export function remainingRequestBudget(deadline: number, signal?: AbortSignal): 
   if (deadline === Number.POSITIVE_INFINITY) { return 0 }
   const remaining = deadline - Date.now()
 
-  if (remaining <= 0) { throw new GatewayTransportError('no_reply', 'Hermes gateway request timed out') }
+  if (remaining <= 0) { throw new GatewayTransportError('no_reply', 'Pandora gateway request timed out') }
 
   return remaining
 }
@@ -81,7 +81,7 @@ export class DialReadiness {
     this.dial = dial
 
     if (!dial.settled) {
-      dial.timer = setTimeout(() => this.settle(dial, new TimeoutError('Hermes gateway protocol readiness timed out')), GATEWAY_READINESS_TIMEOUT_MS)
+      dial.timer = setTimeout(() => this.settle(dial, new TimeoutError('Pandora gateway protocol readiness timed out')), GATEWAY_READINESS_TIMEOUT_MS)
     }
 
     return dial.promise
@@ -111,7 +111,7 @@ export class DialReadiness {
     const dial = this.dial
 
     const [kind, base] = dial.opened
-      ? (['unreachable', 'Hermes gateway connection closed before protocol readiness'] as const)
+      ? (['unreachable', 'Pandora gateway connection closed before protocol readiness'] as const)
       : (['not_connected', GATEWAY_NOT_CONNECTED_MESSAGE] as const)
 
     this.settle(dial, new GatewayTransportError(kind, closeDetail ? `${base} (${closeDetail})` : base))

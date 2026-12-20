@@ -243,7 +243,7 @@ export const en: ConnectionsCopy = {
     },
     'model-providers': {
       name: 'Model providers',
-      subtitle: 'Sign in to an AI subscription and use its models in Hermes.'
+      subtitle: 'Sign in to an AI subscription and use its models in Pandora.'
     },
     'customers-growth': {
       name: 'Customers & growth',
@@ -288,7 +288,7 @@ export const en: ConnectionsCopy = {
     unavailable: app => `Couldn’t load the ${app} accounts, so nothing was disconnected.`,
     confirm: 'Disconnect',
     keeps: name =>
-      `Disconnecting deletes nothing in Hermes: chats and files that already used ${name} stay until you delete them. To make sure ${name} no longer lists Hermes, check the security settings of your ${name} account.`,
+      `Disconnecting deletes nothing in Pandora: chats and files that already used ${name} stay until you delete them. To make sure ${name} no longer lists Pandora, check the security settings of your ${name} account.`,
     title: name => `Disconnect ${name}?`
   },
   errors: {
@@ -395,7 +395,7 @@ export const en: ConnectionsCopy = {
     reopenSignIn: 'Reopen sign-in page',
     reviewAll: count => `Review all ${count}`,
     reviewTools: 'Review all tools',
-    signInBody: app => `Opens ${app} in your browser. Hermes never sees your password.`,
+    signInBody: app => `Opens ${app} in your browser. Pandora never sees your password.`,
     signInWith: app => `Sign in with ${app}`,
     startsOff: 'Starts off',
     startsOn: 'Starts on',

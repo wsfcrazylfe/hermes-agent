@@ -7,13 +7,13 @@ export const portalComposerCopy: Record<
   PortalComposerCopy
 > = {
   ar: {
-      messageHermes: 'راسل Hermes',
+      messageHermes: 'راسل Pandora',
       portalPlaceholders: [
         agent => `اسأل ${agent} أي شيء`,
         agent => `أعطِ ${agent} مهمة`,
         agent => `أنشئ روتينًا مع ${agent}`
       ],
-      talkToHermes: 'تحدث مع Hermes',
+      talkToHermes: 'تحدث مع Pandora',
       dictate: 'إملاء',
       turnOffDictation: 'إيقاف تشغيل الإملاء',
       cancelDictation: 'إلغاء الإملاء',
@@ -21,7 +21,7 @@ export const portalComposerCopy: Record<
       dictationStarted: 'بدأ الإملاء',
       dictationAdded: 'أُضيف الإملاء إلى رسالتك',
       dictationCanceled: 'أُلغي الإملاء',
-      hermesWorking: 'Hermes يعمل',
+      hermesWorking: 'Pandora يعمل',
       stopAnnouncement: 'تم الإيقاف',
       hermesListening: agent => `${agent} يستمع…`,
       hermesTalking: agent => `${agent} يتحدث…`,
@@ -47,13 +47,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'في الانتظار · يُرسل عند انتهاء التشغيل',
   },
   de: {
-      messageHermes: 'Nachricht an Hermes',
+      messageHermes: 'Nachricht an Pandora',
       portalPlaceholders: [
         agent => `Frag ${agent} alles`,
         agent => `Gib ${agent} eine Aufgabe`,
         agent => `Erstelle eine Routine mit ${agent}`
       ],
-      talkToHermes: 'Mit Hermes sprechen',
+      talkToHermes: 'Mit Pandora sprechen',
       dictate: 'Diktieren',
       turnOffDictation: 'Diktieren ausschalten',
       cancelDictation: 'Diktat abbrechen',
@@ -61,7 +61,7 @@ export const portalComposerCopy: Record<
       dictationStarted: 'Diktat gestartet',
       dictationAdded: 'Diktat zur Nachricht hinzugefügt',
       dictationCanceled: 'Diktat abgebrochen',
-      hermesWorking: 'Hermes arbeitet',
+      hermesWorking: 'Pandora arbeitet',
       stopAnnouncement: 'Gestoppt',
       hermesListening: agent => `${agent} hört zu…`,
       hermesTalking: agent => `${agent} spricht…`,
@@ -87,13 +87,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'In Warteschlange · sendet am Ende des Laufs',
   },
   es: {
-      messageHermes: 'Mensaje a Hermes',
+      messageHermes: 'Mensaje a Pandora',
       portalPlaceholders: [
         agent => `Pregunta lo que quieras a ${agent}`,
         agent => `Dale una tarea a ${agent}`,
         agent => `Crea una rutina con ${agent}`
       ],
-      talkToHermes: 'Hablar con Hermes',
+      talkToHermes: 'Hablar con Pandora',
       dictate: 'Dictar',
       turnOffDictation: 'Desactivar dictado',
       cancelDictation: 'Cancelar dictado',
@@ -101,7 +101,7 @@ export const portalComposerCopy: Record<
       dictationStarted: 'Dictado iniciado',
       dictationAdded: 'Dictado añadido a tu mensaje',
       dictationCanceled: 'Dictado cancelado',
-      hermesWorking: 'Hermes está trabajando',
+      hermesWorking: 'Pandora está trabajando',
       stopAnnouncement: 'Detenido',
       hermesListening: agent => `${agent} está escuchando…`,
       hermesTalking: agent => `${agent} está hablando…`,
@@ -127,13 +127,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'En cola · se envía al terminar este turno',
   },
   fr: {
-      messageHermes: 'Message à Hermes',
+      messageHermes: 'Message à Pandora',
       portalPlaceholders: [
         agent => `Demandez tout à ${agent}`,
         agent => `Donnez une tâche à ${agent}`,
         agent => `Créez une routine avec ${agent}`
       ],
-      talkToHermes: 'Parler à Hermes',
+      talkToHermes: 'Parler à Pandora',
       dictate: 'Dicter',
       turnOffDictation: 'Désactiver la dictée',
       cancelDictation: 'Annuler la dictée',
@@ -141,7 +141,7 @@ export const portalComposerCopy: Record<
       dictationStarted: 'Dictée démarrée',
       dictationAdded: 'Dictée ajoutée au message',
       dictationCanceled: 'Dictée annulée',
-      hermesWorking: 'Hermes travaille',
+      hermesWorking: 'Pandora travaille',
       stopAnnouncement: 'Arrêté',
       hermesListening: agent => `${agent} écoute…`,
       hermesTalking: agent => `${agent} parle…`,
@@ -167,13 +167,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'En file · envoyé à la fin de ce tour',
   },
   ja: {
-      messageHermes: 'Hermes へのメッセージ',
+      messageHermes: 'Pandora へのメッセージ',
       portalPlaceholders: [
         agent => `${agent} に何でも聞く`,
         agent => `${agent} にタスクを渡す`,
         agent => `${agent} とルーティンを作る`
       ],
-      talkToHermes: 'Hermes と話す',
+      talkToHermes: 'Pandora と話す',
       dictate: '音声入力',
       turnOffDictation: '音声入力をオフにする',
       cancelDictation: '音声入力をキャンセル',
@@ -181,7 +181,7 @@ export const portalComposerCopy: Record<
       dictationStarted: '音声入力を開始しました',
       dictationAdded: '音声入力をメッセージに追加しました',
       dictationCanceled: '音声入力をキャンセルしました',
-      hermesWorking: 'Hermes が作業中です',
+      hermesWorking: 'Pandora が作業中です',
       stopAnnouncement: '停止しました',
       hermesListening: agent => `${agent} が聞いています…`,
       hermesTalking: agent => `${agent} が話しています…`,
@@ -207,13 +207,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'キュー済み · この実行の終了後に送信',
   },
   ru: {
-      messageHermes: 'Сообщение Hermes',
+      messageHermes: 'Сообщение Pandora',
       portalPlaceholders: [
         agent => `Спросите ${agent} о чём угодно`,
         agent => `Дайте ${agent} задачу`,
         agent => `Создайте рутину с ${agent}`
       ],
-      talkToHermes: 'Поговорить с Hermes',
+      talkToHermes: 'Поговорить с Pandora',
       dictate: 'Диктовать',
       turnOffDictation: 'Выключить диктовку',
       cancelDictation: 'Отменить диктовку',
@@ -221,7 +221,7 @@ export const portalComposerCopy: Record<
       dictationStarted: 'Диктовка начата',
       dictationAdded: 'Диктовка добавлена в сообщение',
       dictationCanceled: 'Диктовка отменена',
-      hermesWorking: 'Hermes работает',
+      hermesWorking: 'Pandora работает',
       stopAnnouncement: 'Остановлено',
       hermesListening: agent => `${agent} слушает…`,
       hermesTalking: agent => `${agent} говорит…`,
@@ -247,13 +247,13 @@ export const portalComposerCopy: Record<
       queuedForRun: 'В очереди · отправится по завершении',
   },
   zh: {
-      messageHermes: '给 Hermes 发消息',
+      messageHermes: '给 Pandora 发消息',
       portalPlaceholders: [
         agent => `向 ${agent} 提问`,
         agent => `给 ${agent} 一个任务`,
         agent => `和 ${agent} 创建例行任务`
       ],
-      talkToHermes: '与 Hermes 对话',
+      talkToHermes: '与 Pandora 对话',
       dictate: '听写',
       turnOffDictation: '关闭听写',
       cancelDictation: '取消听写',
@@ -261,7 +261,7 @@ export const portalComposerCopy: Record<
       dictationStarted: '已开始听写',
       dictationAdded: '听写已添加到消息',
       dictationCanceled: '已取消听写',
-      hermesWorking: 'Hermes 正在工作',
+      hermesWorking: 'Pandora 正在工作',
       stopAnnouncement: '已停止',
       hermesListening: agent => `${agent} 正在聆听…`,
       hermesTalking: agent => `${agent} 正在说话…`,
@@ -287,13 +287,13 @@ export const portalComposerCopy: Record<
       queuedForRun: '已排队 · 本轮结束后发送',
   },
   zhhant: {
-      messageHermes: '傳訊息給 Hermes',
+      messageHermes: '傳訊息給 Pandora',
       portalPlaceholders: [
         agent => `向 ${agent} 提問`,
         agent => `給 ${agent} 一個任務`,
         agent => `與 ${agent} 建立例行工作`
       ],
-      talkToHermes: '與 Hermes 對話',
+      talkToHermes: '與 Pandora 對話',
       dictate: '聽寫',
       turnOffDictation: '關閉聽寫',
       cancelDictation: '取消聽寫',
@@ -301,7 +301,7 @@ export const portalComposerCopy: Record<
       dictationStarted: '已開始聽寫',
       dictationAdded: '聽寫已加入訊息',
       dictationCanceled: '已取消聽寫',
-      hermesWorking: 'Hermes 正在工作',
+      hermesWorking: 'Pandora 正在工作',
       stopAnnouncement: '已停止',
       hermesListening: agent => `${agent} 正在聆聽…`,
       hermesTalking: agent => `${agent} 正在說話…`,

@@ -1,5 +1,5 @@
-import type { ModelOptionProvider } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
+import type { ModelOptionProvider } from '@pandora/shared'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Badge } from '@/components/ui/badge'
@@ -126,7 +126,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     id: 'local',
     name: 'Local / custom endpoint',
     envKey: 'OPENAI_BASE_URL',
-    docsUrl: 'https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint',
+    docsUrl: 'https://github.com/Pandora/hermes-agent#bring-your-own-endpoint',
     placeholder: 'http://127.0.0.1:8000/v1'
   }
 ]
@@ -598,10 +598,10 @@ export const FEATURED_ID = 'nous'
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const NOUS_FALLBACK: OAuthProvider = {
   cli_command: 'hermes auth add nous',
-  docs_url: 'https://portal.nousresearch.com',
+  docs_url: 'https://portal.www.pandora.pub',
   flow: 'device_code',
   id: FEATURED_ID,
-  name: 'Nous Portal',
+  name: 'Pandora Portal',
   status: { logged_in: false }
 }
 

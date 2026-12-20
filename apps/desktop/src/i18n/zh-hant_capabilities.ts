@@ -6,10 +6,10 @@ import { zhHantPluginUpdateAll } from './zh-hant_plugin_update_all'
 export const zhHantCapabilities = {
   skills: {
     inventoryScopeHint:
-      '安裝項目適用於所選智慧體及機器。各智慧體的工具啟用狀態和覆寫設定在智慧體設定中管理。使用同一 Nous 帳戶的智慧體會共用託管連接器帳戶。',
+      '安裝項目適用於所選智慧體及機器。各智慧體的工具啟用狀態和覆寫設定在智慧體設定中管理。使用同一 Pandora 帳戶的智慧體會共用託管連接器帳戶。',
     agentScopeHint: '變更僅適用於此智慧體。現有對話會保留目前的工具。',
     toolSecretsHint:
-      '此智慧體使用的 API 金鑰、端點和供應商。供應商登入憑證可能在智慧體之間共用；使用同一 Nous 帳戶的智慧體會共用託管連接器帳戶。',
+      '此智慧體使用的 API 金鑰、端點和供應商。供應商登入憑證可能在智慧體之間共用；使用同一 Pandora 帳戶的智慧體會共用託管連接器帳戶。',
     openAgentSettings: '設定檔設定',
     openToolLibrary: '瀏覽工具庫',
     remotePluginHint: '在此設定檔所屬的閘道上開啟它以管理外掛。外掛安裝使用已連線的閘道。',
@@ -23,12 +23,12 @@ export const zhHantCapabilities = {
       ...zhHantDesktopHalf,
       pageBlurb: '外掛可以擴充本應用程式、代理，或兩者 — 每一部分都有自己的開關。',
       restartRequired: '需要重新啟動',
-      restartRequiredTip: '重新啟動 Hermes 後此外掛才會生效。',
-      restartRequiredToast: (name: string) => `${name} 已開啟。重新啟動 Hermes 後生效。`,
+      restartRequiredTip: '重新啟動 Pandora 後此外掛才會生效。',
+      restartRequiredToast: (name: string) => `${name} 已開啟。重新啟動 Pandora 後生效。`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} 需要重新啟動 Hermes 才能生效。`
-          : `${count} 個外掛需要重新啟動 Hermes 才能生效：${names}。`,
+          ? `${names} 需要重新啟動 Pandora 才能生效。`
+          : `${count} 個外掛需要重新啟動 Pandora 才能生效：${names}。`,
       folderAccess: {
         title: '資料夾存取',
         hint: (name: string) => `${name} 可以讀取和修改這些資料夾中的檔案。撤銷後立即生效。`,
@@ -39,7 +39,7 @@ export const zhHantCapabilities = {
         pickerTitle: (name: string) => `為 ${name} 選擇資料夾`,
         pickerButton: '允許存取',
         refusedProtected: (name: string) =>
-          `${name} 不能使用該資料夾：其中包含 Hermes 的設定、金鑰或外掛資料。請選擇不包含它們的資料夾。`,
+          `${name} 不能使用該資料夾：其中包含 Pandora 的設定、金鑰或外掛資料。請選擇不包含它們的資料夾。`,
         loadFailed: (name: string) => `無法載入與 ${name} 共用的資料夾。`
       }
     },
@@ -123,7 +123,7 @@ export const zhHantCapabilities = {
     loadFailed: '無法載入記憶圖譜',
     loading: '載入中…',
     emptyTitle: '尚無學習內容',
-    emptyDesc: '當 Hermes 為你的工作建立技能與記憶時，會顯示在這裡。'
+    emptyDesc: '當 Pandora 為你的工作建立技能與記憶時，會顯示在這裡。'
   },
 
   agents: {

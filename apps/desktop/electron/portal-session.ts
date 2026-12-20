@@ -199,7 +199,7 @@ export function createPortalSession(deps: PortalSessionDependencies) {
       )
     } catch (error) {
       if (error instanceof NativeLoginCancelledError) {
-        log('[cloud] Hermes Cloud sign-in was cancelled')
+        log('[cloud] Pandora Cloud sign-in was cancelled')
 
         // A cancel changes nothing: an existing session stays signed in.
         return { signedIn: hasLivePortalSession(), cancelled: true }
@@ -221,13 +221,13 @@ export function createPortalSession(deps: PortalSessionDependencies) {
     // Cancel stays effective while the browser's code is being redeemed: a
     // reply that lands after it stores nothing.
     if (flow.controller.signal.aborted) {
-      log('[cloud] Hermes Cloud sign-in was cancelled')
+      log('[cloud] Pandora Cloud sign-in was cancelled')
 
       return { signedIn: hasLivePortalSession(), cancelled: true }
     }
 
     coordinator.storeTokens(portalBaseUrl, tokens)
-    log('[cloud] signed in to Hermes Cloud')
+    log('[cloud] signed in to Pandora Cloud')
     deps.onSignedIn?.(portalTokenPrincipal(tokens.accessToken))
 
     return { signedIn: true }
@@ -285,7 +285,7 @@ export function createPortalSession(deps: PortalSessionDependencies) {
           const wait = retryAfterSeconds(error, nowSeconds() * 1_000)
 
           exchangeNotBefore = monotonicSeconds() + wait
-          log(`[cloud] Hermes Cloud token exchange rate limited; backing off ${wait}s`)
+          log(`[cloud] Pandora Cloud token exchange rate limited; backing off ${wait}s`)
 
           throw cloudExchangeRateLimitedError(wait, error)
         }

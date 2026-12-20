@@ -25,7 +25,7 @@ export const zhDesktopCommands = {
   historyHeader: (count: string) => `对话历史（${count} 条消息）：`,
   historyEmpty: '还没有消息。',
   historyYou: '你',
-  historyHermes: 'Hermes',
+  historyHermes: 'Pandora',
   saveUsage: '用法：/save [json|md|html] [filename] [redact]',
   backupUsage: '用法：/backup export [profile] | /backup import — /backup snapshot 需在终端中运行',
   saveLegacyRefused:

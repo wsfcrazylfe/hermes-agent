@@ -66,7 +66,7 @@ export function normalizeProfileKey(name: string | null | undefined): string {
 
 /** What the canonical `default` profile is called in the UI. The id itself
  *  stays `default` everywhere (RPC, storage, keys). */
-export const DEFAULT_AGENT_DISPLAY_NAME = 'Hermes'
+export const DEFAULT_AGENT_DISPLAY_NAME = 'Pandora'
 
 /** Presentation-only name for an agent/profile: the default profile reads as
  *  `Hermes`, every other name is returned untouched (including whitespace —

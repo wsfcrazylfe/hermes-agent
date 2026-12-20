@@ -103,7 +103,7 @@ export function showBootFailure(
   error: unknown,
   reload: (url?: string) => void = url => (url ? location.replace(url) : location.reload())
 ): void {
-  console.error('Hermes failed to load', error)
+  console.error('Pandora failed to load', error)
 
   const root = document.getElementById('root')
 
@@ -141,7 +141,7 @@ export function showBootFailure(
 
   // English is intentional: i18n lives in the app graph that failed to load.
   const heading = document.createElement('h1')
-  heading.textContent = 'Hermes couldn’t load'
+  heading.textContent = 'Pandora couldn’t load'
   heading.style.cssText = 'color: inherit; font-size: 1.125rem; font-weight: 600; margin: 0'
 
   const message = document.createElement('p')

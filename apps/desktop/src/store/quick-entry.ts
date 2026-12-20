@@ -244,7 +244,7 @@ export function quickEntryResultEvent(result: QuickEntrySubmitResult, submitId: 
   if (isQuickEntryUnconfirmed(result)) {
     return {
       correlationId: result.correlationId,
-      message: result.message || 'Hermes has not confirmed the prompt yet — it may still be delivered.',
+      message: result.message || 'Pandora has not confirmed the prompt yet — it may still be delivered.',
       submitId,
       type: 'submit-unknown'
     }
