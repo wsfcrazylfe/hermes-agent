@@ -11432,7 +11432,7 @@ function spawnSecondaryWindow({
     height: SESSION_WINDOW_MIN_HEIGHT,
     minWidth: SESSION_WINDOW_MIN_WIDTH,
     minHeight: SESSION_WINDOW_MIN_HEIGHT,
-    title: 'Hermes',
+    title: 'Pandora',
     ...nativeWindowFrameOptions('chat'),
     trafficLightPosition: IS_MAC ? windowChrome.buttonPositionFor('chat') : undefined,
     ...chatWindowSurfaceOptions(),
@@ -11530,7 +11530,7 @@ function spawnBrowserWindow(tabId) {
     height: BROWSER_WINDOW_HEIGHT,
     minWidth: BROWSER_WINDOW_MIN_WIDTH,
     minHeight: BROWSER_WINDOW_MIN_HEIGHT,
-    title: 'Hermes',
+    title: 'Pandora',
     ...nativeWindowFrameOptions('browser'),
     trafficLightPosition: IS_MAC ? windowChrome.buttonPositionFor('browser') : undefined,
     ...chatWindowSurfaceOptions(),
@@ -11638,7 +11638,7 @@ function createInstanceWindow(
     ...nextInstanceBounds(source),
     minWidth: WINDOW_MIN_WIDTH,
     minHeight: WINDOW_MIN_HEIGHT,
-    title: 'Hermes',
+    title: 'Pandora',
     ...nativeWindowFrameOptions('chat'),
     trafficLightPosition: IS_MAC ? windowChrome.buttonPositionFor('chat') : undefined,
     ...chatWindowSurfaceOptions(),
@@ -12715,7 +12715,7 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
     ),
     minWidth: WINDOW_MIN_WIDTH,
     minHeight: WINDOW_MIN_HEIGHT,
-    title: 'Hermes',
+    title: 'Pandora',
     // macOS keeps `titleBarStyle: 'hidden'` with its traffic-light overlay. Windows keeps the
     // DWM frame (shadow, rounded corners, Aero Snap, resize borders) without a native overlay;
     // Linux/WSLg are frameless. Windows/Linux/WSLg paint min/max/close in the renderer.
@@ -13065,7 +13065,7 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
         const exit = details?.exitCode === undefined ? '' : `, exit code ${String(details.exitCode)}`
         rememberLog(`[renderer:main] renderer terminated while live (reason=${reason}${exit}); surfacing recovery page`)
         if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, {
-            title: 'Hermes desktop UI was terminated',
+            title: 'Pandora desktop UI was terminated',
             errorDescription: `The desktop UI process was terminated unexpectedly (reason: ${reason}${exit}). Your sessions and the background gateway are unaffected — reload to continue.`,
             reloadUrl: DEV_SERVER || pathToFileURL(resolveRendererIndex()).toString()
           }) }

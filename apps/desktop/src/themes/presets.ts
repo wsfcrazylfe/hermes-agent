@@ -512,9 +512,43 @@ export const slateTheme: DesktopTheme = {
   }
 }
 
+// Pandora (first-party): M3 token palette ported from the Pandora client's
+// design/tokens.rs. Near-black primary action, blue for information and links,
+// amber secondary container — light and dark.
+export const pandoraTheme: DesktopTheme = {
+  name: 'pandora',
+  label: 'Pandora',
+  description: 'Pandora M3 — near-black primary, blue for information, amber secondary',
+  ...THEME_PRESET_PALETTES.pandora,
+  typography: {
+    fontSans: SYSTEM_SANS,
+    fontMono: SYSTEM_MONO
+  },
+  terminal: {
+    foreground: '#0f1115',
+    black: '#24292f',
+    red: '#cf222e',
+    green: '#116329',
+    yellow: '#4d2d00',
+    blue: '#0a1b33',
+    magenta: '#8250df',
+    cyan: '#0598bc',
+    white: '#f9fafb',
+    brightBlack: '#656d76',
+    brightRed: '#cf222e',
+    brightGreen: '#116329',
+    brightYellow: '#8a6d1f',
+    brightBlue: '#0a1b33',
+    brightMagenta: '#8250df',
+    brightCyan: '#0598bc',
+    brightWhite: '#f9fafb'
+  }
+}
+
 export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
   portal: portalTheme,
   nous: nousTheme,
+  pandora: pandoraTheme,
   github: githubTheme,
   catppuccin: catppuccinTheme,
   everforest: everforestTheme,
@@ -532,7 +566,7 @@ export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
 export const BUILTIN_THEME_LIST = Object.values(BUILTIN_THEMES)
 
 /** Skin used when nothing is persisted or the persisted name is retired. */
-export const DEFAULT_SKIN_NAME = 'nous'
+export const DEFAULT_SKIN_NAME = 'pandora'
 
 /** The redesigned shell's out-of-the-box skin: its Figma palette. */
 export const PORTAL_SKIN_NAME = 'portal'

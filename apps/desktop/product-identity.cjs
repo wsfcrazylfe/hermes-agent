@@ -15,6 +15,11 @@ const variants = {
     kebab: 'hermes-light',
     pascal: 'HermesLight'
   },
+  pandora: {
+    display: 'Pandora',
+    kebab: 'pandora',
+    pascal: 'Pandora'
+  },
   bundled: {
     display: 'Hermes Agent',
     kebab: 'hermes-bundled',
@@ -23,8 +28,8 @@ const variants = {
 }
 
 const variant = process.env.HERMES_DESKTOP_VARIANT || ''
-if (!['', 'light', 'bundled', 'store'].includes(variant)) {
-  throw new Error(`Unknown HERMES_DESKTOP_VARIANT ${variant}. expected one of (empty), light, bundled, store`)
+if (!['', 'light', 'bundled', 'store', 'pandora'].includes(variant)) {
+  throw new Error(`Unknown HERMES_DESKTOP_VARIANT ${variant}. expected one of (empty), light, bundled, store, pandora`)
 }
 
 // 'store' is a Store-submission packaging identity layered on the bundled
@@ -68,12 +73,18 @@ if (store && buildCommit) {
 
 /** @typedef {import("./product-identity.d.cts")} ProductIdentity */
 
+// The pandora variant carries Pandora's own package identity (matching the
+// Pandora Windows client, com.pandora.client.windows): the OS must never see
+// the upstream Hermes brand — appId drives AppUserModelId (taskbar grouping,
+// notification identity), the PE version resource and the userData family.
+const pandoraAppId = variant === 'pandora' ? 'com.pandora.client.windows' : null
+
 /** @type {ProductIdentity} */
 const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  appId: pandoraAppId ?? `com.nousresearch.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,

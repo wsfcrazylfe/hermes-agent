@@ -64,6 +64,66 @@ const nousAltTint = (pct: number) => `color-mix(in srgb, ${NOUS_ALT_BLUE} ${pct}
 const nousAltTintTransparent = (pct: number) => `color-mix(in srgb, ${NOUS_ALT_BLUE} ${pct}%, transparent)`
 
 export const THEME_PRESET_PALETTES = {
+  // Pandora (first-party): the M3 token palette ported from the Pandora client's
+  // design/tokens.rs — neutral blue-grey scale, near-black primary action
+  // (inverted in dark), blue reserved for information and links, amber
+  // secondary container.
+  pandora: {
+    colors: {
+      background: '#fcfcfe',
+      foreground: '#0f1115',
+      card: '#f9fafb',
+      cardForeground: '#0f1115',
+      muted: '#f1f3f5',
+      mutedForeground: '#61666b',
+      popover: '#ffffff',
+      popoverForeground: '#0f1115',
+      primary: '#0f1115',
+      primaryForeground: '#ffffff',
+      secondary: '#ffe08a',
+      secondaryForeground: '#0f1115',
+      accent: '#d8e2ff',
+      accentForeground: '#0a1b33',
+      border: '#e5e6e8',
+      input: '#ffffff',
+      ring: '#0f1115',
+      midground: '#0a1b33',
+      midgroundForeground: '#ffffff',
+      composerRing: '#0a1b33',
+      destructive: '#cf222e',
+      destructiveForeground: '#ffffff',
+      sidebarBackground: '#f1f3f5',
+      sidebarForeground: '#0f1115'
+    },
+    dark: {
+      colors: {
+        background: '#141518',
+        foreground: '#e6e8ea',
+        card: '#1d2024',
+        cardForeground: '#e6e8ea',
+        muted: '#24272c',
+        mutedForeground: '#9aa1a8',
+        popover: '#1d2024',
+        popoverForeground: '#e6e8ea',
+        primary: '#e6e8ea',
+        primaryForeground: '#141518',
+        secondary: '#4a3f1d',
+        secondaryForeground: '#ffe08a',
+        accent: '#3b5bab',
+        accentForeground: '#e6e8ea',
+        border: '#2a2e33',
+        input: '#24272c',
+        ring: '#e6e8ea',
+        midground: '#8fb0ff',
+        midgroundForeground: '#141518',
+        composerRing: '#8fb0ff',
+        destructive: '#f85149',
+        destructiveForeground: '#ffffff',
+        sidebarBackground: '#101216',
+        sidebarForeground: '#e6e8ea'
+      }
+    }
+  },
   github: {
     colors: {
       background: '#ffffff',
