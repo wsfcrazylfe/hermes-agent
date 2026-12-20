@@ -15,7 +15,13 @@ import { $backendUpdateApply, $backendUpdateStatus, $desktopVersion, $updateAppl
  * string should rebuild the palette's groups. Null in a Webapp served by
  * Hermes Cloud, where nothing is updatable, so the row is not listed at all.
  */
+import { IS_PANDORA } from '@/lib/product-variant'
+
 export function useUpdateRowLabel(): null | string {
+  // The pandora variant maintains its own servers: no update row.
+  if (IS_PANDORA) {
+    return null
+  }
   const { t } = useI18n()
   const connection = useStore($connection)
   const desktopVersion = useStore($desktopVersion)

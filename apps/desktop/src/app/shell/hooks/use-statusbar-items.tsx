@@ -25,6 +25,7 @@ import { Codicon } from '@/components/ui/codicon'
 import { GlyphSpinner } from '@/components/ui/glyph-spinner'
 import type { DesktopUpdateStatus } from '@/global'
 import { type Translations, useI18n } from '@/i18n'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { shouldOfferLocalReveal } from '@/lib/desktop-fs'
 import { statusBarGatewayHealth } from '@/lib/gateway-health-pill'
 import {
@@ -180,8 +181,8 @@ function buildBackendVersionItem({
   waitingCount,
   waitingForIdle
 }: BackendVersionItemInput): StatusbarItem | null {
-  // Hermes Cloud updates its agents itself: no backend pill, as outside remote mode.
-  if (connectionMode !== 'remote' || cloudOwnsBackend) {
+  // The pandora variant maintains its own servers: no update pill at all.
+  if (IS_PANDORA || connectionMode !== 'remote' || cloudOwnsBackend) {
     return null
   }
 

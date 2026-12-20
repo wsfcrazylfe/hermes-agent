@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip } from '@/components/ui/tooltip'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { useI18n } from '@/i18n'
 import { X } from '@/lib/icons'
 import { $backendUpdateWait } from '@/store/backend-update-wait'
@@ -109,36 +110,6 @@ export function TrayCard({ action, clear: ownClear, description, glyph, title, u
 
 /** The waiting update (store/update-signal.ts), while nothing is installing it: the rail's update row
  *  carries the install itself. */
-const $pendingUpdate = computed($updateSignal, signal =>
-  signal && signal.phase !== 'installing' ? { news: signal.news, target: signal.target } : null
-)
-
-function AppUpdateCard({ close, unseen }: TrayCardProps) {
-  const copy = useDiscoveryCopy().updateItem
-
-  return (
-    <TrayCard
-      action={{
-        label: copy.action,
-        run: () => {
-          close()
-          const target = $pendingUpdate.get()?.target
-
-          // An update waiting on another saved machine is that machine's own Update, on Settings ▸ Machines.
-          if (target === 'machines') {
-            openMachinesSettings()
-          } else {
-            startActiveUpdate(target)
-          }
-        }
-      }}
-      description={copy.description}
-      glyph="zap"
-      title={copy.title}
-      unseen={unseen}
-    />
-  )
-}
 
 const $backendUpdateWaitItem = computed(
   [$backendUpdateApply, $backendUpdateWait, $updateOverlayOpen],
@@ -353,7 +324,6 @@ function RoutineResultCard({ close, unseen }: TrayCardProps) {
 export const TRAY_ITEMS: readonly TrayItemDefinition[] = [
   { id: 'sign-up', $state: $signUpItem, Card: SignUpCard },
   { id: 'routine-result', $state: $routineResultItem, Card: RoutineResultCard },
-  { id: 'app-update', $state: $pendingUpdate, Card: AppUpdateCard },
   { id: 'backend-update-wait', $state: $backendUpdateWaitItem, Card: BackendUpdateWaitCard },
   { id: 'usage-stats', $state: $usageStatsItem, Card: UsageStatsCard },
   {

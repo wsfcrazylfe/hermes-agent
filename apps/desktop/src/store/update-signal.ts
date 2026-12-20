@@ -9,6 +9,7 @@ import { computed } from 'nanostores'
 
 import { windowPrimaryRowId } from '@/app/gateway/hooks/cloud-primary'
 import type { DesktopUpdateStage } from '@/global'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { $cloudOwnsUpdates, updateTargetFor } from '@/store/cloud-updates'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $activeConnectionId } from '@/store/connections'
@@ -29,7 +30,7 @@ export type UpdateSignal =
   | { phase: 'installing'; target: UpdateTarget; stage: DesktopUpdateStage }
 
 const $windowUpdateSignal = computed(
-  [$connection, $cloudOwnsUpdates, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
+  [$connection, IS_PANDORA ? new Set<string>() : $cloudOwnsUpdates, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
   (connection, cloudOwns, client, backend, clientApply, backendApply): null | UpdateSignal => {
     const target = updateTargetFor(connection)
     const apply = target === 'backend' ? backendApply : clientApply

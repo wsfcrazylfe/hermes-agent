@@ -2100,3 +2100,6 @@ export interface BackendExit {
   code: number | null
   signal: string | null
 }
+
+// Build-time product variant flag (vite define; false in dev).
+declare const __PANDORA_VARIANT__: boolean | undefined

@@ -2,6 +2,7 @@ import { LOCAL_CONNECTION_ID } from '@pandora/shared'
 
 import type { DesktopConnectionsRegistry, DesktopRegistryConnection } from '@/global'
 import { localBootstrapNeeded } from '@/lib/local-backend-probe'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { cloudMachineAsleep } from '@/store/cloud-machine-sleep'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $fleetRoster } from '@/store/fleet-roster'
@@ -35,7 +36,7 @@ function persistentGatewayIds(registry: DesktopConnectionsRegistry | null, prima
   // A synced Hermes Cloud machine is kept only once the roster found it awake: a kept socket to a
   // sleeping one redials it every tick and wakes it. Opening it from the UI still dials it.
   return (registry?.connections ?? [])
-    .filter(c => !servedByPrimary(c, primary) && !cloudMachineAsleep(c.id))
+    .filter(c => !servedByPrimary(c, primary) && !IS_PANDORA && !cloudMachineAsleep(c.id))
     .map(c => c.id)
 }
 

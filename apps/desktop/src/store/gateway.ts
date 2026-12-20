@@ -20,6 +20,7 @@ import { isMissingRpcMethod } from '@/lib/gateway-rpc'
 import { traceIdentityChange } from '@/lib/identity-trace'
 import { isPermanentLocalGatewayEnsureError } from '@/lib/local-gateway-ensure-failure'
 import { RECONNECT_ATTEMPT_TIMEOUT_MS, SOURCE_SWITCH_DIAL_TIMEOUT_MS, withTimeout } from '@/lib/with-timeout'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { cloudDialFailure } from '@/store/cloud-dial-failure'
 import { assertCloudMachineAwake, cloudMachineAsleep } from '@/store/cloud-machine-sleep'
 import { reportConnectionSocket, retireConnectionSocket } from '@/store/connection-sockets'
@@ -717,7 +718,7 @@ async function reconnectSecondary(entry: Secondary, wake = false): Promise<void>
     (entry.reconnecting && !wake) ||
     !entry.wantOpen ||
     isOpen(entry.gateway) ||
-    (g.activeKey !== entry.scope && cloudMachineAsleep(entry.connectionId))
+    (g.activeKey !== entry.scope && !IS_PANDORA && cloudMachineAsleep(entry.connectionId))
   ) {
     return
   }
@@ -1867,7 +1868,7 @@ export function reconnectSecondaryGateways({ forceOpenSockets = false }: { force
     // A backend main retired for a foreground open stays parked: redialing it from a focus/wake
     // nudge would queue a background spawn for the slot the retirement just freed; so does a Cloud
     // machine whose dial met a real failure (stopped). The next click re-arms either.
-    if (g.reauthFailures.has(entry.scope) || cloudDialFailure(entry.connectionId)) {
+    if (g.reauthFailures.has(entry.scope) || (!IS_PANDORA && cloudDialFailure(entry.connectionId))) {
       continue
     }
 

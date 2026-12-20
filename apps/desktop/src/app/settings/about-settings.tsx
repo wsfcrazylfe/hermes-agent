@@ -4,6 +4,7 @@ import { type ReactElement, useEffect, useState } from 'react'
 import { UpdateStatusCard, VersionBundleNotice, VersionHero } from '@/components/update-status'
 import { hasVersionDetailRows, VersionDetails } from '@/components/version-details'
 import type { DesktopVersionInfo } from '@/global'
+import { IS_PANDORA } from '@/lib/product-variant'
 import { useI18n } from '@/i18n'
 import { RefreshCw } from '@/lib/icons'
 import { $cloudOwnsUpdates } from '@/store/cloud-updates'
@@ -162,12 +163,14 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
       <SettingsPageDescription>{pages.intro.about}</SettingsPageDescription>
       <SettingsOverview>
         <VersionBundleNotice version={version} />
+        {IS_PANDORA ? null : (
         <MachineVersionList
           checkWindowBackend={showBackend}
           id={settingElementId(SETTING_IDS.about.updates)}
           remote={remote}
         />
-        {(hasClientChannel || hasBackendChannel || hasPrestage) && (
+        )}
+        {!IS_PANDORA && (hasClientChannel || hasBackendChannel || hasPrestage) && (
           <SettingsGroup title={t.settings.about.updates}>
             <SettingsCard>
               {!clientOwned && <UpdateChannelRow />}

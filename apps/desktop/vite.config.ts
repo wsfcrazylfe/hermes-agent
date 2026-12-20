@@ -137,6 +137,11 @@ const emojibaseAssets = () => ({
 
 export default defineConfig(({ command }) => ({
   base: './',
+  // Build-time product variant flag (product-identity.cjs reads the same env).
+  // The pandora variant hides upstream-only surfaces (updates, cloud machines).
+  define: {
+    __PANDORA_VARIANT__: JSON.stringify(process.env.HERMES_DESKTOP_VARIANT === 'pandora')
+  },
   plugins: [react(), cachedCompilerPass(command), tailwindcss(), emojibaseAssets()],
   css: {
     // Pin an explicit (empty) PostCSS config. Tailwind is handled entirely by

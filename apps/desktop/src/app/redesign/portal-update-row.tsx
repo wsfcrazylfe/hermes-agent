@@ -37,7 +37,13 @@ function machinesLabel(machines: readonly MachineBehind[], copy: MachineVersionC
  * the same Updates window those pills and Settings ▸ System do, or, when the update waits on another
  * saved machine, Settings ▸ Machines.
  */
+import { IS_PANDORA } from '@/lib/product-variant'
+
 export function PortalUpdateRow() {
+  // The pandora variant maintains its own servers: no update row.
+  if (IS_PANDORA) {
+    return null
+  }
   const { t } = useI18n()
   const copy = useDiscoveryCopy()
   const signal = useStore($updateSignal)
