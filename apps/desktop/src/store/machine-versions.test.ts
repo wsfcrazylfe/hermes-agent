@@ -115,7 +115,7 @@ describe('each machine reports its own version', () => {
 
   it('lists only machines the app can update as behind', () => {
     $connectionsRegistry.set({
-      connections: [row('cloudy'), row('cloud-hosted', { kind: 'cloud' }), row('studio')],
+      connections: [row('cloudy'), row('cloud-hosted', { kind: 'remote' }), row('studio')],
       launchMode: 'primary',
       primary: 'local',
       version: 2

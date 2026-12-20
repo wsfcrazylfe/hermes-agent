@@ -37,7 +37,7 @@ const registry: DesktopConnectionsRegistry = {
       tokenSet: true,
       url: 'https://agent.example.com'
     },
-    { autoDiscovered: true, authMode: 'oauth', id: 'c-cloud', installId: 'same-box', kind: 'cloud', label: 'Cloud 1', tokenPreview: null, tokenSet: false }
+    { autoDiscovered: true, authMode: 'oauth', id: 'c-cloud', installId: 'same-box', kind: 'remote', label: 'Cloud 1', tokenPreview: null, tokenSet: false }
   ],
   launchMode: 'last-used',
   primary: 'c-ssh',
@@ -161,7 +161,7 @@ describe('desktop connection metrics', () => {
     // A window whose cached gate outlived a withdrawal in another window records nothing.
     setConnectionMetricsPermit(() => false)
     await noteConnectionInUse('scope-stale', 'c-url', DAY1)
-    noteConnectionSwitch('cloud', false, 'ok', DAY1)
+    noteConnectionSwitch('remote', false, 'ok', DAY1)
     setConnectionMetricsPermit(() => true)
 
     const { calls, request } = recorder()

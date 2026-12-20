@@ -51,7 +51,7 @@ it('keeps equal profile names on separate gateways and routes section creation a
       connections: [
         { id: 'local', label: 'This computer', kind: 'local', tokenSet: false, tokenPreview: null },
         { id: 'remote-1', label: 'Homelab', kind: 'remote', tokenSet: false, tokenPreview: null },
-        { id: 'cloud-1', label: 'Cloud workspace', kind: 'cloud', tokenSet: false, tokenPreview: null }
+        { id: 'cloud-1', label: 'Cloud workspace', kind: 'remote', tokenSet: false, tokenPreview: null }
       ]
     })
     $profiles.set([

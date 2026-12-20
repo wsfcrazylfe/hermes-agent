@@ -50,24 +50,24 @@ export interface DesktopNativeTokenDeps {
   /** POST {gateway}/auth/native/refresh → parsed token set. */
   refreshGatewayTokens: (baseUrl: string, tokens: NativeTokenSet) => Promise<NativeTokenSet>
   /** Routing hint: portal discovery recorded this URL as a cloud agent dashboard. */
-  isCloudAgentUrl: (baseUrl: string) => boolean
+  isCloudAgentUrl?: (baseUrl: string) => boolean
   /**
    * The exchange audience: the agent id a RECENT portal discovery confirmed
    * for this URL (running one if needed), or null. Rejects with a transient
    * cloudDiscoveryUnavailable error when the portal cannot be reached.
    */
-  confirmedCloudAgentId: (baseUrl: string) => Promise<null | string>
+  confirmedCloudAgentId?: (baseUrl: string) => Promise<null | string>
   /**
    * Whether the latest portal snapshot still binds this URL to this agent.
    * Checked after every exchange: a discovery landing mid-flight can re-bind
    * or drop the URL, and the bearer must then not be stored for it.
    */
-  isCloudBindingCurrent: (baseUrl: string, agentId: string) => boolean
+  isCloudBindingCurrent?: (baseUrl: string, agentId: string) => boolean
   /** §5 exchange for one agent, by the account that serves `baseUrl` (cloud-machines.ts).
    *  `rejectedToken` is the bearer the agent just refused (a forced re-exchange): never returned. */
-  exchangeForAgent: (agentId: string, baseUrl: string, rejectedToken?: string) => Promise<NativeTokenSet>
+  exchangeForAgent?: (agentId: string, baseUrl: string, rejectedToken?: string) => Promise<NativeTokenSet>
   /** Whether a live account can mint for `baseUrl`. */
-  hasLivePortalSession: (baseUrl: string) => boolean
+  hasLivePortalSession?: (baseUrl: string) => boolean
   /** Whether a SAVED connection (config or registry) names this URL with mode 'cloud'. */
   isSavedCloudConnection?: (baseUrl: string) => boolean
 }
@@ -83,12 +83,17 @@ export function isNativeRefreshAuthRejection(error: unknown): boolean {
 
 export function createNativeTokenCoordinatorDeps(deps: DesktopNativeTokenDeps): NativeAccessTokenCoordinatorDeps {
   const nowSeconds = () => deps.nowSeconds?.() ?? Math.floor(Date.now() / 1_000)
+  const isCloudAgentUrl = (baseUrl: string) => deps.isCloudAgentUrl?.(baseUrl) ?? false
 
   async function exchangeForCurrentBinding(
     baseUrl: string,
     agentId: string,
     rejectedToken?: string
   ): Promise<NativeTokenSet> {
+    if (!deps.exchangeForAgent || !deps.isCloudBindingCurrent) {
+      throw cloudAgentAccessLostError()
+    }
+
     const tokens = await deps.exchangeForAgent(agentId, baseUrl, rejectedToken)
 
     if (!deps.isCloudBindingCurrent(baseUrl, agentId)) {
@@ -101,12 +106,12 @@ export function createNativeTokenCoordinatorDeps(deps: DesktopNativeTokenDeps): 
 
   async function reExchange(baseUrl: string, tokens: NativeTokenSet, forced: boolean): Promise<NativeTokenSet> {
     try {
-      const agentId = await deps.confirmedCloudAgentId(baseUrl)
+      const agentId = deps.confirmedCloudAgentId ? await deps.confirmedCloudAgentId(baseUrl) : null
 
       if (!agentId) {
         // Still routed as cloud = the throttle blocked a confirmation
         // (transient). Otherwise the portal no longer lists this URL.
-        throw deps.isCloudAgentUrl(baseUrl) ? cloudDiscoveryUnavailableError() : cloudAgentAccessLostError()
+        throw isCloudAgentUrl(baseUrl) ? cloudDiscoveryUnavailableError() : cloudAgentAccessLostError()
       }
 
       // The confirming discovery re-bound this URL and cleared its bearer
@@ -147,21 +152,21 @@ export function createNativeTokenCoordinatorDeps(deps: DesktopNativeTokenDeps): 
     isRefreshAuthRejection: isNativeRefreshAuthRejection,
     isSurfacedRejection: isCloudSignInRequired,
     // A cloud agent bearer has no refresh token but renews by re-exchange.
-    canRefresh: (tokens, baseUrl) => deps.isCloudAgentUrl(baseUrl) || Boolean(tokens.refreshToken),
+    canRefresh: (tokens, baseUrl) => isCloudAgentUrl(baseUrl) || Boolean(tokens.refreshToken),
     refreshTokens: (baseUrl, tokens, context) =>
-      deps.isCloudAgentUrl(baseUrl)
+      isCloudAgentUrl(baseUrl)
         ? reExchange(baseUrl, tokens, Boolean(context?.forced))
         : deps.refreshGatewayTokens(baseUrl, tokens),
     bootstrapTokens: async baseUrl => {
-      if (!deps.hasLivePortalSession(baseUrl)) {
+      if (!deps.hasLivePortalSession?.(baseUrl)) {
         return null
       }
 
-      if (!deps.isCloudAgentUrl(baseUrl) && !deps.isSavedCloudConnection?.(baseUrl)) {
+      if (!isCloudAgentUrl(baseUrl) && !deps.isSavedCloudConnection?.(baseUrl)) {
         return null
       }
 
-      const agentId = await deps.confirmedCloudAgentId(baseUrl)
+      const agentId = await deps.confirmedCloudAgentId?.(baseUrl)
 
       return agentId ? exchangeForCurrentBinding(baseUrl, agentId) : null
     }

@@ -644,7 +644,7 @@ describe('a Webapp on a machine with saved gateway connections', () => {
   })
 
   it('reaches a Cloud machine on bring-up only for the user’s own open, never for any other dial', async () => {
-    const cloud = { ...MINI, cloudAccountId: 'acct', cloudMachineId: 'm1', kind: 'cloud' as const }
+    const cloud = { ...MINI, cloudAccountId: 'acct', cloudMachineId: 'm1', kind: 'remote' as const }
     const requests = servingGateway({ mini: { own: 'default', row: cloud }, miniAsleep: true })
     const desktop = install()
     await desktop.connections!.list()
@@ -661,7 +661,7 @@ describe('a Webapp on a machine with saved gateway connections', () => {
   })
 
   it('never dials a sleeping Cloud machine’s socket for an automatic redial; the user’s open still does', async () => {
-    const cloud = { ...MINI, cloudAccountId: 'acct', cloudMachineId: 'm1', kind: 'cloud' as const }
+    const cloud = { ...MINI, cloudAccountId: 'acct', cloudMachineId: 'm1', kind: 'remote' as const }
     const requests = servingGateway({ mini: { own: 'default', row: cloud }, miniAsleep: true })
     const desktop = install()
     await desktop.connections!.list()

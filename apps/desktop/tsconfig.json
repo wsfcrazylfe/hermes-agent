@@ -24,6 +24,7 @@
       "@pandora/shared/color": ["../shared/src/color.ts"],
       "@pandora/shared/i18n": ["../shared/src/i18n.ts"],
       "@pandora/shared/translucency": ["../shared/src/translucency.ts"],
+      "@pandora/shared/*": ["../shared/src/*"],
       "@pandora/shared": ["../shared/src/index.ts"]
     }
   },

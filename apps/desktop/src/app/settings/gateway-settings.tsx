@@ -1,4 +1,3 @@
-import { isGatewayReauthRequired } from '@pandora/shared'
 import { useStore } from '@nanostores/react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -11,7 +10,6 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { DesktopConnectionConfigInput } from '@/global'
 import { useI18n } from '@/i18n'
-import { reestablishCloudAgentSession } from '@/lib/cloud-agent-session'
 import { hostHas } from '@/lib/host-capabilities'
 import { AlertCircle, FileText, Globe, Loader2 } from '@/lib/icons'
 import { coerceRemoteUrlScheme } from '@/lib/remote-url'
@@ -19,8 +17,7 @@ import { cn } from '@/lib/utils'
 import {
   $activeConnectionId,
   $connectionsRegistry,
-  refreshConnectionsRegistry,
-  selectConnection
+  refreshConnectionsRegistry
 } from '@/store/connections'
 import { managedUpdatesSupported } from '@/store/managed-updates'
 import { notify, notifyError, readableError } from '@/store/notifications'
@@ -29,8 +26,6 @@ import { requestRoute } from '@/store/recovery-requests'
 import { $connection } from '@/store/session'
 import { usePortalShell } from '@/store/shell-variant'
 
-import { CloudModePanel } from './cloud-mode-panel'
-import { CloudSignInPendingRow } from './cloud-sign-in-pending'
 import { ConnectionsRegistrySection } from './connections-registry'
 import { CONTROL_TEXT } from './constants'
 import { GatewayAutostartSetting, useGatewayAutostartShown } from './gateway-autostart-setting'
@@ -63,7 +58,6 @@ export interface GatewaySettingsState {
   // disk (opted-in on a machine without secure storage). Drives the warning banner.
   remoteTokenPlainText: boolean
   remoteUrl: string
-  cloudOrg: string
   sshHost: string
   sshUser: string
   sshPort: number | null
@@ -84,7 +78,6 @@ const EMPTY_STATE: GatewaySettingsState = {
   secureTokenStorage: true,
   remoteTokenPlainText: false,
   remoteUrl: '',
-  cloudOrg: '',
   sshHost: '',
   sshUser: '',
   sshPort: null,
@@ -103,10 +96,6 @@ export function normalizeGatewaySettingsState(
   const defined = Object.fromEntries(Object.entries(config).filter(([, value]) => value != null))
 
   return { ...EMPTY_STATE, ...defined }
-}
-
-export function savedCloudConnectionUrl(config: Pick<GatewaySettingsState, 'mode' | 'remoteUrl'>): string {
-  return config.mode === 'cloud' ? config.remoteUrl.trim().replace(/\/+$/, '').toLowerCase() : ''
 }
 
 interface GatewaySettingsProps {
@@ -329,12 +318,6 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
   // so confirm resumes the right one.
   const [plainTextConfirm, setPlainTextConfirm] = useState<null | { apply: boolean }>(null)
 
-  // --- Hermes Cloud (cloud mode) state ---
-  // Accounts and machines live on the gateway (CloudModePanel); this page keeps only the saved-row
-  // switch and its re-auth: a pending browser sign-in and which row is mid-connect.
-  const [cloudBrowserPending, setCloudBrowserPending] = useState(false)
-  const [cloudConnectingId, setCloudConnectingId] = useState<null | string>(null)
-
   useEffect(() => {
     let cancelled = false
     const desktop = window.hermesDesktop
@@ -372,64 +355,6 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
   // OAuth login button or the session-token entry box. The effective auth mode
   // prefers a fresh probe result over the saved value.
   const trimmedUrl = coerceRemoteUrlScheme(state.remoteUrl)
-
-  // A saved cloud connection's gateway session can lapse while the app sits
-  // on a local-primary device — the dial then rejects with a reauth-shaped
-  // error whose copy points here ("Open Settings → Gateway and sign in
-  // again"), yet nothing else in Settings re-authenticates a cloud row. Run
-  // the one recovery that exists for this state — drop the lapsed bearer,
-  // ensure the portal session (browser sign-in, with Copy link / Cancel while
-  // pending), exchange for the agent — then retry the switch once. A cancelled
-  // browser sign-in ends quietly; everything else stays a plain failed switch.
-  const selectSavedCloudWithReauth = async (id: string, dashboardUrl?: string) => {
-    try {
-      await selectConnection(id)
-    } catch (error) {
-      if (!isGatewayReauthRequired(error)) {
-        throw error
-      }
-
-      const desktop = window.hermesDesktop
-
-      // Cloud registry URLs are the persisted agent dashboardUrl. Keep saved
-      // rows usable without discovery, but never run the cascade against ''.
-      if (!desktop?.cloud || !dashboardUrl) {
-        throw error
-      }
-
-      const outcome = await reestablishCloudAgentSession(desktop, dashboardUrl, {
-        onBrowserSignIn: setCloudBrowserPending
-      })
-
-      if (outcome === 'cancelled') {
-        return
-      }
-
-      if (outcome !== 'connected') {
-        notify({
-          kind: 'warning',
-          title: t.boot.failure.signInIncompleteTitle,
-          message: t.boot.failure.browserSignInIncompleteMessage
-        })
-
-        throw error
-      }
-
-      await selectConnection(id)
-    }
-  }
-
-  const activateSavedCloud = async (id: string, dashboardUrl?: string) => {
-    setCloudConnectingId(id)
-
-    try {
-      await selectSavedCloudWithReauth(id, dashboardUrl)
-    } catch (err) {
-      notifyError(err, g.cloudConnectFailed)
-    } finally {
-      setCloudConnectingId(null)
-    }
-  }
 
   useEffect(() => {
     // One-directional: a saved host that isn't in the suggestions must render
@@ -744,18 +669,6 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
           onSelect={mode => setState(current => ({ ...current, mode }))}
         />
 
-        {/* Hermes Cloud: the Nous account the gateway holds, its machines and the saved Cloud rows.
-          Replaces the URL/token form while in cloud mode. */}
-        {state.mode === 'cloud' && !state.envOverride ? (
-          <CloudModePanel
-            activeConnectionId={activeConnectionId}
-            connectingId={cloudConnectingId}
-            connections={registry?.connections ?? []}
-            onUse={(id, url) => void activateSavedCloud(id, url)}
-            pending={cloudBrowserPending ? <CloudSignInPendingRow copy={g} /> : null}
-          />
-        ) : null}
-
         {/* An env-pinned remote (HERMES_DESKTOP_REMOTE_URL) still renders this
           block: the override pins the URL/mode, but the browser SESSION is not
           env-owned — docs promise "you still sign in from the Gateway settings
@@ -890,11 +803,7 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
 
         {lastTest ? <div className={cn('text-xs text-primary', !redesign && 'mt-4')}>{lastTest}</div> : null}
 
-        {/* Test/Save apply to local + remote. Cloud connects via the agent picker
-          above (which applies a cloud connection on select), so its only
-          bottom-row action would be redundant — hidden in cloud mode. */}
-        {state.mode !== 'cloud' ? (
-          <GatewayConnectionActions
+        <GatewayConnectionActions
             embedded={embedded}
             envOverride={state.envOverride}
             mode={state.mode}
@@ -908,7 +817,7 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
             sshHost={state.sshHost}
             testing={testing}
           />
-        ) : null}
+
 
         {embedded ? null : <GatewayPageTail keychain={keychainEncryption} standalone={standalone} />}
       </SettingsOverview>

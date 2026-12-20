@@ -1,6 +1,6 @@
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
-import { Check, Cloud, Globe, HelpCircle, Monitor, Terminal } from '@/lib/icons'
+import { Check, Globe, HelpCircle, Monitor, Terminal } from '@/lib/icons'
 import { selectableCardClass } from '@/lib/selectable-card'
 import { cn } from '@/lib/utils'
 import { usePortalShell } from '@/store/shell-variant'
@@ -10,7 +10,7 @@ import { SETTING_IDS, settingElementId } from './settings-manifest'
 import { useSettingsPagesCopy } from './settings-pages-copy'
 
 /** What the native app's own connection runs against: the Gateways page's connection form. */
-export type GatewayMode = 'local' | 'remote' | 'cloud' | 'ssh'
+export type GatewayMode = 'local' | 'remote' | 'ssh'
 
 interface ModeCardProps {
   active: boolean
@@ -24,8 +24,8 @@ interface ModeCardProps {
 }
 
 // Classic reads local-first; the redesign leads with the hosted option (18563:12326).
-const CLASSIC_MODE_ORDER: readonly GatewayMode[] = ['local', 'cloud', 'remote', 'ssh']
-const REDESIGN_MODE_ORDER: readonly GatewayMode[] = ['cloud', 'remote', 'ssh', 'local']
+const CLASSIC_MODE_ORDER: readonly GatewayMode[] = ['local', 'remote', 'ssh']
+const REDESIGN_MODE_ORDER: readonly GatewayMode[] = ['remote', 'ssh', 'local']
 
 function ModeHint({ hint }: { hint: string }) {
   return (
@@ -103,7 +103,6 @@ export function GatewayModeSection({ mode, disabled, onSelect }: GatewayModeSect
 
   const cards: Record<GatewayMode, Omit<ModeCardProps, 'active' | 'disabled' | 'mode' | 'onSelect'>> = {
     local: { description: g.localDesc, icon: Monitor, title: g.localTitle },
-    cloud: { description: g.cloudDesc, icon: Cloud, title: g.cloudTitle },
     remote: { description: g.remoteDesc, hint: g.remoteAuthHint, icon: Globe, title: g.remoteTitle },
     ssh: { description: g.sshDesc, hint: g.sshTrustHint, icon: Terminal, title: g.sshTitle }
   }

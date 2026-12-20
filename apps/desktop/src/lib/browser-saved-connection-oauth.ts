@@ -63,7 +63,7 @@ async function savedConnectionFor(
   const result = await saved.connections.save({
     ...(known ? { id: known.id } : {}),
     authMode: 'oauth',
-    kind: identity?.kind === 'cloud' ? 'cloud' : 'remote',
+    kind: 'remote',
     label,
     url: remoteUrl
   })

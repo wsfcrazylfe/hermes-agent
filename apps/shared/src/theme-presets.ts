@@ -44,6 +44,7 @@ export interface ThemePresetColors {
   destructive: string
   destructiveForeground: string
   sidebarBackground?: string
+  sidebarForeground?: string
   sidebarBorder?: string
   userBubble?: string
   userBubbleBorder?: string
@@ -95,9 +96,8 @@ export const THEME_PRESET_PALETTES = {
       sidebarBackground: '#f1f3f5',
       sidebarForeground: '#0f1115'
     },
-    dark: {
-      colors: {
-        background: '#141518',
+    darkColors: {
+      background: '#141518',
         foreground: '#e6e8ea',
         card: '#1d2024',
         cardForeground: '#e6e8ea',
@@ -120,8 +120,7 @@ export const THEME_PRESET_PALETTES = {
         destructive: '#f85149',
         destructiveForeground: '#ffffff',
         sidebarBackground: '#101216',
-        sidebarForeground: '#e6e8ea'
-      }
+      sidebarForeground: '#e6e8ea'
     }
   },
   github: {

@@ -19,7 +19,7 @@ export interface TerminalGateway {
  *  Cloud gateway through its host terminal. Elsewhere the shell runs on This device. */
 const opensOnOwnHost = (connection: Pick<DesktopRegistryConnection, 'kind'>): boolean =>
   connection.kind === 'ssh' ||
-  (hostHas('remoteHostTerminals') && (connection.kind === 'remote' || connection.kind === 'cloud'))
+  (hostHas('remoteHostTerminals') && connection.kind === 'remote')
 
 /** Where a shell for `connectionId` runs: on that gateway's own host when it
  *  has a shell path (`opensOnOwnHost`), else here, and the tab says so.

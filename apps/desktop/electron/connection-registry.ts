@@ -167,8 +167,6 @@ export interface ConnectionRegistry {
   connections: RegistryConnection[]
   /** Entries preserved from a malformed load — absent when empty. */
   quarantined?: QuarantinedRegistryEntry[]
-  /** Cloud machines the user explicitly disconnected — skipped by auto-discovery until reconnected or signed out. */
-  disconnectedCloudMachines?: CloudMachineLink[]
 }
 
 // ── Labels and ids ──────────────────────────────────────────────────────────
@@ -1059,9 +1057,6 @@ export interface ConnectionInput {
   authMode?: string
   token?: unknown
   headers?: Record<string, unknown>
-  org?: string
-  /** Cloud instance name, separate from the user-editable label. */
-  name?: string
   host?: string
   user?: string
   port?: number | string
@@ -1208,18 +1203,6 @@ export function normalizeConnectionInput(input: ConnectionInput, registry: Conne
       }
     }
 
-    const name = String(input.name || '').trim()
-
-    if (kind === 'remote' && name) {
-      entry.name = name
-    }
-
-    const org = String(input.org || '').trim()
-
-    if (kind === 'remote' && org) {
-      entry.org = org
-    }
-
     return entry
   }
 
@@ -1248,14 +1231,6 @@ export function mergeConnectionInput(input: ConnectionInput, existing?: null | R
 
   inherit('url')
   inherit('authMode')
-  inherit('org')
-
-  if (
-    input.kind === 'remote' &&
-    (input.url === undefined || normalizeRemoteBaseUrl(input.url) === normalizeRemoteBaseUrl(existing.url))
-  ) {
-    inherit('name')
-  }
 
   inherit('host')
   inherit('keyPath')
@@ -1297,7 +1272,6 @@ export function connectionDialFieldsChanged(before: RegistryConnection, after: R
   const fields: (keyof RegistryConnection)[] = [
     'url',
     'authMode',
-    'org',
     'host',
     'user',
     'port',
@@ -1447,18 +1421,6 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
           clean.headers = storedHeaders
         }
 
-        const name = String(entry.name || '').trim()
-
-        if (kind === 'remote' && name) {
-          clean.name = name
-        }
-
-        const org = String(entry.org || '').trim()
-
-        if (kind === 'remote' && org) {
-          clean.org = org
-        }
-
 
       } else if (kind === 'ssh') {
         const ssh = normalizeSshConfig({ ...entry, mode: 'ssh' })
@@ -1496,8 +1458,7 @@ export function normalizeRegistry(raw: unknown): ConnectionRegistry {
     primary,
     launchMode: parsed.launchMode === 'last-used' ? 'last-used' : 'primary',
     lastUsed: connections.some(c => c.id === storedLastUsed) ? storedLastUsed : primary,
-    connections,
-    ...disconnectedCloudMachinesField(parsed.disconnectedCloudMachines)
+    connections
   }
 
   if (quarantined.length > 0) {
@@ -1563,18 +1524,6 @@ export function migrateV1ToRegistry(v1: unknown): ConnectionRegistry {
 
     if (Object.keys(v1Headers).length > 0) {
       entry.headers = v1Headers
-    }
-
-    const name = String(block.name || '').trim()
-
-    if (kind === 'remote' && name) {
-      entry.name = name
-    }
-
-    const org = String(block.org || '').trim()
-
-    if (kind === 'remote' && org) {
-      entry.org = org
     }
 
     connections.push(entry)
@@ -1695,16 +1644,11 @@ export function removeConnection(registry: ConnectionRegistry, id: string): Conn
 
   const primary = registry.primary === id ? LOCAL_CONNECTION_ID : registry.primary
 
-  const disconnectedCloudMachines = link
-    ? normalizeDisconnectedCloudMachines([...(registry.disconnectedCloudMachines || []), link])
-    : registry.disconnectedCloudMachines
-
   return {
     ...registry,
     primary,
     lastUsed: registry.lastUsed === id ? primary : registry.lastUsed,
-    connections: registry.connections.filter(c => c.id !== id),
-    ...(disconnectedCloudMachines?.length ? { disconnectedCloudMachines } : {})
+    connections: registry.connections.filter(c => c.id !== id)
   }
 }
 
@@ -1771,13 +1715,11 @@ export function reconcileAppliedGlobalConnection(
   const kind: ConnectionKind = 'remote'
 
   const hostLabel = hostLabelFromBaseUrl(url) || 'Remote gateway'
-  const name = String(block.name ?? existing?.name ?? '').trim()
-
   const label =
-    existing && (!name || existing.label !== hostLabel)
+    existing && existing.label !== hostLabel
       ? existing.label
       : uniqueLabel(
-          name || hostLabel,
+          hostLabel,
           registry.connections.filter(connection => connection.id !== existing?.id).map(connection => connection.label)
         )
 
@@ -1789,9 +1731,7 @@ export function reconcileAppliedGlobalConnection(
       url,
       authMode: block.authMode,
       token: block.token,
-      headers: block.headers,
-      org: block.org,
-      name
+      headers: block.headers
     },
     registry
   )

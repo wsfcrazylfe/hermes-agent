@@ -44,7 +44,7 @@ export function isRemoteConfig(config: DesktopConnectionConfig | null | undefine
   const ssh = config as DesktopConnectionConfig & { sshHost?: string }
 
   return (
-    ((config.mode === 'remote' || config.mode === 'cloud') && Boolean(config.remoteUrl)) ||
+    (config.mode === 'remote' && Boolean(config.remoteUrl)) ||
     ((config.mode as string) === 'ssh' && Boolean(ssh.sshHost))
   )
 }

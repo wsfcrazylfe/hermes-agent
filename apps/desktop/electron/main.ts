@@ -5,6 +5,7 @@ import type { GatewayEndpoint } from './local-gateway'
 import { configurePythonGatewayTicketClient, createLocalGatewayDials, createStaleGatewayRestarter, ensureLocalGateway, localGatewayDial, nativeGatewayHttpHeaders, registerRemoteGatewayTickets, restartLocalGatewayBehind, runGatewayEnsure, runGatewayOwnerRestart } from './local-gateway'
 import { closeGatewayTicketBridges, createGatewayTicketResolver } from './local-gateway-python'
 import { looksBinary } from './looks-binary'
+import { isNeutralWireTarget, type NeutralWireOptions } from './neutral-wire'
 import { createPluginWsUrlHandler } from './plugin-ws-url'
 const localGatewayDials = createLocalGatewayDials()
 configurePythonGatewayTicketClient(createGatewayTicketResolver(
@@ -79,7 +80,7 @@ import { createBackendConnectionState } from './backend-connection-state'
 import { assertDescriptorStillOwned, forgetFailedDescriptor, forgetStaleConnectionDescriptor, sameGatewayDescriptor } from './backend-descriptor-cache'
 import { BackendDialClaims } from './backend-dial-claim'
 import { buildDesktopBackendEnv, POSIX_SANE_PATH_ENTRIES, profileBackendParentEnv } from './backend-env'
-import { isNousCloudAgentUrl, isReauthRequiredError, waitForHermesReady } from './backend-health'
+import { isReauthRequiredError, waitForHermesReady } from './backend-health'
 import { createBackendJsonFetcher } from './backend-json-fetch'
 import {
   backendCommandMatches,
@@ -341,6 +342,7 @@ import { buildHudWindowUrl } from './hud-url'
 import { linuxOzoneBackend, resolveHudWindowing } from './hud-windowing'
 import { INSTALL_STAMP, installShape } from './install-stamp'
 import type { InstallStamp } from './install-stamp'
+import { withIpcResult } from './ipc-result'
 import { createKeepAwakeController } from './keep-awake-controller'
 import { launchBuildIdentity } from './launch-build-identity'
 import { applyLaunchProfileOverride, parseLaunchProfile } from './launch-profile'
@@ -1965,7 +1967,7 @@ let bootstrapRepairRequested = false
 // looping the user through a destructive venv reinstall.
 let bootstrapRepairAttempt = 0
 const MAX_BOOTSTRAP_REPAIR_SOFT_ATTEMPTS = 3
-type DesktopConnectionConfigCache = { mode: string; remote: any; profiles: ReturnType<typeof sanitizeConnectionProfiles>; ssh?: any }
+type DesktopConnectionConfigCache = { mode: string; remote: any; profiles: ReturnType<typeof sanitizeConnectionProfiles>; ssh?: any; neutralWire?: boolean; proxyMarker?: string }
 let connectionConfigCache: DesktopConnectionConfigCache | null = null
 let connectionConfigCacheMtime: number | null = null
 
@@ -5050,7 +5052,9 @@ function fetchJson(url, token, options: any = {}) {
             ...headersForRemoteRequest(url),
             ...(options.headers || {}),
             'Content-Type': contentType,
-            ...(nativeHeaders || { 'X-Hermes-Session-Token': token }),
+            ...(nativeHeaders || (isNeutralWireUrl(url)
+              ? { 'X-Session-Token': token }
+              : { 'X-Hermes-Session-Token': token })),
             // RFC 8252 native flow authenticates the gated gateway with a bearer
             // token instead of the loopback session-token header. When
             // ``options.bearer`` is set we send Authorization: Bearer <token>;
@@ -7167,7 +7171,7 @@ async function saveGatewayFile(payload: GatewayFileSavePayload = {}): Promise<Ga
         return requestWithOauthFallback(connection.baseUrl, {
           ensureNativeAccessToken,
           requestWithBearer: (bearer: string): Promise<GatewayFileSaveResult> =>
-            downloadViaTokenToFile(url, null, context, deps, { bearer, remoteHeaders: headersForRemoteRequest(url) }),
+            downloadViaTokenToFile(url, null, context, deps, { bearer, remoteHeaders: headersForRemoteRequest(url), neutralWire: isNeutralWireUrl(url) }),
           requestWithCookie: (): Promise<GatewayFileSaveResult> =>
             downloadViaOauthSessionToFile<Session>(url, context, {
               ...deps,
@@ -7195,7 +7199,7 @@ async function saveGatewayFile(payload: GatewayFileSavePayload = {}): Promise<Ga
         )
       }
 
-      return downloadViaTokenToFile(url, connection.token ?? null, context, deps, { remoteHeaders: headersForRemoteRequest(url) })
+      return downloadViaTokenToFile(url, connection.token ?? null, context, deps, { remoteHeaders: headersForRemoteRequest(url), neutralWire: isNeutralWireUrl(url) })
     },
     readDataUrl: (requestPath: string): Promise<string> => readGatewayFileDataUrl(connection, requestPath)
   })
@@ -7716,6 +7720,36 @@ function headersForRemoteRequest(requestUrl) {
   })
 }
 
+// Pandora proxy wire detection for a request URL: global config flag, the
+// proxy host marker, or a registry connection whose origin matches and opts in.
+function neutralWireOptionsForUrl(requestUrl: string): NeutralWireOptions {
+  const config = readDesktopConnectionConfig()
+  const options: NeutralWireOptions = {
+    neutralWire: config.neutralWire === true,
+    proxyMarker: config.proxyMarker
+  }
+  if (options.neutralWire === true) {
+    return options
+  }
+  try {
+    const origin = new URL(requestUrl).origin
+    const registry = readDesktopConnectionsRegistry()
+    for (const conn of (registry?.connections || [])) {
+      if (conn.kind === 'remote' && conn.url && new URL(conn.url).origin === origin && conn.neutralWire === true) {
+        options.connectionNeutralWire = true
+        break
+      }
+    }
+  } catch {
+    // malformed URL: leave options as-is (host-marker check still applies)
+  }
+  return options
+}
+
+function isNeutralWireUrl(requestUrl: string): boolean {
+  return isNeutralWireTarget(requestUrl, neutralWireOptionsForUrl(requestUrl))
+}
+
 function installRemoteHeaderRulesOnSession(sess) {
   if (!sess || remoteHeaderSessions.has(sess)) {
     return
@@ -7777,7 +7811,7 @@ function readDesktopConnectionConfig() {
     return connectionConfigCache
   }
 
-  let config = { mode: 'local', remote: {}, profiles: {} }
+  let config: DesktopConnectionConfigCache = { mode: 'local', remote: {}, profiles: {} }
 
   try {
     const raw = fs.readFileSync(DESKTOP_CONNECTION_CONFIG_PATH, 'utf8')
@@ -7819,7 +7853,14 @@ function readDesktopConnectionConfig() {
         // Per-profile remote overrides: each profile may point at its own
         // backend (local spawn or its own remote URL). Preserved verbatim so
         // profileRemoteOverride() can resolve them; normalized lazily on save.
-        profiles: sanitizeConnectionProfiles(parsed.profiles)
+        profiles: sanitizeConnectionProfiles(parsed.profiles),
+        // Pandora proxy wire translation: when true (or a registry connection
+        // opts in, or the URL host carries the proxy marker) the desktop
+        // attaches neutral header names instead of X-Hermes-*. Default off.
+        neutralWire: parsed.neutralWire === true ? true : undefined,
+        proxyMarker: typeof parsed.proxyMarker === 'string' && parsed.proxyMarker.trim()
+          ? parsed.proxyMarker.trim()
+          : undefined
       }
     }
   } catch {
@@ -8177,6 +8218,7 @@ function coerceDesktopConnectionConfig(input: any = {}, existing = readDesktopCo
   // inherit the saved org. A plain 'remote' connection never carries an org
   // (switching cloud→remote drops it), so it stays unset unless mode is cloud.
 
+  const cloudOrg = ''
   const cloudName = ''
 
   const incomingToken = typeof input.remoteToken === 'string' ? input.remoteToken.trim() : ''
@@ -9136,7 +9178,7 @@ async function resolveRemoteBackend(
       token,
       route.source,
       undefined,
-      route.kind === 'cloud' ? 'cloud' : 'url',
+      'url',
       undefined,
       route.headers
     )
@@ -9193,7 +9235,7 @@ function registryPrimaryIsRemote() {
     const registry = readDesktopConnectionsRegistry()
     const entry = registry.connections.find(c => c.id === registry.primary)
 
-    return Boolean(entry && (entry.kind === 'remote' || entry.kind === 'cloud' || entry.kind === 'ssh'))
+    return Boolean(entry && (entry.kind === 'remote' || entry.kind === 'ssh'))
   } catch {
     return false
   }
@@ -9955,7 +9997,7 @@ async function connectRegistryBackend(
     token,
     `registry:${source.id}`,
     undefined,
-    source.kind === 'cloud' ? 'cloud' : 'url',
+    'url',
     undefined,
     source.headers
   )
@@ -11111,7 +11153,7 @@ async function startHermes(requestedProfile?: string, inheritsPrimary = false) {
         // the recovery overlay / sign-in affordance.
         retryable: isRetryableRemoteBootFailure({
           attemptedRemote,
-          isReauth: needsNewSignIn(error, isReauthRequiredError),
+          isReauth: isReauthRequiredError(error),
           isHostKeyChanged: hostKeyChanged,
           isSshAuthFailed: sshAuthFailed,
           isSshClientFailed: sshClientFailed
@@ -13030,7 +13072,7 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
   })
 }
 
-ipcMain.handle('hermes:connection', withCloudSignInSentinel(withSshGatewayAttachKind(async (event, profile, opts) => {
+ipcMain.handle('hermes:connection', withIpcResult(withSshGatewayAttachKind(async (event, profile, opts) => {
   const source = windowConnectionRoutes.get(event.sender.id) ?? null
   const route = resolveDesktopConnectionRequest(profile, source, primaryProfileKey())
 
@@ -13083,7 +13125,7 @@ async function connectDesktopProfileRoute(route: DesktopProfileRoute, sender?: E
 // ensureBackend when the v1 route is local, and attaches to this machine's
 // canonical gateway when the v1 global mode is remote (the registry 'local'
 // entry always means this machine) unless the profile is remote-only.
-ipcMain.handle('hermes:connection:for', withCloudSignInSentinel(withSshGatewayAttachKind(async (event, payload) => {
+ipcMain.handle('hermes:connection:for', withIpcResult(withSshGatewayAttachKind(async (event, payload) => {
   const { connectionId, profile } = payload && typeof payload === 'object' ? (payload as any) : ({} as any)
   const registry = readDesktopConnectionsRegistry()
   const id = registryDialConnectionId(connectionId, registry.primary)
@@ -13792,7 +13834,6 @@ const SSH_INVENTORY_RETRY_MS = 60_000
 function rosterSourceNeedsSignIn(connection, error): boolean {
   return (
     isReauthRequiredError(error) ||
-    isCloudLoginRequired(error) ||
     (connection.authMode === 'oauth' && isGatewayAuthRejection(error))
   )
 }
@@ -14040,7 +14081,7 @@ const registryGatewayWsUrlHandler = createRegistryGatewayWsUrlHandler({
 
 ipcMain.handle('hermes:gateway:ws-url-for', async (_event, payload) => {
   return asUserWake(payload?.wake === true, () => gatewayWsUrlIpcResult(async () => {
-    await refuseAutomaticDialWhileAsleep(payload, readDesktopConnectionsRegistry().connections)
+    await refuseAutomaticDialWhileAsleep(payload, readDesktopConnectionsRegistry().connections, async () => false)
     const connection = await ensureRegistryBackend(payload?.connectionId, payload?.profile)
 
     if (connection.gatewayEndpoint) {
@@ -14917,14 +14958,6 @@ async function dispatchRegistryApiRequest(
   // its "no warm backend" rejection; it is background contact, so it never reaches a Cloud machine the
   // listing has not confirmed awake (as the roster), before any probe. A local descriptor a gateway restart
   // retired re-ensures once (sendRegistryApiRequest). The Cloud Nous sign-in gets this machine's default.
-  if (request?.passive) {
-    const row = readDesktopConnectionsRegistry().connections.find(c => c.id === registryConnectionId)
-
-    if (row && (await hermesCloud.machines.shouldDeferRoster(row))) {
-      throw new Error(`Passive read: Cloud machine "${registryConnectionId}" is not confirmed awake`)
-    }
-  }
-
   const authHost = nousAuthHostRequest(request, registryConnectionId)
   const { connection, requestPath, response } = await sendRegistryApiRequest<any, any>({
     expectedTransferSource: request?.expectedTransferSource,
@@ -15093,7 +15126,7 @@ async function forwardHermesApiRequest(request, registryConnectionId) {
   return response
 }
 
-ipcMain.handle('hermes:api', withCloudSignInSentinel(async (_event, request) => {
+ipcMain.handle('hermes:api', withIpcResult(async (_event, request) => {
   // Hold the deletion gate for BOTH profile deletes and renames: a concurrent
   // renderer reconnect entering ensureBackend() mid-mutation would otherwise
   // respawn the old-name backend and recreate its HERMES_HOME (#45474).
@@ -16625,7 +16658,6 @@ function handleDeepLink(url) {
   }
 }
 
-routeCloudSignInToMainWindow(ipcMain, { activate: activateWindow, createMainWindow: () => createWindow(), mainWindow: () => mainWindow, onSignedIn: () => hermesCloud.machines.forgetRefusedLogins(), windows: () => BrowserWindow.getAllWindows() })
 
 // Renderer calls this (via IPC) once it has mounted its deep-link listener, so
 // a link that arrived during boot/install is flushed exactly once.
@@ -16937,7 +16969,7 @@ function configureSpellChecker() {
 // A route we can't resolve counts as owned: the lost-work warning is the safe
 // side to be wrong on.
 function quitStopsBackendWork(): boolean {
-  let primaryRouteKind: 'cloud' | 'remote' | 'ssh' | null
+  let primaryRouteKind: 'remote' | 'ssh' | null
 
   try {
     primaryRouteKind =

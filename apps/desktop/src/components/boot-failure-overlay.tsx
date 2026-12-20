@@ -2,7 +2,6 @@ import { useStore } from '@nanostores/react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { type ComponentProps, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
 
-import { CloudSignInPendingStrip } from '@/app/settings/cloud-sign-in-pending'
 import { Button } from '@/components/ui/button'
 import { DialogCloseButton } from '@/components/ui/dialog'
 import { ErrorIcon } from '@/components/ui/error-state'
@@ -11,7 +10,6 @@ import { LogView } from '@/components/ui/log-view'
 import type { DesktopConnectionConfig, DesktopOauthLoginResult } from '@/global'
 import { useI18n } from '@/i18n'
 import { WEBAPP_LAUNCH_REQUIRED } from '@/lib/browser-launch-session'
-import { reestablishCloudAgentSession } from '@/lib/cloud-agent-session'
 import { DESKTOP_DOCS_URL } from '@/lib/docs'
 import { openExternalLink } from '@/lib/external-link'
 import { hostHas } from '@/lib/host-capabilities'
@@ -235,8 +233,6 @@ export function BootFailureOverlay() {
   // to the full Settings page (keeps the user on the recovery surface, no z-index
   // juggling, no second connection form to maintain).
   const [view, setView] = useState<RecoveryView>('recovery')
-  // A Hermes Cloud browser sign-in started from this card is pending.
-  const [cloudBrowserPending, setCloudBrowserPending] = useState(false)
   // Dismissal hides the modal only. The latched boot error stays so recovery
   // can return, and a later clear or a different error shows the overlay again.
   const [dismissedError, setDismissedError] = useState<string | null>(null)
@@ -432,31 +428,7 @@ export function BootFailureOverlay() {
       // reports an outcome, handled in its own branch.
       let error: string | undefined
 
-      if (connectionConfig?.mode === 'cloud' && desktop?.cloud) {
-        // The ladder drops this gateway's lapsed bearer itself — logging out
-        // here as well would fire the IPC twice for the cloud path.
-        const outcome = await reestablishCloudAgentSession(desktop, remoteReauth.url, {
-          onBrowserSignIn: setCloudBrowserPending
-        })
-
-        // A Deny in the browser or Cancel sign-in is the user's choice: quiet.
-        if (outcome === 'cancelled') {
-          return
-        }
-
-        if (outcome === 'portal-incomplete') {
-          // The Cloud sign-in happens in the default browser, not a window.
-          notify({
-            kind: 'warning',
-            title: t.boot.failure.signInIncompleteTitle,
-            message: t.boot.failure.browserSignInIncompleteMessage
-          })
-
-          return
-        }
-
-        connected = true
-      } else {
+      {
         await desktop?.oauthLogoutConnectionConfig?.(remoteReauth.url)
         // Re-authenticating may land a different account on this gateway.
         clearAllSidebarSnapshots()
@@ -473,10 +445,6 @@ export function BootFailureOverlay() {
       }
 
       if (connected) {
-        if (connectionConfig?.mode === 'cloud') {
-          await desktop?.resetBootstrap().catch(() => undefined)
-        }
-
         notify({ kind: 'success', title: t.boot.failure.signedInTitle, message: t.boot.failure.signedInMessage })
         window.location.reload()
 
@@ -611,7 +579,6 @@ export function BootFailureOverlay() {
             {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
           </div>
 
-          <CloudSignInPendingStrip copy={t.settings.gateway} pending={cloudBrowserPending} />
 
           {logs.length > 0 ? (
             <div className="grid gap-2">

@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process'
 import crypto from 'node:crypto'
 
+import { isNeutralWireTarget } from './neutral-wire'
 import { profileCollectionRoute, profileRouteSuffix } from './profile-routes'
 import { mountFreeEnv } from './relaunch-target'
 import { hiddenWindowsChildOptions, windowsShellCommand } from './windows-child-options'
@@ -413,7 +414,7 @@ export function createLocalGatewayDials() {
         if (['origin', 'x-hermes-gateway-ticket'].includes(key.toLowerCase())) {delete headers[key]}
       }
 
-      return grant.header ? { ...headers, 'X-Hermes-Gateway-Ticket': grant.ticket } : headers
+      return grant.header ? { ...headers, [isNeutralWireTarget(details.url) ? 'X-Gateway-Ticket' : 'X-Hermes-Gateway-Ticket']: grant.ticket } : headers
     }
   }
 }
@@ -627,7 +628,11 @@ export async function remoteGatewayHttpHeaders(descriptor: RemoteGatewayDescript
 
   const purpose = nativeGrantPurpose(url, method)
 
-  return { 'X-Hermes-Gateway-Ticket': await remoteTicketsOf(descriptor).mint(purpose, remoteTicketProfile(nativeGrantRoute(url, body, method), method)) }
+  const ticket = await remoteTicketsOf(descriptor).mint(purpose, remoteTicketProfile(nativeGrantRoute(url, body, method), method))
+  // Pandora proxy: a remote gateway reached through the proxy speaks neutral names.
+  return isNeutralWireTarget(descriptor.baseUrl)
+    ? { 'X-Gateway-Ticket': ticket }
+    : { 'X-Hermes-Gateway-Ticket': ticket }
 }
 
 export async function nativeGatewayHttpHeaders(descriptor: { gatewayEndpoint: GatewayEndpoint; baseUrl: string }, url: string, launchHome = descriptor.gatewayEndpoint.profile_id, method = 'GET', body?: unknown) {

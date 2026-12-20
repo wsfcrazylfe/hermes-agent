@@ -585,7 +585,7 @@ describe('a sleeping Hermes Cloud machine', () => {
 
     $connectionsRegistry.set({
       connections: [
-        { cloudAccountId: 'acct', cloudMachineId: 'm-sleep', id: 'night-owl', kind: 'cloud', label: 'Night owl' }
+        { cloudAccountId: 'acct', cloudMachineId: 'm-sleep', id: 'night-owl', kind: 'remote', label: 'Night owl' }
       ],
       primary: 'local',
       secureTokenStorage: true,
@@ -594,7 +594,7 @@ describe('a sleeping Hermes Cloud machine', () => {
     $fleetRoster.set({
       agents: [],
       sources: [
-        { connectionId: 'night-owl', error: 'connect-on-demand', kind: 'cloud', label: 'Night owl', reachable: true }
+        { connectionId: 'night-owl', error: 'connect-on-demand', kind: 'remote', label: 'Night owl', reachable: true }
       ]
     })
 
@@ -630,7 +630,7 @@ describe('a sleeping Hermes Cloud machine', () => {
 
     $connectionsRegistry.set({
       connections: [
-        { cloudAccountId: 'acct', cloudMachineId: 'm-sleep', id: 'night-owl', kind: 'cloud', label: 'Night owl' }
+        { cloudAccountId: 'acct', cloudMachineId: 'm-sleep', id: 'night-owl', kind: 'remote', label: 'Night owl' }
       ],
       primary: 'local',
       secureTokenStorage: true,
@@ -639,7 +639,7 @@ describe('a sleeping Hermes Cloud machine', () => {
     $fleetRoster.set({
       agents: [],
       sources: [
-        { connectionId: 'night-owl', error: 'connect-on-demand', kind: 'cloud', label: 'Night owl', reachable: true }
+        { connectionId: 'night-owl', error: 'connect-on-demand', kind: 'remote', label: 'Night owl', reachable: true }
       ]
     })
 

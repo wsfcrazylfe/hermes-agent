@@ -68,11 +68,7 @@ function activeCloudUrl(connection: HermesConnection | null): null | string {
 /** A saved cloud machine: a cloud entry, a remote one cloud sync adopted (it keeps `kind: 'remote'`),
  *  or a remote one saved by hand at a Hermes Cloud address. */
 function isSavedCloudMachine(entry: DesktopRegistryConnection): boolean {
-  return (
-    entry.kind === 'cloud' ||
-    Boolean(entry.cloudAccountId?.trim() && entry.cloudMachineId?.trim()) ||
-    (entry.kind === 'remote' && isHermesCloudUrl(entry.url))
-  )
+  return Boolean(entry.cloudAccountId?.trim() && entry.cloudMachineId?.trim()) || (entry.kind === 'remote' && isHermesCloudUrl(entry.url))
 }
 
 function savedCloudUrl(registry: DesktopConnectionsRegistry | null): null | string {

@@ -16,15 +16,17 @@ import { useI18n } from '@/i18n'
 import { sameBackendPeerLabel } from '@/lib/connection-display'
 import { triggerHaptic } from '@/lib/haptics'
 import { Check, Globe, Loader2, Monitor, MoreHorizontal, Pencil, RefreshCw, Terminal, Trash2 } from '@/lib/icons'
+import { $cloudDialFailures } from '@/store/cloud-dial-failure'
 import { $connectionSockets } from '@/store/connection-sockets'
 import { $activeConnectionId } from '@/store/connections'
 import { $fleetRoster, refreshFleetRoster } from '@/store/fleet-roster'
 import { machineRowFacts } from '@/store/machine-status'
-import { $machineVersions, refreshMachineVersion } from '@/store/machine-versions'
+import { refreshMachineVersion } from '@/store/machine-versions'
 import { $gatewayState } from '@/store/session'
 import { usePortalShell } from '@/store/shell-variant'
 
 import { connectionAddress, connectionAgentCount, type ConnectionStatus, connectionStatus } from './connection-status'
+import { useMachineVersionCopy } from './machine-version-copy'
 import { ListRow, Pill } from './primitives'
 import { useSettingsPagesCopy } from './settings-pages-copy'
 import { useSshAgentToolsCopy } from './ssh-agent-tools-copy'
@@ -130,7 +132,9 @@ function PortalConnectionRow({ isCurrent, kindMeta, peerHint, ...actions }: Port
   const roster = useStore($fleetRoster)
   const gatewayState = useStore($gatewayState)
   const activeConnectionId = useStore($activeConnectionId)
+  const failures = useStore($cloudDialFailures)
   const sockets = useStore($connectionSockets)
+  const versionCopy = useMachineVersionCopy()
   const { conn, isPrimary } = actions
   const Icon = KIND_ICONS[conn.kind]
   const status = connectionStatus(conn.id, {

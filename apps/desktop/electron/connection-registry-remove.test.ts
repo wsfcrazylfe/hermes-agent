@@ -14,7 +14,7 @@ import { registerGlobalRoute, removeSavedConnection } from './connection-registr
 import { writeSecretFileAtomic } from './hardening'
 import { appliedPrimaryWindowRoute } from './window-connection-route'
 
-function fixture(kind: 'cloud' | 'remote' | 'ssh', primary = 'saved-ssh') {
+function fixture(kind: 'remote' | 'ssh', primary = 'saved-ssh') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-connection-removal-'))
   onTestFinished(() => fs.rmSync(root, { recursive: true, force: true }))
   const configPath = path.join(root, 'connection.json')
@@ -67,7 +67,7 @@ function fixture(kind: 'cloud' | 'remote' | 'ssh', primary = 'saved-ssh') {
   }
 }
 
-it.each(['remote', 'cloud', 'ssh'] as const)(
+it.each(['remote', 'ssh'] as const)(
   'keeps an explicitly removed legacy %s route absent across cold reads without disabling future Settings drift repair',
   async kind => {
     for (const primary of ['saved-ssh', 'old-gateway']) {
@@ -103,7 +103,7 @@ it.each(['remote', 'cloud', 'ssh'] as const)(
       id: 'equivalent-route',
       ...(kind === 'ssh'
         ? { port: 22 }
-        : { kind: kind === 'cloud' ? 'remote' : 'cloud', url: 'http://127.0.0.1:9119/' })
+        : { kind: 'remote', url: 'http://127.0.0.1:9119/' })
     })
     duplicate.writers.writeRegistry(duplicate.registry)
     await removeSavedConnection('old-gateway', duplicate.registry, duplicate.config, duplicate.writers)

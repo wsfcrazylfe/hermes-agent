@@ -12,8 +12,8 @@ describe('connectionStatus', () => {
       activeConnectionId: 'local',
       gatewayState: 'open' as const,
       roster: roster([
-        { connectionId: 'night-owl', label: 'Night owl', kind: 'cloud', reachable: true, error: 'connect-on-demand' },
-        { connectionId: 'studio', label: 'Studio', kind: 'cloud', reachable: false, error: '404' },
+        { connectionId: 'night-owl', label: 'Night owl', kind: 'remote', reachable: true, error: 'connect-on-demand' },
+        { connectionId: 'studio', label: 'Studio', kind: 'remote', reachable: false, error: '404' },
         { connectionId: 'vps', label: 'VPS', kind: 'remote', reachable: true }
       ])
     }
@@ -29,7 +29,7 @@ describe('connectionStatus', () => {
 describe('a Hermes Cloud machine asleep or waiting on sign-in', () => {
   it('reads CONNECTED, never no-status or a pending socket', () => {
     const asleep = roster([
-      { connectionId: 'night-owl', label: 'Night owl', kind: 'cloud', reachable: true, error: 'connect-on-demand' }
+      { connectionId: 'night-owl', label: 'Night owl', kind: 'remote', reachable: true, error: 'connect-on-demand' }
     ])
 
     expect(

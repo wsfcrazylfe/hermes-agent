@@ -42,7 +42,6 @@ import {
   shouldDeferLocalEnumeration,
   shouldRetrySshInventory,
   uniqueLabel,
-  updateEligibility,
   upsertConnection
 } from './connection-registry'
 import { matchingConnectionId } from './connection-route-identity'
@@ -60,70 +59,6 @@ const shared = (await import(String('@pandora/shared'))) as {
 function emptyRegistry(): ConnectionRegistry {
   return normalizeRegistry(null)
 }
-
-test('Cloud apply upgrades only host labels without changing connection identity', () => {
-  const url = 'https://agent.example.com'
-  const name = 'Research cloud'
-
-  const first = reconcileAppliedGlobalConnection(emptyRegistry(), {
-    mode: 'cloud',
-    remote: { url, authMode: 'oauth' }
-  })
-
-  const named = reconcileAppliedGlobalConnection(first, {
-    mode: 'cloud',
-    remote: { url, authMode: 'oauth', name }
-  })
-
-  assert.equal(named.primary, first.primary)
-  assert.equal(named.connections.find(c => c.id === named.primary)?.label, name)
-  const restored = normalizeRegistry(JSON.parse(JSON.stringify(named)))
-  assert.equal(restored.connections.find(c => c.id === named.primary)?.name, name)
-
-  const custom = upsertConnection(restored, {
-    ...restored.connections.find(c => c.id === named.primary)!,
-    label: 'My device'
-  })
-
-  const reapplied = reconcileAppliedGlobalConnection(custom, {
-    mode: 'cloud',
-    remote: { url, authMode: 'oauth', name: 'New portal name' }
-  })
-
-  assert.equal(reapplied.primary, first.primary)
-  assert.equal(reapplied.connections.find(c => c.id === first.primary)?.label, 'My device')
-
-  const other = reconcileAppliedGlobalConnection(reapplied, {
-    mode: 'cloud',
-    remote: { url: 'https://other.example.com', authMode: 'oauth' }
-  })
-
-  assert.notEqual(other.primary, first.primary)
-  assert.equal(other.connections.find(c => c.id === other.primary)?.name, undefined)
-})
-
-test('Cloud name survives partial edits but never inherits across gateway URLs', () => {
-  const registry = reconcileAppliedGlobalConnection(emptyRegistry(), {
-    mode: 'cloud',
-    remote: { url: 'https://agent.example.com', authMode: 'oauth', name: 'Research cloud' }
-  })
-
-  const existing = registry.connections.find(c => c.id === registry.primary)!
-
-  const renamed = normalizeConnectionInput(
-    mergeConnectionInput({ id: existing.id, kind: 'cloud', label: 'Mine' }, existing),
-    registry
-  )
-
-  assert.equal(renamed.name, 'Research cloud')
-
-  const retargeted = normalizeConnectionInput(
-    mergeConnectionInput({ id: existing.id, kind: 'cloud', label: 'Mine', url: 'https://other.example.com' }, existing),
-    registry
-  )
-
-  assert.equal(retargeted.name, undefined)
-})
 
 // --- labels, slugs, handles ---
 
@@ -460,24 +395,6 @@ test('resolvedConnectionId reuses the exact URL envelope and rejects weak or dup
         authMode: 'oauth',
         headers: { 'CF-Access-Client-Id': { encoding: 'safeStorage', value: 'header-b' } }
       },
-      {
-        id: 'cloud-nous',
-        kind: 'cloud',
-        label: 'Nous cloud',
-        url: sharedUrl,
-        authMode: 'oauth',
-        headers: { 'CF-Access-Client-Id': { encoding: 'safeStorage', value: 'header-cloud' } },
-        org: 'nous'
-      },
-      {
-        id: 'cloud-labs',
-        kind: 'cloud',
-        label: 'Labs cloud',
-        url: sharedUrl,
-        authMode: 'oauth',
-        headers: { 'CF-Access-Client-Id': { encoding: 'safeStorage', value: 'header-cloud' } },
-        org: 'labs'
-      }
     ]
   }
 
@@ -502,32 +419,9 @@ test('resolvedConnectionId reuses the exact URL envelope and rejects weak or dup
     }),
     'remote-oauth'
   )
-  assert.equal(
-    resolvedConnectionId(registry, {
-      authMode: 'oauth',
-      baseUrl: sharedUrl,
-      headers: { 'CF-Access-Client-Id': { encoding: 'safeStorage', value: 'header-cloud' } },
-      mode: 'remote',
-      org: 'nous',
-      remoteKind: 'cloud'
-    }),
-    'cloud-nous'
-  )
-  assert.equal(
-    resolvedConnectionId(registry, {
-      authMode: 'oauth',
-      baseUrl: sharedUrl,
-      headers: { 'CF-Access-Client-Id': { encoding: 'safeStorage', value: 'header-cloud' } },
-      mode: 'remote',
-      org: 'labs',
-      remoteKind: 'cloud'
-    }),
-    'cloud-labs'
-  )
 
   // Post-dial URL-only shapes do not contain enough proof to choose a source.
   assert.equal(resolvedConnectionId(registry, { baseUrl: sharedUrl, mode: 'remote', remoteKind: 'url' }), null)
-  assert.equal(resolvedConnectionId(registry, { baseUrl: sharedUrl, mode: 'remote', remoteKind: 'cloud' }), null)
 
   // Even a complete envelope fails closed when two registrations are exact twins.
   const duplicate: ConnectionRegistry = {
@@ -1048,15 +942,13 @@ test('roster: collapse prefers the active (primary) connection', () => {
   assert.equal(roster[0].connectionId, 'spark-ts')
 })
 
-test('roster: collapse pick order is local > ssh > remote > cloud, then registration order', () => {
+test('roster: collapse pick order is local > ssh > remote, then registration order', () => {
   const local = { id: 'local', kind: 'local' as const, label: 'This device' }
   const remote = { id: 'loop', kind: 'remote' as const, label: 'Loopback', url: 'http://127.0.0.1:8642' }
-  const cloud = { id: 'cl', kind: 'cloud' as const, label: 'Cloud twin', url: 'http://cl:1' }
   const ssh = { id: 'tun', kind: 'ssh' as const, label: 'Tunnel', host: 'box' }
 
   // Same box registered four ways; primary is NOT one of them (unset).
   const roster = buildAgentRoster([
-    { connection: cloud, profiles: ['default'], installId: 'aaa' },
     { connection: remote, profiles: ['default'], installId: 'aaa' },
     { connection: ssh, profiles: ['default'], installId: 'aaa' },
     { connection: local, profiles: ['default'], installId: 'aaa' }
@@ -1065,9 +957,8 @@ test('roster: collapse pick order is local > ssh > remote > cloud, then registra
   assert.equal(roster.length, 1)
   assert.equal(roster[0].connectionId, 'local')
 
-  // Without the local candidate, ssh wins over remote/cloud.
+  // Without the local candidate, ssh wins over remote.
   const noLocal = buildAgentRoster([
-    { connection: cloud, profiles: ['default'], installId: 'aaa' },
     { connection: remote, profiles: ['default'], installId: 'aaa' },
     { connection: ssh, profiles: ['default'], installId: 'aaa' }
   ])
@@ -1143,16 +1034,6 @@ test('roster: collapse also folds a third same-box connection from a per-profile
 
 // --- updateEligibility ---
 
-test('update fan-out: cloud is platform-managed, everything else eligible', () => {
-  assert.deepEqual(updateEligibility({ id: 'c', kind: 'cloud', label: 'Cloud' }), {
-    eligible: false,
-    reason: 'cloud-managed'
-  })
-  assert.equal(updateEligibility({ id: 'local', kind: 'local', label: 'x' }).eligible, true)
-  assert.equal(updateEligibility({ id: 'r', kind: 'remote', label: 'x' }).eligible, true)
-  assert.equal(updateEligibility({ id: 's', kind: 'ssh', label: 'x' }).eligible, true)
-})
-
 // --- normalizeConnectionInput ---
 
 test('save rejects the reserved "local" id on non-local kinds', () => {
@@ -1163,7 +1044,7 @@ test('save rejects the reserved "local" id on non-local kinds', () => {
   )
 })
 
-test('token only persists on token-auth remotes; oauth/cloud drop it', () => {
+test('token only persists on token-auth remotes; oauth drops it', () => {
   const registry = emptyRegistry()
 
   const tokenAuth = normalizeConnectionInput(
@@ -1180,59 +1061,12 @@ test('token only persists on token-auth remotes; oauth/cloud drop it', () => {
 
   assert.equal(oauth.token, undefined)
 
-  const cloud = normalizeConnectionInput(
-    { kind: 'cloud', label: 'C', url: 'https://c.hermes.cloud', authMode: 'oauth', token: { enc: 'x' } },
-    registry
-  )
-
-  assert.equal(cloud.token, undefined)
 })
 
-test('a cloud entry is saved as oauth even when the payload says token (#89529)', () => {
-  // Cloud never keeps a pasted token (above), so token auth would leave the
-  // entry with no credential and Test failing with "no saved session token".
-  for (const authMode of [undefined, 'token'] as const) {
-    const cloud = normalizeConnectionInput(
-      { kind: 'cloud', label: 'C', url: 'https://c.hermes.cloud', authMode, token: { enc: 'x' } },
-      emptyRegistry()
-    )
-
-    assert.equal(cloud.authMode, 'oauth')
-    assert.equal(cloud.token, undefined)
-  }
-
-  // Remote keeps its explicit choice and its token default.
+test('a remote keeps its explicit auth choice and its token default', () => {
   const remote = normalizeConnectionInput({ kind: 'remote', label: 'R', url: 'http://r:1' }, emptyRegistry())
 
   assert.equal(remote.authMode, 'token')
-})
-
-test('a stored cloud entry left on token auth with no token reads back as oauth (#89529)', () => {
-  const registry = normalizeRegistry({
-    version: REGISTRY_VERSION,
-    primary: 'local',
-    connections: [
-      { id: 'local', kind: 'local', label: 'This device' },
-      { id: 'cloud-bare', kind: 'cloud', label: 'Bare cloud', url: 'https://a.hermes.cloud', authMode: 'token' },
-      {
-        id: 'cloud-keyed',
-        kind: 'cloud',
-        label: 'Keyed cloud',
-        url: 'https://b.hermes.cloud',
-        authMode: 'token',
-        token: { v: 1 }
-      },
-      { id: 'homelab', kind: 'remote', label: 'Homelab', url: 'http://10.0.0.5:9119', authMode: 'token' }
-    ]
-  })
-
-  const byId = Object.fromEntries(registry.connections.map(c => [c.id, c]))
-
-  assert.equal(byId['cloud-bare'].authMode, 'oauth')
-  // A real saved credential is never discarded, and remotes are untouched.
-  assert.equal(byId['cloud-keyed'].authMode, 'token')
-  assert.deepEqual(byId['cloud-keyed'].token, { v: 1 })
-  assert.equal(byId.homelab.authMode, 'token')
 })
 
 test('an ssh entry keeps its session token through a label rename', () => {
@@ -1264,20 +1098,7 @@ test('an ssh entry keeps its session token through a label rename', () => {
 
 // --- mergeConnectionInput (edit inheritance) ---
 
-test('merge preserves fields the editor does not carry (org, ssh extras)', () => {
-  const cloud = {
-    authMode: 'oauth' as const,
-    id: 'c',
-    kind: 'cloud' as const,
-    label: 'Cloud',
-    org: 'nous',
-    url: 'https://a.cloud'
-  }
-
-  const renamed = mergeConnectionInput({ id: 'c', kind: 'cloud', label: 'Renamed', url: 'https://a.cloud' }, cloud)
-
-  assert.equal(renamed.org, 'nous')
-
+test('merge preserves fields the editor does not carry (ssh extras)', () => {
   const ssh = {
     host: 'homelab.lan',
     id: 's',
@@ -1348,7 +1169,7 @@ test('editing an entry does not collide with its own label', () => {
   assert.equal(edited.url, 'http://10.0.0.6:9119')
 })
 
-test('duplicate gateway URLs are rejected across remote and cloud kinds', () => {
+test('duplicate gateway URLs are rejected across remote entries', () => {
   let registry = emptyRegistry()
   registry = upsertConnection(
     registry,
@@ -1358,10 +1179,6 @@ test('duplicate gateway URLs are rejected across remote and cloud kinds', () => 
   // Same URL modulo trailing slash → dupe, even as a different kind.
   assert.throws(
     () => normalizeConnectionInput({ kind: 'remote', label: 'Twin', url: 'http://10.0.0.5:9119/' }, registry),
-    /already exists/
-  )
-  assert.throws(
-    () => normalizeConnectionInput({ kind: 'cloud', label: 'Cloud twin', url: 'http://10.0.0.5:9119' }, registry),
     /already exists/
   )
   // Editing the entry itself keeps its own URL without self-colliding.
@@ -1400,7 +1217,7 @@ test('duplicate ssh targets are rejected on user@host:port + remote profile', ()
   assert.equal(otherProfile.kind, 'ssh')
 })
 
-test('remote input normalizes URL and auth mode; cloud keeps org', () => {
+test('remote input normalizes URL and auth mode', () => {
   const registry = emptyRegistry()
 
   const remote = normalizeConnectionInput(
@@ -1410,15 +1227,6 @@ test('remote input normalizes URL and auth mode; cloud keeps org', () => {
 
   assert.equal(remote.url, 'http://10.0.0.5:9119')
   assert.equal(remote.authMode, 'token')
-
-  const cloud = normalizeConnectionInput(
-    { kind: 'cloud', label: 'Cloud', url: 'https://foo.hermes.cloud', authMode: 'oauth', org: 'nous' },
-    registry
-  )
-
-  assert.equal(cloud.kind, 'cloud')
-  assert.equal(cloud.org, 'nous')
-  assert.equal(cloud.authMode, 'oauth')
 })
 
 test('ssh input requires a host; local input only carries the label', () => {
@@ -1594,19 +1402,6 @@ test('migrate: v1 global remote becomes a labeled entry and the primary', () => 
   assert.equal(registry.primary, remote.id)
   assert.equal(remote.label, 'homelab.lan:9119')
   assert.deepEqual(remote.token, { enc: 'x' })
-})
-
-test('migrate: v1 cloud keeps cloud provenance + org', () => {
-  const registry = migrateV1ToRegistry({
-    mode: 'cloud',
-    remote: { url: 'https://a.hermes.cloud', authMode: 'oauth', org: 'nous' }
-  })
-
-  const cloud = registry.connections.find(c => c.kind === 'cloud')
-
-  assert.ok(cloud)
-  assert.equal(registry.primary, cloud.id)
-  assert.equal(cloud.org, 'nous')
 })
 
 test('migrate: per-profile overrides become extra sources, deduped by URL', () => {

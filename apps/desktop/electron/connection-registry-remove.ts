@@ -53,7 +53,7 @@ export function globalRouteRemoved(registry: ConnectionRegistry, config: Record<
 
   return (
     Boolean(url) &&
-    !registry.connections.some(c => (c.kind === 'remote' || c.kind === 'cloud') && urlKey(c.url) === url)
+    !registry.connections.some(c => c.kind === 'remote' && urlKey(c.url) === url)
   )
 }
 

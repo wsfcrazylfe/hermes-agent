@@ -28,7 +28,7 @@ export function runsOnHostTerminal(
 
   const kind = registry?.connections.find(connection => connection.id === gateway.connectionId)?.kind
 
-  return kind === 'remote' || kind === 'cloud'
+  return kind === 'remote'
 }
 
 /** A remote that predates host terminals answers the ticket route 404. */

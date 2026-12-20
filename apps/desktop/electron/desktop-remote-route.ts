@@ -26,7 +26,7 @@ export type DesktopRemoteRoute =
       authMode: 'oauth' | 'token'
       connectionId?: string
       headers?: Record<string, unknown>
-      kind: 'cloud' | 'remote'
+      kind: 'remote'
       /** A desktop plugin's launcher on this computer serves this profile route. */
       launcher?: { plugin: string }
       org?: string
@@ -77,7 +77,7 @@ function profileOverrideRoute(
   profileConfig: null | Record<string, any>,
   override: NonNullable<ReturnType<typeof profileRemoteOverride>>
 ): DesktopRemoteRoute {
-  const kind = profileConfig?.mode === 'cloud' ? 'cloud' : 'remote'
+  const kind = 'remote' as const
   const authMode = override.authMode === 'oauth' ? 'oauth' : 'token'
   const route = { ...profileConfig, kind } as StoredRoute
 
@@ -87,7 +87,6 @@ function profileOverrideRoute(
       headers: override.headers,
       kind,
       ...(override.launcher ? { launcher: override.launcher } : {}),
-      org: kind === 'cloud' ? String(profileConfig?.org || '').trim() || undefined : undefined,
       source: 'profile' as const,
       token: override.token,
       url: override.url
@@ -173,7 +172,7 @@ export function resolveDesktopRemoteRoute({
     return resolveRegistryPrimaryRoute(registry)
   }
 
-  const kind: 'cloud' | 'remote' = config.mode === 'cloud' ? 'cloud' : 'remote'
+  const kind = 'remote' as const
   const authMode = normAuthMode(config.remote?.authMode)
   const route = { ...config.remote, kind } as StoredRoute
 
@@ -182,7 +181,6 @@ export function resolveDesktopRemoteRoute({
       authMode,
       headers: config.remote?.headers,
       kind,
-      org: kind === 'cloud' ? String(config.remote?.org || '').trim() || undefined : undefined,
       source: 'settings' as const,
       token: config.remote?.token,
       url: String(config.remote?.url || '')
@@ -226,7 +224,7 @@ function resolveRegistryPrimaryRoute(registry: ConnectionRegistry): DesktopRemot
     }
   }
 
-  if (entry.kind !== 'remote' && entry.kind !== 'cloud') {
+  if (entry.kind !== 'remote') {
     return null
   }
 
@@ -241,7 +239,6 @@ function resolveRegistryPrimaryRoute(registry: ConnectionRegistry): DesktopRemot
     connectionId: entry.id,
     headers: entry.headers,
     kind: entry.kind,
-    org: entry.kind === 'cloud' ? String(entry.org || '').trim() || undefined : undefined,
     source: 'registry',
     token: entry.token,
     url

@@ -72,7 +72,7 @@ describe('fleet roster recovery', () => {
         {
           connectionId: 'owl',
           label: 'Owl',
-          kind: 'cloud',
+          kind: 'remote',
           reachable: false,
           needsSignIn: true,
           error: 'Sign in to Nous again'

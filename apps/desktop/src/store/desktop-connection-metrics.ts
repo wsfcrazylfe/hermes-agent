@@ -45,7 +45,7 @@ interface StoredRecord {
 export const CONNECTION_METRICS_KEY = 'hermes.desktop.connection-metrics.v1'
 const PENDING_DAYS_MAX = 7
 const HELD_MAX = 50
-const KINDS: readonly DesktopConnectionKind[] = ['cloud', 'local', 'remote', 'ssh']
+const KINDS: readonly DesktopConnectionKind[] = ['local', 'remote', 'ssh']
 const TRIGGERS: readonly ConnectionSwitchTrigger[] = ['launch', 'switch']
 const OUTCOMES: readonly ConnectionSwitchOutcome[] = ['failed_activate', 'failed_dial', 'failed_sign_in', 'ok', 'timed_out']
 
@@ -360,20 +360,20 @@ export function renameConnectionMetricsScope(from: string, to: string): Promise<
 /** Counts read from the saved registry when a day is reported (no label, host, URL or id). */
 export function connectionInventory(registry: DesktopConnectionsRegistry): SharedMetricsDesktopConnectionInventory {
   const saved = (kind: DesktopConnectionKind) => registry.connections.filter(entry => entry.kind === kind)
-  const remoteLike = [...saved('remote'), ...saved('cloud')]
+  const remoteLike = saved('remote')
   // Two saved connections reporting one backend install id are one machine.
   const backends = new Set(registry.connections.map(entry => entry.installId ?? `connection:${entry.id}`))
   const primary = registry.connections.find(entry => entry.id === registry.primary)?.kind
 
   return {
     access_headers: registry.connections.filter(entry => (entry.headerNames?.length ?? 0) > 0).length,
-    cloud_manual: saved('cloud').filter(entry => !entry.autoDiscovered).length,
-    cloud_synced: saved('cloud').filter(entry => entry.autoDiscovered).length,
+    cloud_manual: 0,
+    cloud_synced: 0,
     distinct_backends: backends.size,
     launch_mode: registry.launchMode === 'last-used' ? 'last_used' : registry.launchMode === 'primary' ? 'primary' : 'unknown',
     oauth_auth: remoteLike.filter(entry => entry.authMode === 'oauth').length,
     primary_kind: primary ?? 'unknown',
-    saved_cloud: saved('cloud').length,
+    saved_cloud: 0,
     saved_remote: saved('remote').length,
     saved_ssh: saved('ssh').length,
     token_auth: remoteLike.filter(entry => entry.authMode !== 'oauth').length

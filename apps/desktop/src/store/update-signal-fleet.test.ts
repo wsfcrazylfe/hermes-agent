@@ -64,7 +64,7 @@ describe('the update indicator speaks for the whole fleet', () => {
 
 describe('Update all updates only the machines that are behind', () => {
   it('lists every machine but runs only the behind, app-updatable ones', () => {
-    const cloud = row('hosted', { kind: 'cloud' })
+    const cloud = row('hosted', { kind: 'remote' })
     const plan = updateAllPlan([...fleet, cloud, row('dark')], {
       ...$machineVersions.get(),
       dark: { state: 'unknown' },

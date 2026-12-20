@@ -1,4 +1,5 @@
 import { makeNousCloudBackendDownError } from './backend-health'
+import { isCloudMachineNotRunning, isCloudSignInRequired } from './cloud-auth-errors'
 import { gatewayTicketFailure, gatewayTicketTransportMessage } from './connection-config'
 import { oauthTicketFailureAuthMessage } from './native-auth-decisions'
 

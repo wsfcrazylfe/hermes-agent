@@ -5,7 +5,7 @@
  * reads it adds no chrome while the install is current. Hermes Cloud updates its own agents.
  */
 
-import { computed } from 'nanostores'
+import { atom, computed } from 'nanostores'
 
 import { windowPrimaryRowId } from '@/app/gateway/hooks/cloud-primary'
 import type { DesktopUpdateStage } from '@/global'
@@ -29,8 +29,11 @@ export type UpdateSignal =
   /** It is installing now. */
   | { phase: 'installing'; target: UpdateTarget; stage: DesktopUpdateStage }
 
+const $noCloudOwns = atom<Record<'backend' | 'client', boolean>>({ backend: false, client: false })
+const $effectiveCloudOwns = IS_PANDORA ? $noCloudOwns : $cloudOwnsUpdates
+
 const $windowUpdateSignal = computed(
-  [$connection, IS_PANDORA ? new Set<string>() : $cloudOwnsUpdates, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
+  [$connection, $effectiveCloudOwns, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
   (connection, cloudOwns, client, backend, clientApply, backendApply): null | UpdateSignal => {
     const target = updateTargetFor(connection)
     const apply = target === 'backend' ? backendApply : clientApply

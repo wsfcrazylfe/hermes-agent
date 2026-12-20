@@ -36,7 +36,7 @@ function persistentGatewayIds(registry: DesktopConnectionsRegistry | null, prima
   // A synced Hermes Cloud machine is kept only once the roster found it awake: a kept socket to a
   // sleeping one redials it every tick and wakes it. Opening it from the UI still dials it.
   return (registry?.connections ?? [])
-    .filter(c => !servedByPrimary(c, primary) && !IS_PANDORA && !cloudMachineAsleep(c.id))
+    .filter(c => !servedByPrimary(c, primary) && (IS_PANDORA || !cloudMachineAsleep(c.id)))
     .map(c => c.id)
 }
 

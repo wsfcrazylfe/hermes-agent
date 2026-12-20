@@ -42,7 +42,6 @@ import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { cloudMachineLink, type CloudMachineLink, normalizeDisconnectedCloudMachines } from './cloud-machines-types'
 import { normalizeRemoteBaseUrl } from './connection-config'
 import {
   connectionIdForLabel,
@@ -58,7 +57,6 @@ import {
 import { NativeAuthChangedError } from './native-access-token'
 import { type NativeTokenSet, parseStoredTokenSet } from './native-oauth'
 import type { NativeTokenStoreIo } from './native-token-store'
-import { CLOUD_AGENT_TOKEN_PROVIDER } from './portal-oauth'
 
 export const GATEWAY_CONNECTIONS_FILE = 'gateway-connections.json'
 export const GATEWAY_CONNECTION_TOKENS_FILE = 'gateway-connection-tokens.json'
@@ -326,7 +324,7 @@ const sshKey = (c: RegistryConnection) =>
 
 /** The duplicate identity normalizeConnectionInput refuses twice: URL for remote/cloud, target for ssh. */
 export function dialIdentity(c: RegistryConnection): null | string {
-  if (c.kind === 'remote' || c.kind === 'cloud') {
+  if (c.kind === 'remote') {
     return `url:${urlKey(c.url)}`
   }
 
@@ -404,19 +402,13 @@ export function mergeRegistries(store: ConnectionRegistry, incoming: ConnectionR
   const primary = store.primary === LOCAL_CONNECTION_ID ? mapId(incoming.primary) : store.primary
   const lastUsed = store.lastUsed === store.primary ? mapId(incoming.lastUsed) : store.lastUsed
 
-  const disconnectedCloudMachines = normalizeDisconnectedCloudMachines([
-    ...(store.disconnectedCloudMachines || []),
-    ...(incoming.disconnectedCloudMachines || [])
-  ])
-
   return normalizeRegistry({
     ...store,
     connections,
     primary,
     launchMode: store.launchMode === 'primary' ? incoming.launchMode : store.launchMode,
     lastUsed,
-    ...(quarantined.length ? { quarantined } : {}),
-    ...(disconnectedCloudMachines.length ? { disconnectedCloudMachines } : {})
+    ...(quarantined.length ? { quarantined } : {})
   })
 }
 
@@ -452,21 +444,6 @@ function rebaseOwnerTokens(
   return Object.keys(ownerTokens).length > 0 ? { ...rest, ownerTokens } : rest
 }
 
-const disconnectedKey = (item: CloudMachineLink) => `${item.accountId}\0${item.machineId}`
-
-function rebaseDisconnectedCloudMachines(
-  base: CloudMachineLink[] | undefined,
-  next: CloudMachineLink[] | undefined,
-  disk: CloudMachineLink[] | undefined
-): CloudMachineLink[] {
-  const baseKeys = new Set((base || []).map(disconnectedKey))
-  const nextKeys = new Set((next || []).map(disconnectedKey))
-  const kept = (disk || []).filter(item => !(baseKeys.has(disconnectedKey(item)) && !nextKeys.has(disconnectedKey(item))))
-  const added = (next || []).filter(item => !baseKeys.has(disconnectedKey(item)))
-
-  return normalizeDisconnectedCloudMachines([...kept, ...added])
-}
-
 /**
  * Re-apply what a caller changed (`base` → `next`) on top of a store another
  * writer moved meanwhile (`disk`): changed/added entries upsert, entries the
@@ -498,20 +475,13 @@ export function rebaseRegistry(
   const pick = <K extends 'lastUsed' | 'launchMode' | 'primary' | 'quarantined'>(key: K) =>
     sameJson(base[key], next[key]) ? disk[key] : next[key]
 
-  const disconnectedCloudMachines = rebaseDisconnectedCloudMachines(
-    base.disconnectedCloudMachines,
-    next.disconnectedCloudMachines,
-    disk.disconnectedCloudMachines
-  )
-
   return normalizeRegistry({
     ...disk,
     connections,
     primary: pick('primary'),
     launchMode: pick('launchMode'),
     lastUsed: pick('lastUsed'),
-    quarantined: pick('quarantined'),
-    ...(disconnectedCloudMachines.length ? { disconnectedCloudMachines } : { disconnectedCloudMachines: undefined })
+    quarantined: pick('quarantined')
   })
 }
 
@@ -590,7 +560,7 @@ function connectionIdForUrl(registry: ConnectionRegistry, baseUrl: string): null
   const key = safeUrl(baseUrl)
 
   return (
-    registry.connections.find(c => (c.kind === 'remote' || c.kind === 'cloud') && key && safeUrl(c.url) === key)?.id ||
+    registry.connections.find(c => c.kind === 'remote' && key && safeUrl(c.url) === key)?.id ||
     null
   )
 }
@@ -635,16 +605,12 @@ export function signedInIdsGone(before: ConnectionRegistry, after: ConnectionReg
     .map(c => c.id)
 }
 
-function matchesMachine(set: NativeTokenSet, entry: RegistryConnection | undefined): boolean {
+function matchesMachine(set: NativeTokenSet, _entry: RegistryConnection | undefined): boolean {
   const source = set.machinePassSource
 
-  if (source === undefined || source === 'portal') {
-    return true
-  }
-
-  const link = cloudMachineLink(entry)
-
-  return !!link && source?.accountId === link.accountId && source.machineId === link.machineId
+  // Cloud machine links are gone from this tree: only unlinked / portal-sourced
+  // sets are accepted.
+  return source === undefined || source === 'portal'
 }
 
 function boundSet(set: BoundTokenSet, entry: RegistryConnection | undefined): NativeTokenSet | null {
@@ -903,33 +869,14 @@ export function createGatewayConnectionsStore(deps: GatewayConnectionsStoreDeps)
   }
 
   /** Forget the sign-ins kept under `ids` (store lock, then tokens lock: the import's order). */
-  function dropTokens(ids: string[], before: ConnectionRegistry, after: ConnectionRegistry): void {
-    const now = new Map(after.connections.map(c => [c.id, c]))
-    // Only a row still listed with another link is a detach; an absent row may be a rebuild's gap.
-    const detached = before.connections.filter(c =>
-      now.has(c.id) && cloudMachineLink(c) && !sameJson(cloudMachineLink(c), cloudMachineLink(now.get(c.id)))
-    )
-
-    if ((!ids.length && !detached.length) || !fs.existsSync(tokensFile)) {
+  function dropTokens(ids: string[], _before: ConnectionRegistry, _after: ConnectionRegistry): void {
+    if (!ids.length || !fs.existsSync(tokensFile)) {
       return
     }
 
     withStoreLockSync(tokensFile, stillOurs => {
       const { corrupt, doc: raw } = readDoc<TokensDoc>(tokensFile)
       const doc = emptyTokens(raw)
-
-      for (const row of detached) {
-        const set = doc.tokens[row.id]
-
-        // Older passes cannot tell a gateway mint from Desktop's own Portal login.
-        if (
-          set?.provider === CLOUD_AGENT_TOKEN_PROVIDER &&
-          set.machinePassSource !== 'portal' &&
-          matchesMachine(set, row)
-        ) {
-          ids.push(row.id)
-        }
-      }
 
       if (!ids.some(id => id in doc.tokens)) {
         return

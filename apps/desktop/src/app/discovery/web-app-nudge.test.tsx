@@ -77,9 +77,9 @@ describe('which cloud machine the nudge opens', () => {
   })
 
   it('falls back to a saved cloud machine: the primary, then the last used, then the first', () => {
-    const a = entry({ id: 'a', kind: 'cloud', url: 'https://a.agents.nousresearch.com' })
-    const b = entry({ id: 'b', kind: 'cloud', url: 'https://b.agents.nousresearch.com' })
-    const c = entry({ id: 'c', kind: 'cloud', url: 'https://c.agents.nousresearch.com' })
+    const a = entry({ id: 'a', kind: 'remote', url: 'https://a.agents.nousresearch.com' })
+    const b = entry({ id: 'b', kind: 'remote', url: 'https://b.agents.nousresearch.com' })
+    const c = entry({ id: 'c', kind: 'remote', url: 'https://c.agents.nousresearch.com' })
 
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { primary: 'c', lastUsed: 'b' }))).toBe(c.url)
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { lastUsed: 'b' }))).toBe(b.url)
@@ -108,8 +108,8 @@ describe('which cloud machine the nudge opens', () => {
     expect(cloudWebAppUrl(live({}), registry([LOCAL]))).toBeNull()
     expect(cloudWebAppUrl(live({ baseUrl: 'http://127.0.0.1:9200', mode: 'remote', remoteKind: 'ssh' }), registry([SSH]))).toBeNull()
     expect(cloudWebAppUrl(live({ baseUrl: 'ftp://x.agents.nousresearch.com', mode: 'remote', remoteKind: 'cloud' }), null)).toBeNull()
-    expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud', url: 'not a url' })]))).toBeNull()
-    expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud' })]))).toBeNull()
+    expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'remote', url: 'not a url' })]))).toBeNull()
+    expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'remote' })]))).toBeNull()
     expect(cloudWebAppUrl(null, null)).toBeNull()
   })
 
@@ -131,7 +131,7 @@ describe('the Web app nudge on the Welcome screen', () => {
   })
 
   it('shows on a local connection when Desktop has a cloud machine connected', () => {
-    $connectionsRegistry.set(registry([LOCAL, entry({ id: 'cloud', kind: 'cloud', url: CLOUD })]))
+    $connectionsRegistry.set(registry([LOCAL, entry({ id: 'cloud', kind: 'remote', url: CLOUD })]))
     renderSplash()
 
     fireEvent.click(screen.getByRole('button', { name: copy.webApp.open }))
@@ -159,7 +159,7 @@ describe('the Web app nudge on the Welcome screen', () => {
     expect(nudge()).toBeNull()
 
     act(() => {
-      $connectionsRegistry.set(registry([LOCAL, entry({ id: 'cloud', kind: 'cloud', url: CLOUD })]))
+      $connectionsRegistry.set(registry([LOCAL, entry({ id: 'cloud', kind: 'remote', url: CLOUD })]))
     })
     expect(nudge()).toBeTruthy()
   })

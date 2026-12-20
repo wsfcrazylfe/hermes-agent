@@ -189,7 +189,7 @@ export const zhOverrides = {
       loadingSessions: '正在加载最近会话',
       retryingRemoteBackend: '正在重新连接远程 Pandora 后端…',
       startingDesktopConnection: '正在启动桌面连接',
-      startingPandoraDesktop: '正在启动 Pandora 桌面版…'
+      startingHermesDesktop: '正在启动 Pandora 桌面版…'
     },
     // Webapp 的启动文字：浏览器标签页不称作桌面应用（lib/boot-copy）。
     webapp: {
@@ -197,7 +197,7 @@ export const zhOverrides = {
       loadingHeadline: '正在加载网页应用…',
       steps: {
         startingConnection: '正在启动连接',
-        startingPandora: '正在启动 Pandora…'
+        startingHermes: '正在启动 Pandora…'
       }
     },
     errors: {
@@ -263,7 +263,7 @@ export const zhOverrides = {
     desktopOutOfDateMessage: '此 Pandora 应用早于所连接的后端，可能无法正常工作。请更新应用以保持一致。',
     updateDesktopApp: '更新应用',
     installMethodUnsupportedTitle: '不受支持的安装方式',
-    updatePandora: '更新 Pandora',
+    updateHermes: '更新 Pandora',
     updateReadyTitle: '有可用更新',
     updateReadyMessage: count => `有 ${count} 项新更改可用。`,
     updateReadyMessageUnknown: '有新更新可用。',
@@ -1320,7 +1320,7 @@ export const zhOverrides = {
     uninstallSection: {
       dangerZone: '危险操作',
       checkingInstalled: '正在检查已安装内容…',
-      uninstallPandora: '卸载 Pandora',
+      uninstallHermes: '卸载 Pandora',
       chooseHowMuch: '选择要删除的内容。应用会关闭以完成卸载；随时重新打开安装程序即可恢复。',
       confirmUninstall: '确认卸载',
       confirmBody: what => `这将删除${what}。此操作无法撤销。`,
@@ -1705,9 +1705,9 @@ export const zhOverrides = {
       sshPortDesc: '留空 = 22 或 ~/.ssh/config 中的端口。',
       sshKeyTitle: '密钥文件',
       sshKeyDesc: '私钥路径。留空 = ssh-agent 或 ~/.ssh/config。',
-      sshPandoraPathTitle: 'Pandora 路径（可选）',
-      sshPandoraPathDesc: '远程 hermes 可执行文件的完整路径。留空 = 自动检测。',
-      sshPandoraPathPlaceholder: '自动检测',
+      sshHermesPathTitle: 'Pandora 路径（可选）',
+      sshHermesPathDesc: '远程 hermes 可执行文件的完整路径。留空 = 自动检测。',
+      sshHermesPathPlaceholder: '自动检测',
       sshTestConnection: '测试 SSH',
       sshConnect: '连接',
       sshButtonsHint: '“保存”将在下次启动时生效，“连接”则立即重新连接。',
@@ -2604,7 +2604,7 @@ export const zhOverrides = {
     sharedGatewayRestartDescription: bots => `此设备上的所有机器人都会重新连接：${bots}`,
     sharedGatewayRestartConfirm: '全部重启',
     sharedGatewayRestarted: count => `共享网关已重启（${count} 个机器人）`,
-    updatePandora: '更新 Pandora',
+    updateHermes: '更新 Pandora',
     reloadWindow: '重新载入窗口',
     actionRunning: '运行中',
     actionDone: '完成',

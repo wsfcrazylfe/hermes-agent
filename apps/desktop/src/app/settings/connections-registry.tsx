@@ -689,7 +689,7 @@ export function ConnectionsRegistrySection({
     <>
       <ConfirmDialog
         confirmLabel={s.removeConnection}
-        description={removeTarget ? s.removeConfirmDesc : ''}
+        description={removeTarget ? s.removeConfirmDesc(removeTarget.label) : ''}
         destructive
         onClose={() => setRemoveTarget(null)}
         onConfirm={() => remove()}

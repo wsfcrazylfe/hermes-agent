@@ -18,6 +18,8 @@ export interface GatewayDownloadOptions {
   timeoutMs?: number
   /** Idle deadline for a body being read (reset per chunk); defaults to the fetch timeout. */
   bodyIdleTimeoutMs?: number
+  /** Pandora proxy: attach neutral wire header names instead of X-Hermes-*. */
+  neutralWire?: boolean
 }
 
 function bodyIdleMs(options: GatewayDownloadOptions): number {
@@ -61,7 +63,9 @@ export function downloadViaTokenToFile(
           ...options.remoteHeaders,
           ...(options.bearer
             ? { Authorization: `Bearer ${options.bearer}` }
-            : { 'X-Hermes-Session-Token': token ?? '' })
+            : options.neutralWire
+              ? { 'X-Session-Token': token ?? '' }
+              : { 'X-Hermes-Session-Token': token ?? '' })
         }
       },
       (response: http.IncomingMessage): void => {

@@ -51,7 +51,7 @@ export const $machineVersions = map<Partial<Record<string, MachineVersion>>>({})
 export function isCloudMachineRow(
   row: Pick<DesktopRegistryConnection, 'cloudAccountId' | 'cloudMachineId' | 'kind' | 'url'>
 ): boolean {
-  return row.kind === 'cloud' || Boolean(cloudMachineLink(row)) || Boolean(row.url && isHermesCloudUrl(row.url))
+  return Boolean(cloudMachineLink(row)) || Boolean(row.url && isHermesCloudUrl(row.url))
 }
 
 const cleanVersion = (value: null | string | undefined): null | string =>

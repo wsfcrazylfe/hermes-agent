@@ -10,7 +10,6 @@ import { notifyError } from '@/store/notifications'
 import { usePortalShell } from '@/store/shell-variant'
 import { clearAllSidebarSnapshots } from '@/store/sidebar-snapshot'
 
-import { CloudModePanel } from './cloud-mode-panel'
 import { ConnectionsRegistrySection } from './connections-registry'
 import { type GatewayMode, GatewayModeSection } from './gateway-mode-section'
 import { ListRow, Pill, SettingsContent } from './primitives'
@@ -136,14 +135,6 @@ export function WebappGatewaySettings({ embedded }: { embedded: boolean }) {
   // Local is the machine serving this page (shown once, here); Remote and SSH add a saved
   // connection in place, which this machine dials for the page.
   const modePanels: Record<GatewayMode, () => ReactNode> = {
-    cloud: () => (
-      <CloudModePanel
-        activeConnectionId={activeConnectionId}
-        connectingId={connectingId}
-        connections={registry?.connections ?? []}
-        onUse={id => void switchToMachine(id)}
-      />
-    ),
     local: () => (hostRow ? <SettingsCard>{hostRow}</SettingsCard> : null),
     remote: () => <ConnectionsRegistrySection compose="remote" key="remote" />,
     ssh: () => <ConnectionsRegistrySection compose="ssh" key="ssh" />

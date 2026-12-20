@@ -485,7 +485,7 @@ describe('selectConnection', () => {
     expect($connection.get()?.connectionId).toBe('local')
   })
 
-  it.each(['remote', 'cloud'] as const)(
+  it.each(['remote'] as const)(
     'requires protected REST auth on a warm %s socket before replacing the current chat',
     async kind => {
       const oauthRegistry: DesktopConnectionsRegistry = {

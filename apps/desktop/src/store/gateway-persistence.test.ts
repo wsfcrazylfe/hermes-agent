@@ -281,7 +281,7 @@ it('drops a This device dial still waiting on its probe once the primary route i
 it('never keeps a synced Hermes Cloud machine the roster defers (asleep), and keeps it once the roster finds it awake', () => {
   const cloud = (id: string) => ({
     id,
-    kind: 'cloud' as const,
+    kind: 'remote' as const,
     label: id,
     cloudAccountId: 'acct',
     cloudMachineId: `m-${id}`,
@@ -299,7 +299,7 @@ it('never keeps a synced Hermes Cloud machine the roster defers (asleep), and ke
   const source = (connectionId: string, error?: string) => ({
     connectionId,
     label: connectionId,
-    kind: 'cloud' as const,
+    kind: 'remote' as const,
     reachable: true,
     ...(error ? { error } : {})
   })

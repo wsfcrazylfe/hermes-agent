@@ -286,7 +286,7 @@ export function createBrowserSavedConnections({
     const relayed = bootstrapFor(connectionId)
 
     return {
-      authMode: row?.kind === 'cloud' ? 'oauth' : row?.authMode || 'token',
+      authMode: row?.authMode || 'token',
       baseUrl: `${window.location.origin}${relayed.basePath}`,
       connectionId,
       isFullscreen: Boolean(document.fullscreenElement),
@@ -296,7 +296,7 @@ export function createBrowserSavedConnections({
       profile: profile || undefined,
       registryScoped: true,
       remoteHost: row?.kind === 'ssh' ? sshRemoteHost(row) : row?.url ? new URL(row.url).host : connectionId,
-      remoteKind: row?.kind === 'cloud' ? 'cloud' : row?.kind === 'ssh' ? 'ssh' : 'url',
+      remoteKind: row?.kind === 'ssh' ? 'ssh' : 'url',
       sharedPrimary: false,
       sharedRemote: Boolean(profile),
       source: 'settings',

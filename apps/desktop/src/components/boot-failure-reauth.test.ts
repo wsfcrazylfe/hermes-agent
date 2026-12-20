@@ -39,7 +39,7 @@ function config(overrides: Partial<DesktopConnectionConfig> = {}): DesktopConnec
 describe('isRemoteConfig', () => {
   it('true for remote/cloud with a URL, regardless of auth mode or connection', () => {
     expect(isRemoteConfig(config({ remoteAuthMode: 'token', remoteOauthConnected: false }))).toBe(true)
-    expect(isRemoteConfig(config({ mode: 'cloud', remoteOauthConnected: true }))).toBe(true)
+    expect(isRemoteConfig(config({ mode: 'remote', remoteOauthConnected: true }))).toBe(true)
   })
 
   it('recognizes SSH as remote recovery without treating it as OAuth reauth', () => {
@@ -83,11 +83,11 @@ describe('isRemoteReauthFailure', () => {
   it('true for a cloud connection with a lapsed session (cloud resolves to remote oauth)', () => {
     // A 'cloud' connection is a remote oauth backend under the hood (Q6), so a
     // lapsed cloud session is the same reauth failure as a lapsed remote one.
-    expect(isRemoteReauthFailure(config({ mode: 'cloud' }))).toBe(true)
+    expect(isRemoteReauthFailure(config({ mode: 'remote' }))).toBe(true)
   })
 
   it('false for a connected cloud session', () => {
-    expect(isRemoteReauthFailure(config({ mode: 'cloud', remoteOauthConnected: true }))).toBe(false)
+    expect(isRemoteReauthFailure(config({ mode: 'remote', remoteOauthConnected: true }))).toBe(false)
   })
 
   it('false for a token (non-gated) remote gateway', () => {
@@ -103,7 +103,7 @@ describe('isRemoteReauthFailure', () => {
     expect(isRemoteReauthFailure(undefined)).toBe(false)
   })
 
-  it.each(['remote', 'cloud'] as const)(
+  it.each(['remote'] as const)(
     'keeps a disconnected %s timeout or transport failure on the retry path',
     mode => {
       for (const error of [
@@ -119,7 +119,7 @@ describe('isRemoteReauthFailure', () => {
     }
   )
 
-  it.each(['remote', 'cloud'] as const)(
+  it.each(['remote'] as const)(
     'still offers sign-in for the not-signed-in and expired %s boot errors',
     mode => {
       for (const error of [
